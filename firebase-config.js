@@ -1,11 +1,9 @@
-// 1) Firebase console → Project settings (⚙️) → Your apps → Web app (</>)
-// 2) Copy the values from "firebaseConfig" and paste them below.
-// These values are public by design — your data is protected by firestore.rules.
 export const firebaseConfig = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "your-project.firebaseapp.com",
-  projectId: "your-project",
-  storageBucket: "your-project.appspot.com",
-  messagingSenderId: "000000000000",
-  appId: "1:000000000000:web:0000000000000000"
+  apiKey: "AIzaSyCAw37F4wR3RMmDgBZn_PvioQ_by0uGCEA",
+  authDomain: "study-center-5fd61.firebaseapp.com",
+  projectId: "study-center-5fd61",
+  storageBucket: "study-center-5fd61.firebasestorage.app",
+  messagingSenderId: "675977508588",
+  appId: "1:675977508588:web:8b96d3bc45f43e4f0f17c9",
+  measurementId: "G-2Z2EQPLV3B"
 };
