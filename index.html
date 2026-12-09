@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study Command Center</title>
+<meta name="claude:search" content="A shared study progress tracker hosted on GitHub Pages with Firebase,, in English or Arabic, for learners following data analysis, data engineering, AI automation, networking, English and German roadmaps. Each person has a profile with a photo, ticks lessons, runs a focus timer, logs habits and a daily journal, and sees streaks, hours and per-track progress. A team view compares learners side by side with weekly hours and an activity feed with cheers. Like a habit tracker crossed with a course checklist and a fitness leaderboard.">
+<meta name="theme-color" content="#0b1f4b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Study Center">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise work tool — a graphics-desk scoreboard, not a toy.
+   IDEA: a mission-control board: one oxford band with the day's numbers, white instrument panels below.
+   PICTURE: today's ring + per-track gauges; the team view is a two-lane scoreboard with faces.
+   COLOUR and TYPE: oxford #0b1f4b band, white panels, magenta #e0115f for the one result; tracks use validated categorical slots. Red Hat Display / Text; IBM Plex Sans Arabic in Arabic.
+   LAYOUT: band with nav and KPIs, then a 2-column panel grid that stacks under 860px; bottom tab bar on phones; full RTL in Arabic. */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef1f6,#070f26);--panel:light-dark(#ffffff,#0e1a3a);--line:light-dark(#dfe4ec,#1d2b52);
+--ink:light-dark(#10162a,#eef1f8);--ink2:light-dark(#5b6478,#9aa6c3);--band:#0b1f4b;
+--acc:#e0115f;--blue:light-dark(#257de0,#338ced);--good:light-dark(#0a8a1f,#2bc14a);--warn:light-dark(#b07800,#fbb315);--bad:light-dark(#c62f30,#f06364);
+--h0:light-dark(#e4e8ef,#13214a);--h1:light-dark(#b6d5f8,#0f4a96);--h2:light-dark(#6aabf1,#2370cd);--h3:light-dark(#257de0,#519ced);--h4:light-dark(#0f4a96,#9dc8f7);
+--p0:#257de0;--p1:#f47230;--p2:#00a888;--p3:#6a4ce2;
+--ft:"Red Hat Text",system-ui,-apple-system,"Segoe UI",sans-serif;--fd:"Red Hat Display","Red Hat Text",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[lang=ar]{--ft:"IBM Plex Sans Arabic","Red Hat Text",system-ui,"Segoe UI",sans-serif;--fd:"IBM Plex Sans Arabic","Red Hat Display",system-ui,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--ft);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);margin:0;line-height:1.15;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.muted{color:var(--ink2)}.small{font-size:13px}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.hidden{display:none!important}
+.av{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-family:var(--fd);flex:none;object-fit:cover;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script type="module" src="backend.js"></script>
+</head>
+<body>
+
+<style>
+.band{background:var(--band);color:#fff;padding:14px 0 26px;padding-top:max(14px,env(safe-area-inset-top))}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-weight:800;font-size:19px;margin-inline-end:auto}
+.brand svg{flex:none}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{color:#c9d4ee;text-decoration:none;padding:9px 14px;border-radius:10px;font-weight:500;min-height:44px;display:flex;align-items:center}
+.nav a[aria-current=page]{background:rgba(255,255,255,.12);color:#fff}
+.who{display:flex;align-items:center;gap:8px}
+.who select{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:9px 12px;min-height:44px;color:#fff;max-width:180px}
+.who select option{color:#10162a}
+.chipbtn{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:10px;padding:9px 12px;min-height:44px;font-weight:700}
+.hello{margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.hello .me{display:flex;gap:16px;align-items:center}
+.hello .av{width:64px;height:64px;font-size:26px;border:3px solid rgba(255,255,255,.25)}
+.hello h1{font-size:clamp(26px,4vw,42px);font-weight:800}
+.hello p{margin:6px 0 0;color:#b9c5e3}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.kpi{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font-family:var(--fd);font-size:clamp(22px,3vw,32px);font-weight:800;line-height:1.2}
+.kpi span{color:#b9c5e3;font-size:13px}
+.kpi.hot b{color:#ff6b9f}
+.sync{font-size:13px;color:#b9c5e3}
+.tabbar{display:none}
+@media(max-width:760px){
+ .nav{display:none}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tabbar{display:flex;position:fixed;inset:auto 0 0 0;z-index:20;background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+ .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;color:var(--ink2);text-decoration:none;font-size:12px;min-height:56px;justify-content:center}
+ .tabbar a[aria-current=page]{color:var(--blue);font-weight:700}
+ body{padding-bottom:76px}
+ html{scroll-padding-bottom:90px}
+ .hello .av{width:52px;height:52px;font-size:22px}
+}
+</style>
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#16336f"/><rect x="5" y="17" width="4" height="9" rx="1.5" fill="#338ced"/><rect x="11" y="12" width="4" height="14" rx="1.5" fill="#f47230"/><rect x="17" y="15" width="4" height="11" rx="1.5" fill="#00a888"/><rect x="23" y="7" width="4" height="19" rx="1.5" fill="#e0115f"/></svg><span data-t="brand">Study Command Center</span></div>
+   <nav class="nav" id="nav"></nav>
+   <div class="who"><span id="meChip"></span><button class="chipbtn" id="langBtn" lang="ar">عربي</button><button class="chipbtn hidden" id="installBtn" data-t="install">Install app</button></div>
+  </div>
+  <div class="hello">
+   <div class="me"><span id="meAv"></span><div><h1 id="helloT">Loading your board…</h1><p id="helloS"></p></div></div>
+   <div class="sync" id="sync"></div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+ </div>
+</header>
+<nav class="tabbar" id="tabbar"></nav>
+
+<style>
+main.wrap{padding-top:22px;padding-bottom:40px}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.col{display:grid;gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.panel h2{font-size:20px;font-weight:700;margin-bottom:4px}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.btn{border:0;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:700;background:var(--blue);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.acc{background:var(--acc)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+input[type=text],input[type=number],input[type=date],select.f,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;min-height:44px}
+textarea{min-height:76px;resize:vertical}
+label.l{display:block;font-size:13px;color:var(--ink2);margin:10px 0 4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1 1 150px}
+.empty{padding:26px;text-align:center;color:var(--ink2)}
+.toast{pointer-events:none;position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:700;z-index:40;opacity:0;transition:opacity .25s}
+.toast.on{opacity:1}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}#v-today .grid>.col:last-child{order:-1}}
+</style>
+<main class="wrap">
+<div id="banner"></div>
+
+<style>
+.ringbox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.ring{width:150px;height:150px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .c b{font-family:var(--fd);font-size:34px;font-weight:800;line-height:1}
+.trk{padding:14px 0;border-top:1px solid var(--line)}
+.trk:first-child{border-top:0;padding-top:4px}
+.trk .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.trk .n{font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:3px;flex:none;display:inline-block}
+.trk .p{font-family:var(--fd);font-weight:800;font-size:20px}
+.bar{height:10px;background:var(--h0);border-radius:6px;overflow:hidden;margin:8px 0 6px}
+.bar>i{display:block;height:100%;border-radius:6px}
+.st{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.st.good{color:var(--good)}.st.warn{color:var(--warn)}.st.bad{color:var(--bad)}.st.none{color:var(--ink2)}
+.next{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:8px;background:var(--bg);border-radius:10px;padding:8px 10px}
+.next .btn{flex:none}
+.next span{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.heat{display:grid;grid-template-rows:repeat(7,14px);grid-auto-flow:column;grid-auto-columns:14px;gap:3px;overflow-x:auto;padding-bottom:4px}
+.heat i{border-radius:3px;background:var(--h0)}
+.heat i.l1{background:var(--h1)}.heat i.l2{background:var(--h2)}.heat i.l3{background:var(--h3)}.heat i.l4{background:var(--h4)}
+.heat i.fut{background:transparent}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin-top:8px;align-items:center}
+.legend span{display:flex;gap:6px;align-items:center}
+.cols{display:flex;align-items:flex-end;gap:6px;height:170px;position:relative;border-bottom:1px solid var(--line);padding-top:10px}
+.cols .c{flex:1;display:flex;flex-direction:column-reverse;height:100%;gap:2px}
+.cols .c i{display:block;border-radius:3px 3px 0 0}
+.cols .goal{position:absolute;inset-inline:0;border-top:2px dotted var(--ink2);pointer-events:none}
+.cols .goal span{position:absolute;inset-inline-end:0;top:-18px;font-size:12px;color:var(--ink2);background:var(--panel);padding:0 4px}
+.xl{display:flex;gap:6px;font-size:11px;color:var(--ink2);margin-top:4px}.xl span{flex:1;text-align:center}
+.timer{display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 0}
+.timer .t{font-family:"Red Hat Display",var(--fd);font-size:clamp(48px,9vw,72px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1;direction:ltr}
+.plan li{margin:6px 0}
+@media(max-width:480px){.ringbox{grid-template-columns:minmax(0,1fr);justify-items:center}.ringbox h2{text-align:center}}
+</style>
+<style>
+.gate{max-width:560px;margin:30px auto;text-align:center;padding:36px 24px}
+.gate h2{font-size:28px;margin-bottom:8px}
+.gbtn{display:inline-flex;gap:12px;align-items:center;background:#fff;color:#1f1f1f;border:1px solid #c7ccd6;border-radius:12px;padding:12px 22px;font-weight:700;min-height:52px;margin-top:18px}
+</style>
+<section id="v-signin" class="view hidden"><div class="panel gate"><h2 data-t="signInT">Sign in to your study board</h2><p class="muted" data-t="signInS">Each person signs in with their own Google account. Everyone on the board sees each other's progress; only you can change yours.</p>
+<button class="gbtn" id="gSignIn"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span data-t="signInBtn">Continue with Google</span></button>
+<p class="muted small" id="gateMsg" style="margin-top:16px"></p></div></section>
+
+<section id="v-today" class="view">
+ <div class="grid">
+  <div class="col">
+   <div class="panel"><div class="ph"><h2 data-t="whereAmI">Where am I in each track?</h2><span class="muted small" id="trkNote"></span></div><div id="tracks"></div></div>
+   <div class="panel"><div class="ph"><h2 data-t="consistency">Consistency</h2><span class="muted small" data-t="last20">last 20 weeks</span></div><div class="heat" id="heat" dir="ltr"></div>
+    <div class="legend"><span data-t="less">less</span><span><i class="dot" style="background:var(--h0)"></i></span><span><i class="dot" style="background:var(--h1)"></i></span><span><i class="dot" style="background:var(--h2)"></i></span><span><i class="dot" style="background:var(--h3)"></i></span><span><i class="dot" style="background:var(--h4)"></i></span><span data-t="goalMet">goal met</span></div></div>
+  </div>
+  <div class="col">
+   <div class="panel">
+    <div class="ringbox"><div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--h0)" stroke-width="3.2"/><circle id="ringArc" cx="18" cy="18" r="15.9" fill="none" stroke="var(--acc)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0 100"/></svg><div class="c"><b id="ringV">0</b><span class="muted small" id="ringG"></span></div></div>
+     <div><h2 data-t="focusBlock">Focus block</h2><div class="timer"><div class="t" id="tDisp">50:00</div>
+      <div class="row" style="width:100%"><select class="f" id="tTrack" aria-label="Track"></select><select class="f" id="tLen" aria-label="Minutes"><option>25</option><option selected>50</option><option>60</option><option>90</option></select></div>
+      <div class="row" style="width:100%"><button class="btn" id="tStart" data-t="start">Start</button><button class="btn acc hidden" id="tStop" data-t="stopSave">Stop &amp; save</button><button class="btn ghost hidden" id="tCancel" data-t="cancel">Cancel</button></div></div></div></div>
+   </div>
+   <div class="panel"><div class="ph"><h2 data-t="last14">Last 14 days</h2><span class="muted small" data-t="hoursPerDay">hours per day</span></div><div class="cols" id="bars"></div><div class="xl" id="barsX"></div><div class="legend" id="barsL"></div></div>
+   <div class="panel"><h2 data-t="todayPlan">Today's plan</h2><p class="muted small" style="margin:4px 0 8px" data-t="planNote">Your remaining minutes, split by priority and how far behind each track is.</p><ol class="plan" id="plan"></ol></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.ttabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.ttabs button{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;min-height:44px;display:flex;gap:8px;align-items:center}
+.ttabs button[aria-pressed=true]{border-color:var(--ink);font-weight:700}
+.sec{border-top:1px solid var(--line)}
+.sec>button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:12px;align-items:center;background:none;border:0;padding:14px 4px;text-align:start;min-height:52px}
+.topic{margin:0 0 10px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.topic>button{width:100%;display:flex;justify-content:space-between;gap:10px;background:var(--bg);border:0;padding:10px 12px;text-align:start;min-height:44px;font-weight:600}
+.les{display:flex;gap:10px;align-items:center;padding:8px 12px;border-top:1px solid var(--line);font-size:15px;min-height:44px;cursor:pointer}
+.les input{width:20px;height:20px;flex:none;accent-color:var(--blue)}
+.les .k{font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--bg);color:var(--ink2);flex:none}
+.les.d span.tt{color:var(--ink2);text-decoration:line-through}
+.les .m{margin-inline-start:auto;color:var(--ink2);font-size:13px;flex:none}
+.en{direction:ltr;unicode-bidi:isolate}
+@media(max-width:600px){.les .k{display:none}}
+</style>
+<section id="v-curriculum" class="view hidden">
+ <div class="panel">
+  <div class="ph"><h2 data-t="curTitle">Curriculum checklist</h2><input type="text" id="search" data-tp="search" placeholder="Search lessons…" style="max-width:280px"></div>
+  <div class="ttabs" id="ttabs"></div>
+  <div id="cur"></div>
+ </div>
+</section>
+
+<section id="v-log" class="view hidden">
+ <div class="grid">
+  <div class="col">
+   <div class="panel"><h2 data-t="logTitle">Log a study session</h2>
+    <form id="logF"><div class="row"><div><label class="l" for="lDate" data-t="date">Date</label><input type="date" id="lDate"></div><div><label class="l" for="lTrack" data-t="track">Track</label><select class="f" id="lTrack"></select></div></div>
+    <div class="row"><div><label class="l" for="lMin" data-t="minutes">Minutes</label><input type="number" id="lMin" min="5" max="600" step="5" value="60"></div><div><label class="l" for="lFocus" data-t="focus">Focus (1–5)</label><select class="f" id="lFocus"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></div></div>
+    <label class="l" for="lNote" data-t="note">What did you learn or build?</label><input type="text" id="lNote" maxlength="200">
+    <div style="margin-top:14px"><button class="btn" type="submit" data-t="saveSession">Save session</button></div></form>
+   </div>
+   <div class="panel"><div class="ph"><h2 data-t="sessions">Sessions</h2><span class="muted small" id="sessDay"></span></div><div id="sessList"></div></div>
+  </div>
+  <div class="col">
+   <div class="panel"><div class="ph"><h2 data-t="habits">Daily habits</h2><span class="muted small num" id="habN"></span></div><div id="habits"></div>
+    <details style="margin-top:10px"><summary class="muted small" data-t="editHabits">Edit habit list</summary><textarea id="habEdit"></textarea><button class="btn ghost sm" id="habSave" style="margin-top:6px" data-t="saveList">Save list</button></details></div>
+   <div class="panel"><h2 data-t="journal">Journal</h2>
+    <form id="jF"><label class="l" for="jWins" data-t="jWins">What did I finish today?</label><textarea id="jWins" maxlength="600"></textarea>
+    <label class="l" for="jBlock" data-t="jBlock">What blocked me?</label><textarea id="jBlock" maxlength="600"></textarea>
+    <label class="l" for="jTom" data-t="jTom">First thing tomorrow</label><input type="text" id="jTom" maxlength="200">
+    <div style="margin-top:14px"><button class="btn" type="submit" data-t="saveJournal">Save journal</button></div></form>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.lane{border-radius:14px;padding:16px;border:1px solid var(--line);border-top:5px solid var(--pc)}
+.lane .who2{display:flex;gap:12px;align-items:center}
+.lane .av{width:52px;height:52px;font-size:22px}
+.lane h3{font-size:22px;font-weight:800}
+.lane .ks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.lane .ks div{background:var(--bg);border-radius:10px;padding:10px}
+.lane .ks b{font-family:var(--fd);font-size:24px;font-weight:800;display:block;line-height:1.2}
+.lead{font-size:13px;font-weight:700;color:var(--acc)}
+.cmp{display:grid;gap:12px}
+.cmp .r{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}
+.cmp .bb{display:grid;gap:4px}
+.cmp .bb div{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:8px;align-items:center;font-size:13px}
+.wk{display:flex;align-items:flex-end;gap:10px;height:180px;border-bottom:1px solid var(--line)}
+.wk .g{flex:1;display:flex;gap:3px;align-items:flex-end;height:100%}
+.wk .g i{flex:1;border-radius:4px 4px 0 0;min-height:2px}
+.feed{list-style:none;margin:0;padding:0}
+.feed li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.feed li:first-child{border-top:0}
+.cheer{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.cheer button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:40px}
+@media(max-width:600px){.cmp .r{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="v-team" class="view hidden">
+ <div class="col">
+  <div class="panel"><div class="ph"><h2 data-t="scoreboard">Team scoreboard</h2><span class="muted small" data-t="scoreNote">everyone on this board can see each other's progress</span></div><div class="lanes" id="lanes"></div></div>
+  <div class="grid">
+   <div class="col">
+    <div class="panel"><div class="ph"><h2 data-t="weekly">Weekly hours</h2><span class="muted small" data-t="last8">last 8 weeks</span></div><div class="wk" id="wk" dir="ltr"></div><div class="xl" id="wkX" dir="ltr"></div><div class="legend" id="wkL"></div></div>
+    <div class="panel"><h2 style="margin-bottom:12px" data-t="byTrack">Track by track</h2><div class="cmp" id="cmp"></div></div>
+   </div>
+   <div class="panel"><h2 data-t="activity">Activity</h2><ul class="feed" id="feed"></ul></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.tg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.35fr) minmax(0,.9fr) minmax(0,1.1fr);gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.tg label{display:flex;gap:8px;align-items:center;font-weight:600;min-height:44px}
+.tg input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue)}
+.photo{display:flex;gap:14px;align-items:center;margin-top:10px}
+.photo .av{width:72px;height:72px;font-size:28px}
+.photo input{display:none}
+.kpis.r3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:600px){.kpis.r3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.tg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+<section id="v-goals" class="view hidden">
+ <div class="grid">
+  <div class="panel"><h2 data-t="myGoals">My goals</h2>
+   <form id="gF">
+   <div class="photo"><span id="gAv"></span><div><label class="btn ghost sm" style="display:inline-flex;align-items:center"><span data-t="changePhoto">Change photo</span><input type="file" id="gPhoto" accept="image/*"></label> <button type="button" class="btn ghost sm" id="gPhotoDel" data-t="removePhoto">Remove</button><div class="muted small" data-t="photoNote">Square-cropped and resized to 160 px.</div></div></div>
+   <div class="row"><div><label class="l" for="gName" data-t="name">Name</label><input type="text" id="gName" maxlength="40"></div><div><label class="l" for="gDaily" data-t="dailyGoal">Daily goal (min)</label><input type="number" id="gDaily" min="15" max="900" step="15"></div><div><label class="l" for="gWeek" data-t="weeklyGoal">Weekly goal (h)</label><input type="number" id="gWeek" min="1" max="100"></div></div>
+   <label class="l" for="gMult"><span data-t="mult">Real study time = video time ×</span> <b id="gMultV"></b></label><input type="range" id="gMult" min="1" max="4" step="0.25" style="width:100%">
+   <p class="muted small" data-t="multNote">Videos are 1×; practice, notes and labs usually take 2–3× the video length.</p>
+   <h3 style="font-size:16px;margin:16px 0 4px" data-t="myTracks">My tracks — target date and priority</h3>
+   <div id="gTracks"></div>
+   <div style="margin-top:14px"><button class="btn" type="submit" data-t="saveGoals">Save goals</button></div></form>
+  </div>
+  <div class="col">
+   <div class="panel"><h2 data-t="realistic">Is my daily goal realistic?</h2><div id="real" style="margin-top:10px"></div></div>
+   <div class="panel" id="invP"><h2 data-t="inviteT">Invite someone</h2><p class="muted small" data-t="inviteS">Add their Gmail address to the list in your Firestore rules, then send them this link. They sign in and create their own profile.</p><div class="row"><input type="text" id="linkBox" readonly><button class="btn ghost" id="copyLink" type="button" data-t="copyLink" style="flex:0 0 auto">Copy link</button></div>
+   <p style="margin-top:14px"><button class="btn ghost sm" id="signOut" type="button" data-t="signOut">Sign out</button> <span class="muted small" id="whoEmail"></span></p></div>
+   <div class="panel" id="newP"><h2 data-t="createMine">Create your profile</h2><p class="muted small" data-t="addNote">Pick your name, photo and the tracks you are studying.</p>
+    <form id="nF"><div class="photo"><span id="nAv"></span><label class="btn ghost sm" style="display:inline-flex;align-items:center"><span data-t="addPhoto">Add photo</span><input type="file" id="nPhoto" accept="image/*"></label></div>
+    <label class="l" for="nName" data-t="name">Name</label><input type="text" id="nName" maxlength="40" required>
+    <div id="nTracks" style="margin-top:8px"></div><div style="margin-top:12px"><button class="btn" type="submit" data-t="create">Create profile</button></div></form></div>
+  </div>
+ </div>
+</section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script id="curData" type="application/json">{"v":1,"tracks":[{"id":"da","name":"Data Analysis","color":"#257de0","src":"Data_Analysis_-_Abdelrahman_Final.xlsx","s":[{"n":"Phase 1 — Foundations","t":[{"n":"Topic 1 — Introduction to Data Analytics & Business Intelligence","l":[["What Is Data? Types, Sources & Structured vs Unstructured Data",8.0,0],["What Does a Data Analyst / BI Developer Do? (vs Data Scientist & Data Engineer)",10.0,0],["Why Companies Need Data Analytics & BI — From Data to Decisions",8.0,0],["Types of Analytics: Descriptive, Diagnostic, Predictive, Prescriptive",8.0,0],["The Data Analytics Lifecycle: Ask → Prepare → Process → Analyze → Share → Act",12.0,0],["Business Metrics & KPIs 101 (Sales, Marketing, Finance, Operations)",12.0,0],["Asking the Right Business Questions & Gathering Requirements",10.0,0],["The Data Analyst Tech Stack: Excel, SQL, Power BI, Python, Tableau",8.0,0],["PROJECT 0 — Business Problem Framing",15.0,3]]}]},{"n":"Phase 2 — Excel","t":[{"n":"Topic 2 — Microsoft Excel Fundamentals","l":[["Excel's Role in Data Analysis — Module Roadmap",5.0,0],["Introduction to the Excel Interface",4.4,0],["Understanding the Structure of an Excel Workbook",3.5,0],["Common Excel Shortcut Keys",3.2,0]]},{"n":"Topic 3 — Formulas & Cell References","l":[["Working with Numeric Data in Excel",7.0,0],["Microsoft Excel Basic Mathematical Operators",3.3,0],["Using Parenthesis in Excel Formulas",5.4,0],["Working with Cell References",4.5,0],["Working with Relative References in Formulas",3.9,0],["Relative Versus Absolute Cell References in Formulas",5.5,0]]},{"n":"Topic 4 — Basic Excel Functions","l":[["The structure of an Excel Function",6.6,0],["Working with the SUM() Function",5.8,0],["Working with the AVERAGE() Function",3.9,0],["Working with the MIN() and MAX() Functions",3.9,0],["Working with the COUNT() Function",3.9,0],["Using the AutoSum Command",5.5,0]]},{"n":"Topic 5 — Formatting Data","l":[["Formatting Data as Currency Values",5.8,0],["Formatting Dates in Excel",5.9,0],["Using Conditional Formatting",5.8,0]]},{"n":"Topic 6 — Excel Tables, Sorting & Filtering","l":[["Understanding Excel List Structure",8.9,0],["Format a List as a Table",11.2,0],["Sorting a List Using Single Level Sort",7.6,0],["Sorting a List Using Multi-Level Sorts",8.9,0],["Filter an Excel List Using the AutoFilter Tool",7.2,0],["Multi-Column Filtering Using the AutoFilter Tool",5.8,0],["Filtering Excel Tables with Slicers",9.4,0],["Using the Freeze Panes Tool",3.4,0]]},{"n":"Topic 7 — Excel Text Functions","l":[["Introduction to Excel Text Functions",2.7,0],["Using Excel's LEFT(), RIGHT() and MID() Functions",5.4,0],["Using Excel's LEN() Function",2.5,0],["Using Excel's SEARCH() Function",4.9,0],["Using Excel's CONCAT() Function",2.8,0],["Using Excel's TRIM() & CLEAN() Functions",3.1,0]]},{"n":"Topic 8 — Data Cleaning & Data Validation","l":[["Using Conditional Formatting to Find Duplicates",10.9,0],["Removing Duplicates",8.2,0],["Understanding the Need for Excel Data Validation",7.1,0],["Cleaning Excel Data Values",7.8,0],["Cleaning Excel Numeric Values",9.6,0],["Creating an Excel Data Validation List",5.1,0],["Data Validation Enforced by Custom Formulas",8.8,0],["PROJECT 1 — Data Cleaning (Entry Level)",20.0,3]]},{"n":"Topic 9 — Conditional & Logical Functions","l":[["Introduction to Excel Conditional Functions",2.7,0],["Working with Excel Name Ranges",3.4,0],["Using Excel's IF() Function",3.9,0],["Nesting Functions with Excel",3.0,0],["Nesting Excels AND() Function within the IF() Function",6.3,0],["Using Excel's COUNTIF() Function",2.2,0],["Using Excel's SUMIF() Function",2.9,0],["Excel SUMIF vs. SUMIFS Functions",3.8,0]]},{"n":"Topic 10 — Lookup Functions","l":[["Introduction to Excel Lookup Functions",2.0,0],["Microsoft Excel VLOOKUP() Function",5.7,0],["TIP - Don't Forget Absolute References",3.0,0],["Using Excel's IFERROR() Function",4.3,0],["Microsoft Excel INDEX() Function",4.5,0],["Microsoft Excel MATCH() Function",4.1,0],["Microsoft Excel INDEX() and MATCH() Function Combined",3.9,0]]},{"n":"Topic 11 — Dynamic Array Functions (Microsoft 365)","l":[["Microsoft Excel 365 FILTER() Function",4.5,0],["Microsoft Excel 365 SORT() Function",4.4,0],["Microsoft Excel 365 UNIQUE() Function",3.8,0],["Microsoft Excel 365 XLOOKUP() Function",4.0,0],["Microsoft Excel 365 SWITCH() Function",3.6,0],["Microsoft Excel 365 TEXTJOIN() Function",2.5,0],["Microsoft Excel 365 TEXTSPLIT() Function",2.4,0]]},{"n":"Topic 12 — Excel Charts","l":[["Creating an Excel Column Chart",7.5,0],["Working with the Excel Chart Ribbon",8.2,0],["Adding and Modifying Data on an Excel Chart",6.4,0],["Formatting an Excel Chart",8.5,0],["Excel Chart Data Labels",7.7,0],["Modifying the Excel Chart Title",5.7,0],["Working with Excel Pie Charts",6.3,0]]},{"n":"Topic 13 — PivotTables & PivotCharts","l":[["Understanding Excel PivotTables",1.2,0],["Creating an Excel PivotTable",2.5,0],["Placing Fields in the PivotTable",3.6,0],["Modifying the PivotTable Layout",2.9,0],["Understanding Excel PivotTable Summary Calculation Defaults",2.8,0],["Modifying Excel PivotTable Calculations",2.1,0],["Grouping PivotTable Data",2.1,0],["Grouping PivotTables by Date Values",3.2,0],["Filtering PivotTable Data",2.7,0],["Filtering with the Slicer Tool",2.9,0],["Creating PivotCharts",3.9,0],["Consolidating Data from Multiple Worksheets",5.0,0],["PROJECT 2 — Excel Sales Dashboard",30.0,3]]},{"n":"Topic 14 — Power Query","l":[["Introduction to Excel Power Query",5.8,0],["Intro to this Sections Data (Customers & Orders)",2.7,0],["Creating a Data Connection in Excel Power Query",3.1,0],["Sorting and Filtering Power Query Data",2.4,0],["Removing Columns from a Data Set",1.5,0],["Loading Data to Excel",2.9,0],["Creating Power Query Conditional Columns",4.7,0],["Creating Power Query Calculated Columns",3.3,0],["Creating Relationships between Data Sets",4.3,0],["Editing Power Query Steps",5.3,0],["PROJECT 3 — Automated Report with Power Query",25.0,3]]},{"n":"Topic 15 — Power Pivot & the Excel Data Model","l":[["Introduction to Excel Power Pivot",3.6,0],["Why PowerPivot?",5.9,0],["Creating Data Models with PowerPivot",4.4,0],["Excel Power Pivot Data Model Relationships",4.7,0],["Creating PivotTables based on Data Models",4.7,0],["Excel Power Pivot KPIs",8.6,0],["Excel Practice Lab: Interview-Style Excel Test",15.0,0]]}]},{"n":"Phase 3 — Statistics","t":[{"n":"Topic 16 — Descriptive Statistics","l":[["What Is Statistics & Why Every Analyst Needs It",5.0,0],["Understanding the difference between a population and a sample",3.5,0],["The various types of data we can work with",4.0,0],["Levels of measurement",3.0,0],["Categorical variables. Visualization techniques for categorical variables",4.0,0],["Numerical variables. Using a frequency distribution table",3.0,0],["Histogram charts",2.5,0],["Cross tables and scatter plots",3.5,0],["The main measures of central tendency: mean, median and mode",4.0,0],["Measuring skewness",2.5,0],["Measuring how data is spread out: calculating variance",4.0,0],["Standard deviation and coefficient of variation",4.0,0],["Calculating and understanding covariance",3.0,0],["The correlation coefficient",3.0,0],["Practical example",7.5,0],["Statistics in Excel: Data Analysis ToolPak Walkthrough",10.0,0]]},{"n":"Topic 17 — Inferential Statistics & Hypothesis Testing","l":[["Introduction to inferential statistics",1.0,0],["What is a distribution?",3.0,0],["The Normal distribution",3.0,0],["Understanding the central limit theorem",4.0,0],["Standard error",2.0,0],["Working with estimators and estimates",2.5,0],["Confidence intervals - an invaluable tool for decision making",2.5,0],["Calculating confidence intervals within a population with a known variance",4.0,0],["Student's T distribution",3.0,0],["Calculating confidence intervals within a population with an unknown variance",4.0,0],["What is a margin of error and why is it important in Statistics?",2.5,0],["The null and the alternative hypothesis",4.0,0],["Establishing a rejection region and a significance level",4.0,0],["Type I error vs Type II error",3.0,0],["What is the p-value and why is it one of the most useful tools for statisticians",4.0,0],["Test for the mean. Population variance known",3.5,0],["Test for the mean. Population variance unknown",3.5,0],["Test for the mean. Dependent samples",4.0,0],["Test for the mean. Independent samples (Part 1)",3.0,0],["Test for the mean. Independent samples (Part 2)",3.0,0],["Practical example: hypothesis testing",5.0,0]]},{"n":"Topic 18 — Regression Analysis","l":[["Introduction to regression analysis",1.0,0],["Correlation and causation",3.0,0],["The linear regression model made easy",4.0,0],["What is the difference between correlation and regression?",1.5,0],["A practical example - Reinforced learning",4.0,0],["What is R-squared and how does it help us?",3.5,0],["The ordinary least squares setting and its practical applications",2.0,0],["Studying regression tables",3.5,0],["The multiple linear regression model",2.5,0],["The adjusted R-squared",2.5,0],["Dummy variables",3.5,0],["Practical example: regression analysis",7.5,0],["PROJECT 4 — Statistical Analysis in Excel",20.0,3]]}]},{"n":"Phase 4 — SQL & Data Warehousing","t":[{"n":"Topic 19 — Introduction to SQL & Databases","l":[["What is SQL and Databases",3.4,0],["What is DBMS and SQL Server",3.2,0],["Databases vs Spreadsheets",5.8,0],["Types of Databases",3.1,0],["Why Learn SQL",3.1,0],["SQL as a Declarative Language",2.9,0],["Types of SQL Commands",3.5,0],["SQL Keywords and Syntax Conventions",1.6,0],["Relational Database Essentials",4.5,0],["Database Terminology",4.2,0],["Relational Schemas: Primary Key",4.2,0],["Relational Schemas: Foreign Key",4.4,0],["Relational Schemas: Unique Key and NULL Values",3.9,0],["Table Relationships",4.5,0],["Environment Setup: SQL Server, SSMS and Databases",8.7,0],["Creating Databases & Loading Course Data",8.9,0]]},{"n":"Topic 20 — SELECT Query","l":[["What is SQL Query",2.4,0],["Components of SQL",3.5,0],["SELECT & FROM",5.4,0],["WHERE Clause",5.7,0],["ORDER BY Clause",8.3,0],["GROUP BY Clause",8.5,0],["HAVING Clause",7.8,0],["DISTINCT Keyword",3.5,0],["TOP Clause",5.8,0],["Coding & Execution Order",4.2,0]]},{"n":"Topic 21 — Filtering Data","l":[["Intro - What is Data Filtering",2.0,0],["Comparison Operators",9.0,0],["AND Operator",4.7,0],["OR Operator",4.5,0],["NOT Operator",4.3,0],["BETWEEN Operator",4.5,0],["IN Operator",4.9,0],["LIKE Operator",8.0,0]]},{"n":"Topic 22 — Data Types, DDL & DML","l":[["Introduction to SQL Server Data Types",3.5,0],["String Data Types: VARCHAR, NVARCHAR and CHAR",5.3,0],["Integer Data Types: TINYINT, SMALLINT, INT and BIGINT",5.0,0],["Fixed and Floating-Point Types: DECIMAL, NUMERIC, FLOAT and REAL",5.2,0],["CREATE Command",6.8,0],["ALTER Command",4.7,0],["DROP Command",2.5,0],["INSERT Command",12.3,0],["UPDATE Command",7.7,0],["DELETE Command",4.9,0]]},{"n":"Topic 23 — SQL Joins","l":[["Intro - What is Combining Data",2.3,0],["Introduction to JOINs",7.7,0],["INNER JOIN",14.3,0],["LEFT JOIN",12.2,0],["RIGHT JOIN",10.8,0],["FULL JOIN",9.7,0],["LEFT ANTI JOIN",9.4,0],["CROSS JOIN",9.2,0],["How to Choose the Correct Join",2.8,0],["Multiple Table Joins",11.9,0],["Using Aggregate Functions with Joins",3.2,0]]},{"n":"Topic 24 — SQL Set Operators","l":[["SET Rules & Syntax",6.3,0],["UNION",4.4,0],["UNION ALL",3.8,0],["EXCEPT",4.0,0],["Use Case: Combine Information",7.0,0]]},{"n":"Topic 25 — String & Numeric Functions","l":[["SQL Functions",4.6,0],["CONCAT",4.0,0],["UPPER & LOWER",4.0,0],["TRIM",5.2,0],["REPLACE",4.6,0],["LEN",2.9,0],["LEFT & RIGHT",5.7,0],["SUBSTRING",6.4,0],["Number Functions",6.4,0],["ROUND()",2.0,0]]},{"n":"Topic 26 — Date & Time Functions","l":[["Overview Date & Time Functions",2.3,0],["DAY, MONTH, YEAR",3.9,0],["DATEPART",5.8,0],["DATETRUNC",5.0,0],["EOMONTH",3.4,0],["Use Cases: Date Extraction",7.2,0],["CAST",3.9,0],["DATEADD",4.8,0],["DATEDIFF",3.3,0]]},{"n":"Topic 27 — NULL Functions","l":[["Introduction to NULLs",2.4,0],["COALESCE vs ISNULL",6.7,0],["Handling NULL: Data Aggregation",6.0,0],["Handling NULL: Mathematical Operations",4.7,0],["IS NULL & IS NOT NULL",3.1,0],["NULL vs Empty vs Blank",3.8,0]]},{"n":"Topic 28 — CASE WHEN Statement","l":[["Introduction to CASE Statements",6.4,0],["Use Case: Categorizing Data",6.7,0],["CASE Rules",5.3,0],["Use Case: Mapping Values",6.6,0],["Use Case: Handling NULLs",10.6,0]]},{"n":"Topic 29 — Subqueries & Common Table Expressions (CTEs)","l":[["Introduction to Subquery",2.0,0],["Subquery Categories",1.5,0],["Subquery in FROM",5.0,0],["Subquery in SELECT",4.0,0],["Subquery in WHERE",4.0,0],["Subquery Using IN Operator",4.0,0],["Correlated Subquery",6.0,0],["Subquery Using EXISTS",6.5,0],["Introduction to CTE",3.0,0],["Standalone CTE",4.0,0],["Multiple Standalone CTE",4.0,0],["CTE Best Practices",2.0,0]]},{"n":"Topic 30 — Window Functions","l":[["Window Functions vs GROUP BY",9.5,0],["Syntax of Window Functions",7.5,0],["Window PARTITION BY",10.3,0],["Window ORDER BY",9.2,0],["Window Frame",12.9,0],["Introduction to Window Aggregate Functions",2.5,0],["COUNT() OVER()",8.7,0],["SUM() OVER()",12.0,0],["AVG() OVER()",10.0,0],["Running Total with SUM() OVER()",5.0,0],["Moving Average with AVG() OVER()",5.0,0],["Introduction to Ranking Functions",2.0,0],["Window ROW_NUMBER",3.0,0],["Window RANK",2.5,0],["Window DENSE_RANK",2.5,0],["Use Cases: Top/Bottom N Analysis",4.0,0],["Window NTILE",5.5,0],["Introduction to Window Value Functions",2.0,0],["Window LEAD & LAG",6.0,0],["Use Case: Month-Over-Month (MoM)",4.0,0],["Use Case: Customer Retention",4.0,0]]},{"n":"Topic 31 — Views, Temporary Tables & SQL for BI","l":[["What Is a View",2.5,0],["Views vs Tables",2.0,0],["CREATE, ALTER, DROP Views",5.0,0],["Use Case: Hide Complexity",4.0,0],["Introduction to TEMP Tables",1.5,0],["TEMP Syntax & Example",4.0,0],["SQL for BI: Building Reporting Views & Aggregate Tables",12.0,0]]},{"n":"Topic 32 — Stored Procedures, Indexes & Query Performance","l":[["Introduction to Stored Procedures",4.0,0],["Basics of Stored Procedures",3.0,0],["Parameters",4.0,0],["Introduction to Indexes",1.5,0],["Types of Indexes",1.5,0],["Clustered Index",3.0,0],["Non-Clustered Index",3.0,0],["Reading Execution Plans (Basics)",8.0,0],["Introduction to Performance Tips",1.0,0],["Performance Tips for Fetching Data",2.0,0],["Performance Tips for Filtering",3.0,0],["Performance Tips for Joining",5.0,0],["Performance Tips for Aggregation",2.0,0],["Performance Tips for Subqueries",3.0,0],["SQL Practice Lab: 30 Interview-Style Questions",25.0,0],["PROJECT 5 — SQL Business Analysis",30.0,3]]},{"n":"Topic 33 — Data Warehousing & Dimensional Modeling","l":[["What Is Business Intelligence? BI Architecture End-to-End",8.0,0],["Why Data Warehouses? OLTP vs OLAP",8.0,0],["Data Warehouse, Data Mart, Data Lake & Lakehouse",8.0,0],["ETL vs ELT — Extract, Transform, Load in Practice",10.0,0],["Writing ETL in SQL: Staging → Clean → Load",12.0,0],["Dimensional Modeling: Fact & Dimension Tables, Grain",12.0,0],["Star vs Snowflake Schema — Designing a Sales Star Schema",12.0,0],["Slowly Changing Dimensions (SCD Type 1 & 2) Basics",8.0,0],["Data Quality & Data Governance Basics",8.0,0],["Modern Cloud Data Stack Overview (Microsoft Fabric/Azure, BigQuery, Snowflake)",10.0,0],["PROJECT 6 — Design a Star Schema",15.0,3]]}]},{"n":"Phase 5 — Power BI","t":[{"n":"Topic 34 — Introducing Microsoft Power BI Desktop","l":[["Meet Power BI Desktop",3.0,0],["Power BI Desktop Interface & Workflow",4.0,0],["Introducing the Course Project",2.0,0]]},{"n":"Topic 35 — Connecting & Shaping Data (Power Query)","l":[["Power BI Front-End vs. Back-End",1.5,0],["Types of Data Connectors",4.0,0],["Connecting to a Database",3.0,0],["Extracting Data from the Web",3.0,0],["The Power Query Editor",3.0,0],["Basic Table Transformations",6.0,0],["SOLUTION: Table Transformations",3.0,0],["PRO TIP: Storage & Connection Modes",2.0,0],["Data QA & Profiling Tools",6.0,0],["Text Tools",5.0,0],["SOLUTION: Text-Specific Tools",2.0,0],["Numerical Tools",4.5,0],["SOLUTION: Numerical Tools",1.5,0],["Date & Time Tools",5.0,0],["Change Type with Locale",2.5,0],["PRO TIP: Rolling Calendars",4.0,0],["SOLUTION: Calendar Tables",1.5,0],["Index & Conditional Columns",5.0,0],["Calculated Column Best Practices",2.0,0],["Grouping & Aggregating",4.0,0],["Pivoting & Unpivoting",4.0,0],["Merging Queries",4.0,0],["Appending Queries",4.0,0],["PRO TIP: Appending Files from a Folder",4.0,0],["Data Source Settings",2.5,0],["PRO TIP: Data Source Parameters",5.0,0],["Refreshing Queries",2.0,0],["Power Query Best Practices",1.5,0],["Power BI + SQL Server: Import vs DirectQuery, Using SQL Views as Sources",10.0,0]]},{"n":"Topic 36 — Creating a Data Model","l":[["Data Modeling 101",3.0,0],["Database Normalization",2.0,0],["Fact & Dimension Tables",2.5,0],["Primary & Foreign Keys",2.5,0],["Relationships vs. Merged Tables",2.0,0],["Star & Snowflake Schemas",2.5,0],["Creating Table Relationships",4.0,0],["Managing & Editing Relationships",2.0,0],["SOLUTION: Table Relationships",2.5,0],["PRO TIP: Active & Inactive Relationships",3.0,0],["Relationship Cardinality",3.5,0],["Connecting Multiple Fact Tables",4.0,0],["Filter Context & Filter Flow",4.0,0],["Bi-Directional Filters & Ambiguity",5.0,0],["Hiding Fields from Report View",2.0,0],["SOLUTION: Filter Flow",2.5,0],["PRO TIP: Model Layouts",2.0,0],["Data Formats & Categories",3.0,0],["Creating Hierarchies",2.5,0],["Data Model Best Practices",1.0,0]]},{"n":"Topic 37 — Calculated Fields with DAX","l":[["Data Analysis Expressions 101.",1.5,0],["DAX vs. M Languages",1.5,0],["Intro to DAX Calculated Columns",4.0,0],["Intro to DAX Measures",3.0,0],["Implicit vs. Explicit Measures",3.0,0],["Quick Measures",1.0,0],["RECAP: Calculated Columns vs. Measures",1.0,0],["PRO TIP: Dedicated Measure Tables",2.0,0],["Understanding Filter Context",7.0,0],["Step-by-Step DAX Measure Calculation",3.0,0],["DAX Syntax & Operators",3.0,0],["Common DAX Function Categories",2.0,0],["Basic Math & Stats Functions",5.0,0],["Counting Functions",5.0,0],["SOLUTION: Math & Stats Functions",2.0,0],["Conditional & Logical Functions",4.0,0],["The SWITCH Function",4.0,0],["SOLUTION: Logical Functions",2.0,0],["Common Text Functions",4.0,0],["Basic Date & Time Functions",4.0,0],["Joining Data with RELATED",4.0,0],["The CALCULATE Function",9.0,0],["DAX Measure Totals",4.0,0],["SOLUTION: CALCULATE",3.0,0],["The ALL Function",5.0,0],["SOLUTION: CALCULATE & ALL.",2.0,0],["The FILTER Function",5.0,0],["Iterator (X) Functions",7.0,0],["SOLUTION: Iterators",2.0,0],["Time Intelligence Patterns",8.0,0],["SOLUTION: Time Intelligence",4.0,0],["Calculation Groups (Oct 2023)",8.0,0],["DAX Query View (Nov 2023)",5.0,0],["DAX Best Practices",2.0,0],["DAX Practice Lab: 20 Business Measures",20.0,0]]},{"n":"Topic 38 — Visualizing Data with Reports","l":[["The 3 Key Questions",3.0,0],["Dashboard Design Framework",2.0,0],["Sketching the Dashboard Layout",4.0,0],["Adding Report Pages & Objects",4.0,0],["Naming & Grouping Objects",1.5,0],["Cards & Multi-Row Cards",3.0,0],["New Card Visual (Nov 2023)",6.0,0],["Building & Formatting Charts",1.5,0],["Line Charts",3.0,0],["PRO TIP: Trend Lines & Forecasts",2.0,0],["KPI Cards",4.0,0],["Bar & Donut Charts",3.0,0],["Basic Filtering Options",4.0,0],["Table & Matrix Visuals",3.5,0],["Conditional formatting",2.5,0],["Top N Filtering",2.0,0],["Top N Text Cards",2.5,0],["Map Visuals",3.0,0],["Report Slicers",3.5,0],["PRO TIP: HASONEVALUE",2.0,0],["PRO TIP: Advanced Conditional Formatting",3.0,0],["Drill Up & Drill Down",4.0,0],["Drillthrough Filters",4.0,0],["Editing Report Interactions",4.0,0],["Adding Bookmarks",4.0,0],["PRO TIP: Custom Navigation Buttons",4.0,0],["PRO TIP: Slicer Panels",4.0,0],["Numeric Range Parameters",5.0,0],["Fields Parameters",4.0,0],["PRO TIP: Custom Tool Tips",3.5,0],["Importing Custom Visuals",2.5,0],["Visual Calculations (Feb 2024)",8.0,0],["Managing & Viewing Roles",3.0,0],["Mobile Layouts",2.5,0],["Data Visualization Best Practices",1.0,0]]},{"n":"Topic 39 — Report Performance Optimization","l":[["The Optimize Ribbon",2.0,0],["Performance Analyzer",5.0,0],["External Tools",2.0,0]]},{"n":"Topic 40 — Power BI Service & Deployment","l":[["Power BI Service: Workspaces, Publishing & Sharing (Apps, Links)",10.0,0],["Scheduled Refresh & On-Premises Data Gateway",8.0,0],["Row-Level Security (RLS) in the Service — Testing Roles",6.0,0],["Subscriptions, Data Alerts & Exporting Reports",6.0,0],["Microsoft Fabric Overview for Power BI Developers",8.0,0],["Build-Along: Finance P&L Dashboard (BI Developer Workflow)",30.0,0],["PROJECT 7 — Power BI Sales Performance Dashboard",25.0,3],["PROJECT 8 — Marketing Analytics Dashboard",30.0,3]]}]},{"n":"Phase 6 — Tableau","t":[{"n":"Topic 41 — Tableau Basics","l":[["What is Tableau & Course Overview",3.0,0],["Connecting Tableau to a Data File - CSV File",4.0,0],["Navigating Tableau",5.0,0],["Creating Calculated Fields",4.0,0],["Adding Colors",3.0,0],["Adding Labels and Formatting",6.0,0],["Exporting Your Worksheet",3.5,0]]},{"n":"Topic 42 — Time Series, Aggregation & Filters","l":[["Working with Data Extracts in Tableau",4.0,0],["Working with Time Series",6.0,0],["Understanding Aggregation, Granularity, and Level of Detail",6.0,0],["Creating an Area Chart & Learning About Highlighting",4.0,0],["Adding a Filter and Quick Filter",5.0,0]]},{"n":"Topic 43 — Joins, Relationships, Maps & Your First Dashboard","l":[["Relationships vs Joins",2.0,0],["Joining Data in Tableau",5.0,0],["Joins With Duplicate Values",2.0,0],["The Data Model",8.0,0],["Working with Relationships in Tableau",7.0,0],["Data Blending in Tableau",6.0,0],["Creating a Map, Working with Hierarchies",6.0,0],["Creating a Scatter Plot, Applying Filters to Multiple Worksheets",6.0,0],["Let's Create our First Dashboard!",5.0,0],["Adding an Interactive Action - Filter",5.0,0],["Adding an Interactive Action - Highlighting",6.0,0],["Dual Axis Chart",5.0,0]]},{"n":"Topic 44 — Advanced Data Preparation & Calculations","l":[["What Format Your Data Should Be In",3.0,0],["Data Interpreter",5.0,0],["Pivot",2.5,0],["Mapping: how to Set Geographical Roles",3.0,0],["Creating Table Calculations for Gender",4.0,0],["Creating Bins and Distributions For Age",4.0,0],["Leveraging the Power of Parameters",5.0,0],["Custom Territories Via Groups",5.0,0],["Clustering In Tableau",5.0,0]]},{"n":"Topic 45 — Advanced Dashboards & Storytelling in Tableau","l":[["How to Create a Tree Map Chart",2.0,0],["Creating a Customer Segmentation Dashboard",5.0,0],["Advanced Dashboard Interactivity",4.0,0],["Analyzing the Customer Segmentation Dashboard *",5.0,0],["Creating a Storyline",7.0,0],["Viz in Tooltip",5.0,0],["AI Features in Tableau",7.0,0],["Explain Data & Smart Insights",9.0,0],["PROJECT 9 — Tableau Business Dashboard",25.0,3]]}]},{"n":"Phase 7 — Python","t":[{"n":"Topic 46 — Python Fundamentals for Analysts","l":[["What Is Python & Why Analysts Use It — Setting Up Jupyter / Google Colab",8.0,0],["Types of variables",5.0,0],["Using Variables",8.2,0],["Boolean Variables and Operators",4.8,0],["The \"If\" statement",7.8,0],["The \"For\" Loop",6.9,0],["What is a List?",2.0,0],["Let's create some lists",4.0,0],["Using the [] brackets",3.0,0],["Slicing",4.0,0],["Functions in Python",4.0,0],["Creating Your First Function",5.0,0],["Dictionaries in Python",4.0,0],["Packages in Python",5.0,0],["Numpy and Arrays in Python",5.0,0],["Python Basics Practice Lab",15.0,0]]},{"n":"Topic 47 — Data Analysis with pandas","l":[["Introduction to pandas: Series & DataFrames",8.0,0],["Importing data into Python",5.0,0],["Exploring your dataset",6.0,0],["Renaming Columns of a Dataframe",2.5,0],["Subsetting dataframes in Pandas",8.0,0],["Basic operations with a Data Frame",5.0,0],["Filtering a Data Frame",8.0,0],["Handling Missing Values & Duplicates in pandas",10.0,0],["Fixing Data Types, Text & Dates in pandas",10.0,0],["GroupBy, Aggregations & Pivot Tables in pandas",10.0,0],["Merging & Concatenating DataFrames (SQL-style joins)",8.0,0],["Descriptive Statistics & Correlation with pandas",8.0,0],["Time Series Basics in pandas: Resample & Rolling Averages",10.0,0],["Exploratory Data Analysis (EDA) Workflow",12.0,0],["Python Practice Lab: 25 pandas Exercises",20.0,0]]},{"n":"Topic 48 — Data Visualization with Python","l":[["Introduction to Seaborn.",5.0,0],["Visualizing With Seaborn: Part 1.",5.0,0],["What is a Category data type?",4.0,0],["Histograms",4.0,0],["Violinplots vs Boxplots",5.0,0],["Working with Subplots()",6.0,0],["Creating a Facet Grid",6.0,0],["Interactive Charts with Plotly",8.0,0],["HOMEWORK: World Trends",6.0,0]]},{"n":"Topic 49 — Python for Automation & Forecasting","l":[["Connecting Python to SQL Databases & Excel Files",8.0,0],["Getting Data from APIs & JSON Files",8.0,0],["Automating a Recurring Excel Report with Python",10.0,0],["Forecasting & Predictive Analytics Basics",12.0,0],["PROJECT 10 — Python EDA & Sales Forecast",25.0,3]]}]},{"n":"Phase 8 — AI, Portfolio & Career","t":[{"n":"Topic 50 — AI Foundations for Data Analysts","l":[["What is AI for Data Analysts?",7.9,0],["How Analysts Use ChatGPT in Real Jobs",7.2,0],["Prompt Engineering for Analysts",13.7,0],["Writing Better Data Prompts",21.7,0],["AI for Business Insights Generation",20.3,0]]},{"n":"Topic 51 — AI Across the Analyst Toolkit (Excel, SQL, Power BI, Python)","l":[["Using ChatGPT to Generate Excel Formulas",7.0,0],["AI for Cleaning Messy Data",6.0,0],["What Is ChatGPT & Copilot",2.0,0],["ChatGPT Prompt Structure",3.0,0],["Natural Language to T-SQL",7.0,0],["Debugging T-SQL with ChatGPT",5.0,0],["Explaining T-SQL Queries with AI",4.0,0],["Microsoft Copilot for Power BI",10.0,0],["Smart Narrative Visual",7.0,0],["AI Forecasting",8.0,0],["AI Data Cleaning Scripts",8.0,0],["Building AI-Powered Reports with Python",10.0,0]]},{"n":"Topic 52 — Report Automation with Power Automate","l":[["Power Automate for Analysts: Scheduled Report Emails & KPI Alerts",12.0,0],["Automated KPI Alerts",8.0,1],["PROJECT 11 — AI-Assisted Analysis & Automated Report",20.0,3]]},{"n":"Topic 53 — Data Storytelling & Business Communication","l":[["What Is Data Storytelling & Why Insights Fail Without It",8.0,0],["Choosing the Right Chart for the Question",10.0,0],["Dashboard Design Principles: Layout, Color & Accessibility",10.0,0],["Turning Dashboards into Business Stories",8.0,0],["Writing Client Insights Using AI",6.0,0],["AI for Stakeholder Communication",5.0,0],["Writing an Executive Summary & Recommendations",8.0,0],["Presenting to Stakeholders: Structure & Delivery (in English)",10.0,0],["PROJECT 12 — Client Insights Report",25.0,3]]},{"n":"Topic 54 — Career Launch: Job Readiness","l":[["Building a Data Analyst CV & LinkedIn Profile",10.0,0],["Your Portfolio: GitHub, Power BI & Tableau Public",10.0,0],["Job Search Strategy: Wuzzuf, LinkedIn & Bayt (Egypt & Gulf)",8.0,0],["Cracking the Technical Interview: SQL, Excel & Case Questions",15.0,0],["Mock Interview Walkthrough (Technical + HR)",20.0,0]]},{"n":"Topic 55 — Final Capstone: End-to-End BI & Analytics Solution","l":[["Capstone Kickoff: Client Brief, Data & Grading Rubric",10.0,3],["Final Capstone — End-to-End BI & Analytics System",45.0,3],["Capstone Walkthrough & Review Session",30.0,3]]}]}]},{"id":"de","name":"Data Engineering","color":"#f47230","src":"Data_Engineering-V4.pdf + Syllabus","s":[{"n":"Database Management","t":[{"n":"Database Fundamentals","l":[["What is a Database",36.0,0],["Relational vs NoSQL",36.0,0],["DBMS Overview",36.0,0],["Use Cases in Data Engineering",36.0,0]]},{"n":"ERD & Data Modeling","l":[["Intro to ERD",36.0,0],["Entities, Attributes, Relationships",36.0,0],["Cardinality",36.0,0],["ERD Notations",36.0,0],["ERD → Relational Schema",36.0,0]]},{"n":"Database Design & Mapping","l":[["Tables, Columns, Keys",36.0,0],["Primary & Foreign Keys",36.0,0],["Mapping Rules",36.0,0],["Relationships in Tables",36.0,0],["Constraints (NOT NULL, UNIQUE…)",36.0,0],["Normalization Basics",36.0,0]]},{"n":"SQL for Database Management","l":[["DDL, DML, DQL, DCL",36.0,0],["CRUD Operations",36.0,0],["Joins",36.0,0],["Subqueries & CTEs",36.0,0],["Aggregations & GROUP BY",36.0,0]]},{"n":"Database Optimization","l":[["Indexing",36.0,0],["Query Optimization",36.0,0],["Execution Plans",36.0,0],["Partitioning",36.0,0],["Performance Tuning",36.0,0]]}]},{"n":"Python for Data Engineering","t":[{"n":"Python Fundamentals","l":[["Syntax, Variables & Types",52.2,0],["Control Flow",52.2,0],["Functions",52.2,0],["Error Handling",52.2,0],["OOP: Classes & Inheritance",52.2,0]]},{"n":"Data Structures & Files","l":[["Lists, Tuples, Dicts, Sets",52.2,0],["String Manipulation",52.2,0],["Reading & Writing Files",52.2,0],["Working with Paths",52.2,0]]},{"n":"Data Processing","l":[["NumPy",52.2,0],["Pandas DataFrames",52.2,0],["Filtering & Aggregation",52.2,0],["Transformation Basics",52.2,0]]},{"n":"Data Cleaning","l":[["Missing Values",52.2,0],["Cleaning Techniques",52.2,0],["Type Conversions",52.2,0],["Normalization & Formatting",52.2,0],["Advanced Pandas",52.2,0]]},{"n":"APIs, Scraping & Automation","l":[["REST API Basics",52.2,0],["requests Library",52.2,0],["JSON Parsing",52.2,0],["Web Scraping (BeautifulSoup)",52.2,0],["Automation Scripts & Scheduling",52.2,0]]}]},{"n":"Data Warehousing & ETL","t":[{"n":"DWH Fundamentals","l":[["What is a DWH",76.2,0],["OLTP vs OLAP",76.2,0],["DWH vs Data Lake",76.2,0],["Types of DWH",76.2,0]]},{"n":"Dimensional Modeling","l":[["Fact Tables",76.2,0],["Dimension Tables",76.2,0],["Grain",76.2,0],["Slowly Changing Dimensions",76.2,0],["Best Practices",76.2,0]]},{"n":"Schema Design","l":[["Star Schema",76.2,0],["Snowflake Schema",76.2,0],["When to Use Each",76.2,0],["Real-world Examples",76.2,0]]},{"n":"DWH Architecture","l":[["Staging / Core / Presentation",76.2,0],["Data Flow",76.2,0],["On-prem vs Cloud",76.2,0],["Modern Data Stack",76.2,0],["Lakehouse",76.2,0]]},{"n":"ETL / ELT","l":[["ETL vs ELT",76.2,0],["Extraction Techniques",76.2,0],["Transformation Strategies",76.2,0],["Incremental vs Full Load",76.2,0],["Pipelines Overview",76.2,0]]},{"n":"DWH Performance","l":[["Query Optimization",76.2,0],["Partitioning",76.2,0],["Materialized Views",76.2,0]]}]},{"n":"dbt","t":[{"n":"dbt Fundamentals & Setup","l":[["What is dbt",72.9,0],["Architecture & Workflow",72.9,0],["CLI & Setup",72.9,0],["Connect to a Warehouse",72.9,0]]},{"n":"Models & Project Structure","l":[["staging / intermediate / marts",72.9,0],["Sources & Seeds",72.9,0],["Materializations",72.9,0],["Best Practices",72.9,0]]},{"n":"Testing & Data Quality","l":[["Built-in Tests",72.9,0],["Custom Tests",72.9,0],["Handling Bad Data",72.9,0]]},{"n":"Docs & Lineage","l":[["Auto Docs",72.9,0],["Lineage Graph",72.9,0],["Docs Hosting",72.9,0]]}]},{"n":"Data Governance & NoSQL","t":[{"n":"Governance","l":[["Ownership & Stewardship",66.7,0],["Data Quality",66.7,0],["Security & Access Control",66.7,0],["Catalog & Lineage",66.7,0],["Compliance",66.7,0]]},{"n":"NoSQL (MongoDB)","l":[["NoSQL Types",66.7,0],["Data Modeling",66.7,0],["Querying & Aggregation",66.7,0],["CAP, Scaling, Replication",66.7,0]]}]},{"n":"Cloud (Azure)","t":[{"n":"Storage","l":[["Azure Storage & ADLS Gen2",81.8,0],["Blob Storage",81.8,0],["File Formats (Parquet…)",81.8,0]]},{"n":"Ingestion (ADF)","l":[["Pipelines & Activities",81.8,0],["Linked Services & Datasets",81.8,0],["Copy Activity",81.8,0],["Triggers",81.8,0]]},{"n":"Processing (Databricks / Synapse)","l":[["Databricks & Spark",81.8,0],["Batch Processing",81.8,0],["Delta Lake",81.8,0],["Synapse Serverless SQL",81.8,0]]}]},{"n":"Big Data & Orchestration","t":[{"n":"Big Data & Hadoop","l":[["3Vs, Batch vs Real-time",100.0,0],["Hadoop Architecture",100.0,0],["HDFS",100.0,0],["YARN",100.0,0],["MapReduce",100.0,0]]},{"n":"Apache Spark","l":[["Spark Architecture",100.0,0],["RDDs & DataFrames",100.0,0],["Spark SQL",100.0,0],["Joins & Aggregation",100.0,0],["Lazy Eval, Caching, Partitioning",100.0,0]]},{"n":"Apache Kafka","l":[["Producers / Consumers / Brokers",100.0,0],["Topics & Partitions",100.0,0],["Consumer Groups",100.0,0],["Kafka + Spark Streaming",100.0,0]]},{"n":"Apache Airflow","l":[["DAGs, Tasks, Operators",100.0,0],["Scheduling",100.0,0],["Dependencies & Retries",100.0,0],["Monitoring & Logging",100.0,0]]},{"n":"End-to-End Architecture","l":[["Batch vs Streaming Architecture",100.0,0],["Kafka + Spark + Airflow",100.0,0],["Data Lake Architecture",100.0,0]]}]},{"n":"AI for Data & Deployment","t":[{"n":"AI in Pipelines","l":[["LLMs in ETL",90.0,0],["Parsing Unstructured Data (NER, OCR)",90.0,0],["Docling Enrichment",90.0,0],["Vector DBs (Milvus)",90.0,0],["HuggingFace in a Pipeline",90.0,0]]},{"n":"DevOps for DE","l":[["Git",90.0,0],["Docker",90.0,0],["CI/CD (GitHub Actions)",90.0,0],["Monitoring (Prometheus/Grafana)",90.0,0],["REST API for Data",90.0,0]]}]},{"n":"Capstone","t":[{"n":"Capstone Project","l":[["PROJECT — Design the Pipeline",180.0,3],["PROJECT — Build the DWH",180.0,3],["PROJECT — Orchestrate with Airflow",180.0,3],["PROJECT — Power BI on Top",180.0,3],["PROJECT — Present & Document",180.0,3]]}]}]},{"id":"ai","name":"AI Automation","color":"#00a888","src":"starter plan (edit freely)","s":[{"n":"Foundations","t":[{"n":"LLM Basics","l":[["How LLMs Work (tokens, context)",75.0,0],["Prompt Engineering Patterns",75.0,0],["Structured Output (JSON)",75.0,0],["Choosing a Model & Cost",75.0,0]]},{"n":"APIs for Automation","l":[["HTTP, REST & Webhooks",75.0,0],["Auth: API Keys & OAuth",75.0,0],["Calling an LLM API from Python",75.0,0],["Postman / curl Practice",75.0,0]]}]},{"n":"No-Code / Low-Code Automation","t":[{"n":"n8n","l":[["n8n Setup (self-host / cloud)",105.0,0],["Triggers, Nodes & Expressions",105.0,0],["Google Sheets + Gmail Flow",105.0,0],["Error Handling & Retries",105.0,0],["PROJECT — Daily Report Bot",105.0,3]]},{"n":"Make / Zapier","l":[["Scenarios & Routers",105.0,0],["Data Mapping",105.0,0],["Iterators & Aggregators",105.0,0]]}]},{"n":"Python Automation","t":[{"n":"Scripting","l":[["Files, Excel & PDFs",120.0,0],["Scheduling (cron / Task Scheduler)",120.0,0],["Web Scraping",120.0,0],["Telegram / Slack Bots",120.0,0]]}]},{"n":"AI Agents & RAG","t":[{"n":"RAG","l":[["Embeddings & Vector DBs",106.7,0],["Chunking & Retrieval",106.7,0],["LangChain / LlamaIndex Basics",106.7,0],["PROJECT — Chat with Your PDFs",106.7,3]]},{"n":"Agents","l":[["Tool Calling",106.7,0],["MCP Servers",106.7,0],["Multi-step Agents",106.7,0],["Evaluation & Guardrails",106.7,0],["PROJECT — AI Agent for a Real Workflow",106.7,3]]}]},{"n":"Deploy & Sell","t":[{"n":"Ship It","l":[["Docker Basics",90.0,0],["Deploying a Bot / API",90.0,0],["Monitoring & Logs",90.0,0],["PROJECT — Portfolio Case Study",90.0,3]]}]}],"real":1},{"id":"net","name":"Networking","color":"#d28e05","src":"KODAMINE_Network_Engineering_Course_Content_v4.xlsx","s":[{"n":"LEVEL 0 — START HERE — Orientation & Lab Setup","t":[{"n":"Topic 1 — Welcome & How This Course Works","l":[["Why Networking Still Matters: Cloud, AI, Security & Data",6.0,0],["Career Paths: NOC, Support, Admin, Security, NetDevOps",6.0,0],["The CCNA 200-301 Exam: What It Covers and How This Course Maps to It",7.0,0],["How Every Lesson Works: See It → Break It → Fix It → Explain → Automate",5.0,0]]},{"n":"Topic 2 — Build Your Lab Environment","l":[["Your Lab Toolbox: Packet Tracer, Containerlab, Wireshark, Linux, Python",6.0,0],["LAB — Install Cisco Packet Tracer and Run Your First Topology",15.0,1],["LAB — Set Up Linux with WSL2 (or a VM) for Network Work",18.0,1],["LAB — Install Wireshark and Capture Your First Packets",15.0,1],["LAB — Python, VS Code and Git: Run the Course Checker for the First Time",15.0,1],["LAB — Docker and Containerlab: Start a 2-Router Virtual Network",20.0,1],["LAB — Your Lab Notebook on GitHub: Document Every Lab from Day One",12.0,1]]}]},{"n":"LEVEL 1 — Network Fundamentals","t":[{"n":"Topic 3 — How Data Travels","l":[["What Is a Network? LAN, WAN, WLAN and the Internet",7.0,0],["The OSI and TCP/IP Models — Explained with One Web Request",8.0,0],["TCP vs UDP, Ports and Sockets",7.0,0],["IP, TCP and UDP Headers, Field by Field",7.0,0],["ICMP, MTU and Fragmentation",6.0,0],["LAB — Watch Encapsulation Live in Wireshark: Ethernet → IP → TCP → HTTP",20.0,1],["LAB — Packet Tracer Simulation Mode: Follow One Packet Hop by Hop",18.0,1],["LAB — The TCP 3-Way Handshake and a Refused Connection, Captured",18.0,1],["LAB — Read Every Header Field in a Real Capture",18.0,1],["LAB — Find an MTU Problem with ping and Don't-Fragment",15.0,1],["BREAK/FIX — 3 Tickets: Wrong Port, Blocked Port, Service Not Listening",15.0,2]]},{"n":"Topic 4 — Devices, Cabling & Interfaces","l":[["Switch, Router, Firewall, Access Point, Controller — Who Does What",7.0,0],["Copper vs Fiber, Speed, Duplex and Auto-Negotiation",7.0,0],["LAB — Cable a Small Office in Packet Tracer and Read 'show interfaces'",18.0,1],["LAB — Find a Duplex Mismatch and a Bad Cable from Interface Counters",18.0,1],["BREAK/FIX — 3 Tickets: Interface Down, Err-Disabled, CRC Errors",15.0,2]]},{"n":"Topic 5 — Ethernet, MAC Addresses & ARP","l":[["MAC Addresses and Ethernet Frames",7.0,0],["ARP: How a Host Finds the MAC Address of the Next Hop",7.0,0],["LAB — Capture ARP and Watch the ARP Cache Fill",18.0,1],["LAB — How a Switch Learns: Watch the MAC Address Table Grow",18.0,1],["BREAK/FIX — Duplicate IP and Stale ARP Entry",15.0,2]]},{"n":"Topic 6 — IPv4 Addressing & Subnetting","l":[["IPv4 Structure, Binary and Private vs Public Addresses",8.0,0],["Subnet Masks and CIDR without Fear",8.0,0],["Subnetting Fast: Network, Broadcast and Host Range",10.0,0],["VLSM: Design an Addressing Plan for a Real Company",8.0,0],["LAB — Subnetting Drill: 20 Timed Questions with Instant Feedback",20.0,1],["LAB — Address a Multi-Department Network (Packet Tracer)",20.0,1],["LAB — Build a Subnet Calculator in Python (ipaddress module)",20.0,1],["LAB — Subnetting Sprint 2: VLSM Plans Against the Clock",20.0,1],["BREAK/FIX — 5 Tickets: Wrong Mask, Wrong Gateway, Overlapping Subnets",18.0,2]]},{"n":"Topic 7 — IPv6 Fundamentals","l":[["Why IPv6, Notation and Address Types",8.0,0],["Link-Local, Global Unicast, ULA, SLAAC and EUI-64",8.0,0],["NDP, ICMPv6, SLAAC vs DHCPv6",8.0,0],["LAB — Configure IPv6 on Routers and Hosts and Ping Across",20.0,1],["LAB — Calculate and Verify EUI-64 Addresses",15.0,1],["LAB — Watch NDP and SLAAC Happen in a Capture",18.0,1],["LAB — Dual Stack in Containerlab: IPv4 and IPv6 Side by Side",18.0,1],["BREAK/FIX — Dual-Stack Tickets: Missing Route, Wrong Prefix",15.0,2]]},{"n":"Topic 8 — Troubleshooting Toolkit: CLI & Wireshark","l":[["ipconfig, ip, ping, traceroute — Reading the Results Correctly",7.0,0],["A Troubleshooting Method: Bottom-Up, Divide and Conquer",6.0,0],["LAB — Network Settings on Windows, macOS and Linux Clients",18.0,1],["LAB — dig, nslookup, ss and curl: Prove Where a Problem Is",18.0,1],["LAB — Extended Ping and Traceroute as Evidence",18.0,1],["LAB — Wireless Client Troubleshooting on Windows, macOS and Linux",18.0,1],["LAB — Wireshark Filters: ARP, ICMP, DNS, DHCP, TCP",20.0,1],["BREAK/FIX — 'I Can't Reach the Server': 4 Tickets, CLI Tools Only",20.0,2]]},{"n":"Topic 9 — Level 1 Project","l":[["Project Brief: Address and Document a 3-Department Office",5.0,3],["PROJECT — Build, Address, Test and Document It (with Checker)",30.0,3]]}]},{"n":"LEVEL 2 — Switching & Network Access","t":[{"n":"Topic 10 — Switch Basics & Device Management","l":[["IOS Basics: Modes, Running vs Startup Config",7.0,0],["LAB — First Switch Config: Hostname, Passwords, Banner, Management IP",20.0,1],["LAB — Save, Compare and Restore Configs",15.0,1],["BREAK/FIX — Lost Config After Reload, Wrong Management VLAN",15.0,2]]},{"n":"Topic 11 — VLANs & Trunks","l":[["Why VLANs: Segmentation without New Switches",8.0,0],["Access vs Trunk Ports, 802.1Q Tags and the Native VLAN",7.0,0],["LAB — Create VLANs and Access Ports for 3 Departments",20.0,1],["LAB — Trunk Two Switches and Verify Tags in a Capture",20.0,1],["BREAK/FIX — 3 Tickets: Wrong VLAN, Allowed-VLAN List, Native Mismatch",18.0,2],["AUTOMATE — Generate VLAN Configs from a YAML File with Python",15.0,1]]},{"n":"Topic 12 — Inter-VLAN Routing","l":[["Router-on-a-Stick vs Layer 3 Switch (SVIs)",7.0,0],["LAB — Router-on-a-Stick with Subinterfaces",20.0,1],["LAB — Inter-VLAN Routing with SVIs on a Layer 3 Switch",20.0,1],["BREAK/FIX — Hosts in One VLAN Can't Reach Another",15.0,2]]},{"n":"Topic 13 — Spanning Tree (Rapid PVST+)","l":[["Why Loops Kill Networks and How STP Prevents Them",8.0,0],["Root Bridge, Port Roles and States, PortFast, BPDU/Root/Loop Guard",8.0,0],["LAB — Watch a Loop Happen, Then Let STP Fix It",20.0,1],["LAB — Choose the Root Bridge and Tune Rapid PVST+",20.0,1],["LAB — Protect the Topology: Root Guard and Loop Guard",18.0,1],["BREAK/FIX — Wrong Root Bridge, Port Err-Disabled by BPDU Guard",15.0,2]]},{"n":"Topic 14 — EtherChannel (LACP)","l":[["Bundling Links: EtherChannel and LACP",7.0,0],["LAB — Configure an LACP EtherChannel Between Two Switches",18.0,1],["LAB — Layer 3 EtherChannel Between a Switch and a Router",18.0,1],["BREAK/FIX — Channel Won't Form: Mode and Speed Mismatches",15.0,2]]},{"n":"Topic 15 — Edge Ports: Endpoints, APs, IP Phones & PoE","l":[["Edge Port Profiles: Endpoints, Access Points, IP Phones, Virtual Hosts, Appliances",8.0,0],["LAB — Voice VLAN for IP Phones + Data VLAN on One Port",20.0,1],["LAB — Ports for an AP Trunk, a Virtualised Host and a PoE Budget",18.0,1],["BREAK/FIX — Phone Has No Power, AP Clients in the Wrong VLAN",15.0,2]]},{"n":"Topic 16 — CDP, LLDP & Network Documentation","l":[["Discovering Neighbors with CDP and LLDP",6.0,0],["LAB — Validate a Topology Diagram from CDP/LLDP Output",18.0,1],["AUTOMATE — Draw the Topology Automatically from LLDP Data (Python)",15.0,1]]},{"n":"Topic 17 — Wireless Networking","l":[["Wi-Fi Basics: Bands, Channels, Interference, Wi-Fi 6/6E/7",8.0,0],["Wireless Architectures and Security: WPA2 vs WPA3, Controllers",7.0,0],["LAB — Build a WPA3 Wireless LAN with a Controller (Packet Tracer)",20.0,1],["BREAK/FIX — Clients Can't Join: SSID, Security and VLAN Tickets",15.0,2]]},{"n":"Topic 18 — Level 2 Project","l":[["Project Brief: Campus LAN for a 3-Floor Office",5.0,3],["PROJECT — VLANs, Trunks, Inter-VLAN, STP, EtherChannel + Checker",35.0,3]]}]},{"n":"LEVEL 3 — IP Routing","t":[{"n":"Topic 19 — Routing Fundamentals","l":[["How a Router Decides: Longest Match, Admin Distance, Metrics",8.0,0],["LAB — Read a Routing Table Line by Line",18.0,1],["Route Summarization, and When OSPF, EIGRP or BGP Is Used",7.0,0],["LAB — Linux as a Router: ip route and Forwarding",15.0,1]]},{"n":"Topic 20 — Static Routing (IPv4 & IPv6)","l":[["Static, Default, Host and Floating Static Routes",7.0,0],["LAB — Connect 3 Sites with Static and Default Routes",20.0,1],["LAB — IPv6 Static Routes and a Floating Backup Route",18.0,1],["BREAK/FIX — 4 Tickets: Wrong Next Hop, Missing Return Route, Black Hole",18.0,2]]},{"n":"Topic 21 — OSPF (Single Area)","l":[["Why Dynamic Routing, and How OSPF Works",8.0,0],["Neighbors, DR/BDR, Router ID and Cost",8.0,0],["LAB — Configure Single-Area OSPFv2 on Cisco Routers",22.0,1],["LAB — OSPF in Containerlab with FRRouting (Same Ideas, Open Tools)",22.0,1],["LAB — Point-to-Point vs Broadcast Links and the DR/BDR Election",18.0,1],["LAB — OSPFv3 for IPv6",18.0,1],["BREAK/FIX — Neighbors Stuck: Area, Timers, MTU, Passive Interface",20.0,2],["AUTOMATE — Check OSPF Neighbors on Every Router with Python",15.0,1]]},{"n":"Topic 22 — First-Hop Redundancy (HSRP/VRRP)","l":[["What Happens When the Gateway Dies: HSRP and VRRP",7.0,0],["LAB — HSRP: Fail the Active Router and Watch Traffic Move",20.0,1],["LAB — VRRP on Open Routers and Reading Its Status",18.0,1],["BREAK/FIX — Read HSRP Status and Fix a Priority/Preempt Problem",15.0,2]]},{"n":"Topic 23 — Level 3 Project","l":[["Project Brief: HQ + 2 Branches with OSPF and Redundant Gateways",5.0,3],["PROJECT — Build, Break, Fix and Document It (with Checker)",35.0,3]]}]},{"n":"LEVEL 4 — Network Services & Security","t":[{"n":"Topic 24 — DHCP","l":[["DHCP DORA, Pools, Reservations and Relay",7.0,0],["LAB — DHCP Server on a Router + Relay Across VLANs",20.0,1],["LAB — Capture DORA in Wireshark",15.0,1],["BREAK/FIX — Clients Get 169.254 Addresses: 3 Tickets",15.0,2]]},{"n":"Topic 25 — DNS","l":[["How DNS Resolution Works: Records A, AAAA, CNAME, MX, NS, PTR",7.0,0],["LAB — Run Your Own DNS Server and Diagnose A, AAAA, CNAME, MX, NS, PTR",20.0,1],["BREAK/FIX — Wrong Record, Missing PTR, Wrong Resolver",15.0,2]]},{"n":"Topic 26 — NAT & PAT","l":[["Why NAT: Static NAT, Dynamic NAT and PAT",8.0,0],["LAB — PAT for an Office to the Internet + a Static NAT for a Server",20.0,1],["LAB — Read the NAT Translation Table",15.0,1],["BREAK/FIX — Inside/Outside Swapped, ACL Not Matching",15.0,2]]},{"n":"Topic 27 — NTP, Syslog & SNMP","l":[["Why Time Matters, Syslog Severities and SNMP",7.0,0],["LAB — NTP + Syslog to a Linux Server; Read Real Messages",18.0,1],["LAB — Poll a Device with SNMP (and Why SNMPv3)",15.0,1]]},{"n":"Topic 28 — Secure Device Management","l":[["SSH, Local Users, AAA with RADIUS/TACACS+",7.0,0],["LAB — Replace Telnet with SSH and Local Users",20.0,1],["LAB — AAA with a Real RADIUS Server (FreeRADIUS)",22.0,1],["LAB — Back Up and Restore Configs with SCP/SFTP",15.0,1],["BREAK/FIX — SSH Refused: Keys, VTY Lines, Wrong Domain",15.0,2]]},{"n":"Topic 29 — Access Control Lists","l":[["Standard and Extended ACLs: Order, Wildcards, Implicit Deny",8.0,0],["LAB — Write ACLs from a Security Requirement",22.0,1],["LAB — Named ACLs and Editing Without Downtime",18.0,1],["BREAK/FIX — 4 Tickets: Wrong Order, Wrong Direction, Wildcard Mistakes",18.0,2]]},{"n":"Topic 30 — Layer 2 Security","l":[["Port Security, DHCP Snooping, DAI, Storm Control",8.0,0],["LAB — Stop a Rogue DHCP Server with DHCP Snooping",20.0,1],["LAB — Dynamic ARP Inspection, Storm Control and RA Guard",20.0,1],["LAB — Port Security: Limit MACs and Recover Err-Disabled Ports",18.0,1]]},{"n":"Topic 31 — Firewalls & VPNs","l":[["Threats, Attacks and Defense in Depth — What Every Network Engineer Must Know",8.0,0],["802.1X and Network Access Control in Plain Words",7.0,0],["Firewalls, Zones and Next-Gen Firewalls — Concepts",8.0,0],["VPNs: Site-to-Site vs Remote Access, IPsec in Plain Words",8.0,0],["LAB — Linux Firewall with nftables: Allow Only What Is Needed",22.0,1],["LAB — Site-to-Site VPN with WireGuard Between Two Sites",22.0,1],["LAB — Site-to-Site IPsec VPN with strongSwan",22.0,1],["BREAK/FIX — Tunnel Up, No Traffic: Routes and Allowed IPs",15.0,2]]},{"n":"Topic 32 — QoS Basics","l":[["QoS: Classification, Marking, Queuing — When Voice Breaks",7.0,0],["LAB — Mark and Prioritise Voice Traffic",15.0,1]]},{"n":"Topic 33 — NOC Operations","l":[["A Day in the NOC: Alerts, Tickets, SLAs and Escalation",8.0,0],["Change Management and ITIL Basics for Network Engineers",6.0,0],["LAB — Monitor Devices with Zabbix and Tune Alerts",22.0,1],["LAB — Work a Shift: Triage 6 Alerts in a Ticket Queue",22.0,1],["LAB — Document the Network in NetBox (Source of Truth / IPAM)",18.0,1],["LAB — Write an Incident Report Your Manager Can Use",15.0,1]]},{"n":"Topic 34 — Level 4 Project","l":[["Project Brief: Secure the Branch Office",5.0,3],["PROJECT — DHCP, DNS, NAT, SSH, ACLs, L2 Security + Checker",35.0,3]]}]},{"n":"LEVEL 5 — Operations, Automation & AI","t":[{"n":"Topic 35 — Monitoring & Observability","l":[["SNMP vs Streaming Telemetry, Logs and Flows",8.0,0],["LAB — Prometheus + Grafana Dashboard for Your Lab Routers",22.0,1],["LAB — Find the Problem in 500 Syslog Lines with Python",18.0,1]]},{"n":"Topic 36 — Python for Network Engineers","l":[["Why Automate, and Where Python Fits (Netmiko, NAPALM, Nornir)",7.0,0],["Management Approaches: Device, Cloud, Controller, Automation, Infrastructure as Code",7.0,0],["LAB — Connect to Routers with Netmiko and Collect 'show' Output",22.0,1],["LAB — Parse Output into Data with TextFSM/Genie",20.0,1],["LAB — Back Up Every Device Config Automatically",22.0,1],["BREAK/FIX — Script Fails: Auth, Timeouts, Prompt Mismatch",18.0,2]]},{"n":"Topic 37 — Ansible for Networks","l":[["Ansible: Inventory, Playbooks and Idempotence",7.0,0],["LAB — Run Show Commands on Every Device with Ansible",18.0,1],["LAB — Push VLANs and NTP to All Devices with One Playbook",22.0,1],["LAB — Check Mode and Diff: See Changes Before You Make Them",18.0,1]]},{"n":"Topic 38 — APIs: REST, NETCONF, RESTCONF & YANG","l":[["From CLI to APIs: JSON, YANG Models, NETCONF/RESTCONF, gNMI",8.0,0],["LAB — Read and Write JSON, and Call a REST API with Python",20.0,1],["LAB — Get and Change Config over NETCONF/RESTCONF",22.0,1]]},{"n":"Topic 39 — NetDevOps: Git, CI & Infrastructure as Code","l":[["Network Config as Code: Source of Truth, Git, CI/CD",7.0,0],["LAB — Store Configs in Git and Review Changes with Pull Requests",22.0,1],["LAB — CI Pipeline: Lint and Test a Network Change Before Deploying",22.0,1],["LAB — Detect Config Drift and Alert",18.0,1]]},{"n":"Topic 40 — AI in Network Operations — Safely","l":[["AIOps, Agentic AI and LLMs in Network Operations: Uses and Limits",8.0,0],["Prompts for Network Tasks: Data Classification, Persona, Output Format — and Checking the Answer",7.0,0],["LAB — An AI Assistant Explains 'show' Output; You Verify Every Claim",20.0,1],["LAB — Catch a Hallucinated Config Before It Reaches a Device",20.0,1],["LAB — Read-Only AI Troubleshooting Helper with Human Approval",22.0,1]]},{"n":"Topic 41 — Level 5 Project","l":[["Project Brief: Automated Backup, Compliance and Drift Report",5.0,3],["PROJECT — Python + Ansible + Git + CI, Tested by the Checker",35.0,3]]}]},{"n":"LEVEL 6 — Modern Architectures (Advanced)","t":[{"n":"Topic 42 — BGP Essentials","l":[["How the Internet Routes: BGP in Plain Words",8.0,0],["LAB — eBGP Between Two Companies with FRRouting",22.0,1],["BREAK/FIX — BGP Session Stuck in Active",15.0,2]]},{"n":"Topic 43 — Data-Center Fabrics: Spine-Leaf & EVPN-VXLAN","l":[["Spine-Leaf, VXLAN and EVPN — Why Data Centers Changed",8.0,0],["LAB — Build a Small Spine-Leaf Fabric in Containerlab",25.0,1]]},{"n":"Topic 44 — SD-WAN, SASE & Zero Trust","l":[["SD-WAN and SASE: What Replaced the Old WAN",8.0,0],["Zero Trust and ZTNA: Never Trust, Always Verify",7.0,0],["LAB — Segment a Network by Identity, Not by IP (Zero-Trust Exercise)",18.0,1]]},{"n":"Topic 45 — Load Balancers, Proxies & VoIP Basics","l":[["Load Balancers and Reverse Proxies: How Big Sites Stay Up",7.0,0],["LAB — Load-Balance Two Web Servers with HAProxy and Fail One",20.0,1],["VoIP for Network Engineers: SIP, RTP, Voice VLAN and Call Quality",7.0,0]]},{"n":"Topic 46 — Cloud Networking (AWS & Azure)","l":[["VPC/VNet, Subnets, Route Tables, Security Groups — Mapped to What You Know",8.0,0],["Hybrid Connectivity: Site-to-Site VPN, Private Endpoints, Peering",7.0,0],["LAB — Design a VPC/VNet for a Data Platform (Diagram + IP Plan)",22.0,1],["LAB — Build It in the Free Tier: Subnets, Routes, Security Groups (optional cloud cost)",22.0,1],["BREAK/FIX — 'The Database Is Unreachable from the Pipeline'",15.0,2]]},{"n":"Topic 47 — Kubernetes & Container Networking","l":[["Pods, Services, CNI and eBPF/Cilium — The Basics",8.0,0],["LAB — Trace a Request Through Kubernetes Networking (kind cluster)",20.0,1],["BREAK/FIX — A Network Policy Blocks the App",15.0,2]]},{"n":"Topic 48 — Networking for Data Pipelines","l":[["Ports, DNS, TLS and Firewalls in a Data Pipeline",7.0,0],["LAB — Why Can't My Client Reach Kafka? Listeners, Ports and DNS",20.0,1],["LAB — TLS Certificates for a Data API: Inspect and Fix",18.0,1]]}]},{"n":"LEVEL 7 — Capstones, Exam Prep & Career","t":[{"n":"Topic 49 — Capstone 1 — Branch-Office Enterprise Network","l":[["Capstone Brief and Requirements",6.0,3],["CAPSTONE — Design and Address the Network",30.0,3],["CAPSTONE — Build: VLANs, Inter-VLAN, DHCP, NAT, ACLs, SSH, OSPF",35.0,3],["CAPSTONE — Test Plan, Checker Run and Documentation",25.0,3]]},{"n":"Topic 50 — Capstone 2 — Secure Multi-Site Network","l":[["Capstone Brief and Requirements",6.0,3],["CAPSTONE — VPN Between Sites, Segmentation and Firewall Policy",35.0,3],["CAPSTONE — IPv6 Everywhere and a Security Test Report",25.0,3]]},{"n":"Topic 51 — Capstone 3 — NetDevOps Pipeline","l":[["Capstone Brief and Requirements",6.0,3],["CAPSTONE — Backup, Compliance and Drift Detection in Git + CI",35.0,3],["CAPSTONE — Read-Only AI Troubleshooting Assistant with Human Approval",25.0,3]]},{"n":"Topic 52 — Capstone 4 (Optional) — Hybrid Cloud for a Data Platform","l":[["Capstone Brief and Requirements",6.0,3],["CAPSTONE — Cloud Network for the Data Engineering Pipeline",35.0,3]]},{"n":"Topic 53 — Exam Prep & Timed Troubleshooting","l":[["How to Prepare for the CCNA: Plan, Practice Exams, Weak Spots",8.0,0],["TIMED — 5 Troubleshooting Tickets in 45 Minutes",30.0,1],["FINAL PRACTICAL — Build-and-Fix Exam with Automated Checker",30.0,1]]},{"n":"Topic 54 — Career & Portfolio","l":[["Turning Your Labs into a GitHub Portfolio",7.0,0],["CV, LinkedIn and Common Network Interview Questions",8.0,0],["LAB — Mock Technical Interview: Explain and Fix a Live Fault",20.0,1]]}]}]},{"id":"en","name":"English","color":"#e24d8b","src":"starter plan (edit freely)","s":[{"n":"B1 → B2 Foundations","t":[{"n":"Grammar Core","l":[["Tenses Review",150.0,0],["Conditionals",150.0,0],["Passive Voice",150.0,0],["Reported Speech",150.0,0],["Relative Clauses",150.0,0],["Modals",150.0,0]]},{"n":"Vocabulary","l":[["Top 1000 Academic Words (part 1)",150.0,0],["Top 1000 Academic Words (part 2)",150.0,0],["Phrasal Verbs for Work",150.0,0],["Collocations",150.0,0]]}]},{"n":"Professional / Tech English","t":[{"n":"Tech Vocabulary","l":[["Data & Analytics Vocabulary",128.6,0],["Networking & Cloud Vocabulary",128.6,0],["AI & Automation Vocabulary",128.6,0]]},{"n":"Writing","l":[["Professional Emails",128.6,0],["Writing a README / Documentation",128.6,0],["Writing Project Descriptions",128.6,0],["LinkedIn Summary & Posts",128.6,0]]}]},{"n":"Speaking & Listening","t":[{"n":"Speaking","l":[["Self-Introduction (60s pitch)",150.0,0],["Explaining a Dashboard Out Loud",150.0,0],["Presenting a Project (5 min)",150.0,0],["Mock Interview — HR",150.0,0],["Mock Interview — Technical",150.0,0]]},{"n":"Listening","l":[["Tech Talks / Podcasts without Subtitles",150.0,0],["Meeting Simulations",150.0,0],["Note-taking While Listening",150.0,0]]}]},{"n":"Exam / Certification (optional)","t":[{"n":"IELTS / TOEFL Prep","l":[["Reading Strategies",225.0,0],["Writing Task 1 & 2",225.0,0],["Speaking Parts 1–3",225.0,0],["Full Mock Test",225.0,0]]}]}],"real":1},{"id":"ger","name":"German","color":"#6a4ce2","src":"starter plan — CEFR A1→B2 (edit freely)","s":[{"n":"A1 — Start (Goethe A1)","t":[{"n":"Sounds & First Words","l":[["Alphabet, Umlauts (ä ö ü) & ß",192.0,0],["Pronunciation: ch, sch, ei/ie, r",192.0,0],["Greetings & Introducing Yourself",192.0,0],["Numbers 0–1000, Prices & Phone Numbers",192.0,0]]},{"n":"Grammar Core A1","l":[["Articles der / die / das & Plural",192.0,0],["Personal Pronouns & sein / haben",192.0,0],["Present Tense: Regular & Irregular Verbs",192.0,0],["W-Questions & Yes/No Questions",192.0,0],["Word Order: Verb in Position 2",192.0,0],["Negation: nicht vs kein",192.0,0],["Accusative Case",192.0,0],["Modal Verbs: können, müssen, wollen",192.0,0],["Separable Verbs (aufstehen, einkaufen)",192.0,0],["Imperative",192.0,0]]},{"n":"Everyday Topics A1","l":[["Family & Friends",192.0,0],["Food, Drinks & Ordering",192.0,0],["Time, Days & Appointments",192.0,0],["Home & Furniture",192.0,0],["Shopping & Clothes",192.0,0],["Hobbies & Free Time",192.0,0]]},{"n":"A1 Exam Prep","l":[["Hören (Listening) Practice",192.0,0],["Lesen (Reading) Practice",192.0,0],["Schreiben: Forms & Short Messages",192.0,0],["Sprechen: Self-Introduction & Requests",192.0,0],["PROJECT — Full A1 Mock Exam",192.0,3]]}]},{"n":"A2 — Everyday Life (Goethe A2)","t":[{"n":"Grammar Core A2","l":[["Perfekt with haben & sein",333.3,0],["Dative Case & Dative Verbs",333.3,0],["Two-Way Prepositions (Wechselpräpositionen)",333.3,0],["Reflexive Verbs",333.3,0],["Comparative & Superlative",333.3,0],["Subordinate Clauses: weil, dass, wenn",333.3,0],["Präteritum of sein, haben & Modals",333.3,0],["Adjective Endings (intro)",333.3,0]]},{"n":"Everyday Topics A2","l":[["Daily Routine & Work",333.3,0],["At the Doctor & Health",333.3,0],["Directions, Travel & Transport",333.3,0],["Weather & Seasons",333.3,0],["Celebrations & Invitations",333.3,0],["Media & Technology",333.3,0]]},{"n":"A2 Exam Prep","l":[["Hören & Lesen Practice",333.3,0],["Schreiben: Emails to Friends & Offices",333.3,0],["Sprechen: Planning Something Together",333.3,0],["PROJECT — Full A2 Mock Exam",333.3,3]]}]},{"n":"B1 — Independent (Goethe / telc B1)","t":[{"n":"Grammar Core B1","l":[["Präteritum (narrating the past)",391.3,0],["Plusquamperfekt",391.3,0],["Konjunktiv II: würde, hätte, wäre",391.3,0],["Passive Voice (Präsens & Präteritum)",391.3,0],["Relative Clauses",391.3,0],["Adjective Endings (all cases)",391.3,0],["Infinitive with zu, um…zu, damit",391.3,0],["Connectors: obwohl, trotzdem, deshalb",391.3,0],["Genitive Case & Prepositions",391.3,0],["Future Tense (Futur I)",391.3,0]]},{"n":"Topics B1","l":[["Work, Job Search & CV (Lebenslauf)",391.3,0],["Housing & Contracts",391.3,0],["Environment & Society",391.3,0],["Education & Learning",391.3,0],["Health System in Germany",391.3,0]]},{"n":"Writing & Speaking B1","l":[["Formal Letters & Complaints",391.3,0],["Expressing & Justifying Opinions",391.3,0],["Giving a Short Presentation",391.3,0],["Discussing Pros & Cons",391.3,0]]},{"n":"B1 Exam Prep","l":[["Hören & Lesen Strategies",391.3,0],["Schreiben: Forum Posts & Formal Emails",391.3,0],["Sprechen: Presentation & Discussion",391.3,0],["PROJECT — Full B1 Mock Exam",391.3,3]]}]},{"n":"B2 — Professional (Goethe / telc B2)","t":[{"n":"Grammar Core B2","l":[["Konjunktiv I (Reported Speech)",720.0,0],["Nominalisation (Nominalstil)",720.0,0],["Passive Alternatives (sich lassen, -bar)",720.0,0],["Participles as Adjectives",720.0,0],["Advanced Connectors & Two-Part Conjunctions",720.0,0],["Modal Particles (doch, ja, mal, eben)",720.0,0]]},{"n":"Professional German","l":[["Job Interview (Vorstellungsgespräch)",720.0,0],["Meetings, Emails & Phone Calls at Work",720.0,0],["German for IT & Data",720.0,0],["German for Healthcare / Medicine",720.0,0],["Writing Reports & Summaries",720.0,0]]},{"n":"B2 Exam Prep","l":[["Hören & Lesen: Long Texts",720.0,0],["Schreiben: Opinion Essay (Forumsbeitrag)",720.0,0],["Sprechen: Presentation & Negotiation",720.0,0],["PROJECT — Full B2 Mock Exam",720.0,3]]}]},{"n":"Daily Practice","t":[{"n":"Input & Habits","l":[["Nicos Weg (DW) — A1 Episodes",300.0,0],["Nicos Weg (DW) — A2 Episodes",300.0,0],["Nicos Weg (DW) — B1 Episodes",300.0,0],["Easy German Videos (Street Interviews)",300.0,0],["German Podcast Listening Routine",300.0,0],["Reading Simple News (nachrichtenleicht.de)",300.0,0],["Anki Deck: 2000 Most Common Words",300.0,0],["Speaking with a Tandem / Tutor (10 sessions)",300.0,0]]}]}],"real":1}]}</script>
+<script>
+{
+/* ---------- i18n ---------- */
+const I = {
+en: {brand:'Study Command Center',install:'Install app',whereAmI:'Where am I in each track?',consistency:'Consistency',last20:'last 20 weeks',less:'less',goalMet:'goal met',focusBlock:'Focus block',start:'Start',stopSave:'Stop & save',cancel:'Cancel',last14:'Last 14 days',hoursPerDay:'hours per day',todayPlan:"Today's plan",planNote:'Your remaining minutes, split by priority and how far behind each track is.',curTitle:'Curriculum checklist',search:'Search lessons…',logTitle:'Log a study session',date:'Date',track:'Track',minutes:'Minutes',focus:'Focus (1–5)',note:'What did you learn or build?',saveSession:'Save session',sessions:'Sessions',habits:'Daily habits',editHabits:'Edit habit list',saveList:'Save list',journal:'Journal',jWins:'What did I finish today?',jBlock:'What blocked me?',jTom:'First thing tomorrow',saveJournal:'Save journal',scoreboard:'Team scoreboard',scoreNote:"everyone on this board can see each other's progress",weekly:'Weekly hours',last8:'last 8 weeks',byTrack:'Track by track',activity:'Activity',myGoals:'My goals',changePhoto:'Change photo',removePhoto:'Remove',photoNote:'Square-cropped and resized to 160 px.',name:'Name',dailyGoal:'Daily goal (min)',weeklyGoal:'Weekly goal (h)',mult:'Real study time = video time ×',multNote:'Applies to video courses (Data Analysis, Data Engineering, Networking): practice, notes and labs usually take 2–3× the video length. German, English and AI Automation are already planned in study hours.',myTracks:'My tracks — target date and priority',saveGoals:'Save goals',realistic:'Is my daily goal realistic?',addLearner:'Add a learner',addNote:'Pick your name, photo and the tracks you are studying.',signInT:'Sign in to your study board',signInS:"Each person signs in with their own Google account. Everyone on the board sees each other's progress; only you can change yours.",signInBtn:'Continue with Google',signOut:'Sign out',notAllowed:'This Google account is not on the board yet. Ask the owner to add {0} to the Firestore rules, then reload.',createMine:'Create your profile',inviteT:'Invite someone',inviteS:'Add their Gmail address to the list in your Firestore rules, then send them this link. They sign in and create their own profile.',copyLink:'Copy link',copied:'Link copied',setup:'<b>Setup needed.</b> Paste your Firebase settings into <code>firebase-config.js</code> — see README.',iosHint:'On iPhone: Share → Add to Home Screen',signInFail:'Sign-in did not finish — try again.',addPhoto:'Add photo',create:'Create profile',
+ v_today:'Today',v_curriculum:'Curriculum',v_log:'Log',v_team:'Team',v_goals:'Goals',
+ choose:'Choose profile…',addOpt:'+ Add learner',loading:'Loading your board…',connecting:'Connecting to the shared database',whoStudy:'Who is studying?',welcome:'Welcome — create your profile',pickName:'Pick your name above, or create a profile in Goals.',
+ morning:'Good morning',afternoon:'Good afternoon',evening:'Good evening',roadmapDone:'{0}% of your roadmap done',
+ kToday:'today · goal {0} min',kWeek:'this week · {0}% of {1} h',kStreak:'study streak',kLessons:'lessons done · {0} h studied',day:'day',days:'days',min:'min',h:'h',
+ chooseFirst:'Choose or create a profile to start.',realX:'real time × {0}',items:'items',left:'h left',need:'need',minDay:'min/day',by:'by',pace:'pace',next:'Next',done:'Done',trackDone:'Track complete',noTracks:'No tracks selected — choose them in Goals.',
+ s_good:'on track',s_warn:'slightly behind',s_bad:'behind',s_none:'no pace yet',s_done:'done',ofMin:'of {0} min',goal:'goal',startWith:'start with',planDone:'Goal met for today. Nice work.',
+ source:'Source',contentH:'h of content',markTopic:'Mark topic done',k0:'lesson',k1:'lab',k2:'break/fix',k3:'project',
+ noSess:'No sessions on this day yet.',del:'Delete',todayN:'{0}/{1} today',
+ noLearners:'No learners yet. Create profiles in Goals.',you:'(you)',leading:'leading this week',tToday:'today',tWeek:'this week',tStreak:'day streak',tRoad:'roadmap · {0} lessons',thisWk:'this wk',
+ e_study:'studied <b>{0} min</b> of {1}',e_journal:'journal: “{0}”',e_done:'finished <b>{0}</b> items in {1}',e_cheer:'sent {0} {1}',feedEmpty:'Nothing yet — log a session to start the feed.',
+ c1:'👏 Great job',c2:'🔥 Keep going',c3:'💪 You got this',c4:'☕ Take a break',
+ neededAll:'needed per day for all targets',goalOk:'your goal — enough',goalLow:'your goal — below what targets need',actual:'actual pace (14 days) · {0}% of needed',
+ pLow:'Low',pNormal:'Normal',pHigh:'High',pTop:'Top',hLeft:'{0} h left → <b>{1} min/day</b>',firstProfile:'Create or choose a profile first.',
+ t_saved:'Session saved',t_done:'Marked done +10 XP',t_topic:'Topic marked done',t_del:'Session deleted',t_sent:'Sent!',t_journal:'Journal saved',t_habits:'Habits updated',t_goals:'Goals saved',t_welcome:'Welcome, {0}!',t_short:'Too short to save',t_savedMin:'Saved {0} min',t_noProfile:'Choose a profile and tracks first',t_noWrite:'You can only view this board — ask the owner for Contributor access',t_fail:'Could not save — try again',t_photo:'Photo updated',t_badPhoto:'Could not read that image',
+ offline:'<b>Offline preview.</b> Open this page from its claude.ai link to save and share progress — changes here are not kept.',stillConn:'Still connecting… data may be out of date',synced:'synced',syncing:'syncing…',noConn:'could not connect',focusBlockNote:'Focus block',
+ hab:['English: 20 new words / Anki review','English: 15 min listening or speaking','German: 15 min (Nicos Weg / Anki)','1 SQL or Python practice problem','Write today\'s notes on GitHub'],
+ tn:{da:'Data Analysis',de:'Data Engineering',ai:'AI Automation',net:'Networking',en:'English',ger:'German'}},
+ar: {brand:'مركز متابعة المذاكرة',install:'تثبيت التطبيق',whereAmI:'أنا فين في كل مسار؟',consistency:'الالتزام',last20:'آخر 20 أسبوع',less:'أقل',goalMet:'حققت الهدف',focusBlock:'جلسة تركيز',start:'ابدأ',stopSave:'إيقاف وحفظ',cancel:'إلغاء',last14:'آخر 14 يوم',hoursPerDay:'ساعات يوميًا',todayPlan:'خطة النهارده',planNote:'الدقايق الباقية من هدفك، متوزعة حسب الأولوية وحسب تأخرك في كل مسار.',curTitle:'قائمة المنهج',search:'ابحث في الدروس…',logTitle:'تسجيل جلسة مذاكرة',date:'التاريخ',track:'المسار',minutes:'الدقائق',focus:'التركيز (1–5)',note:'اتعلمت أو عملت إيه؟',saveSession:'حفظ الجلسة',sessions:'الجلسات',habits:'العادات اليومية',editHabits:'تعديل قائمة العادات',saveList:'حفظ القائمة',journal:'اليوميات',jWins:'خلّصت إيه النهارده؟',jBlock:'إيه اللي عطّلني؟',jTom:'أول حاجة بكرة',saveJournal:'حفظ اليوميات',scoreboard:'لوحة الفريق',scoreNote:'كل اللي على اللوحة بيشوفوا تقدم بعض',weekly:'الساعات الأسبوعية',last8:'آخر 8 أسابيع',byTrack:'مسار بمسار',activity:'النشاط',myGoals:'أهدافي',changePhoto:'تغيير الصورة',removePhoto:'إزالة',photoNote:'بتتقص مربع وبتتصغر لـ 160 بكسل.',name:'الاسم',dailyGoal:'الهدف اليومي (دقيقة)',weeklyGoal:'الهدف الأسبوعي (ساعة)',mult:'وقت المذاكرة الحقيقي = مدة الفيديو ×',multNote:'بيتطبق على كورسات الفيديو (تحليل البيانات، هندسة البيانات، الشبكات): التطبيق والملاحظات واللابات بتاخد عادة 2–3 أضعاف مدة الفيديو. الألماني والإنجليزي والأتمتة متحسبين بساعات مذاكرة فعلية.',myTracks:'مساراتي — تاريخ الهدف والأولوية',saveGoals:'حفظ الأهداف',realistic:'هل هدفي اليومي واقعي؟',addLearner:'إضافة متعلم',addNote:'اختار اسمك وصورتك والمسارات اللي بتذاكرها.',signInT:'سجّل دخول للوحة المذاكرة',signInS:'كل واحد بيدخل بحساب Google بتاعه. كل اللي على اللوحة بيشوفوا تقدم بعض، ومحدش يقدر يعدّل غير تقدمه.',signInBtn:'الدخول بحساب Google',signOut:'تسجيل خروج',notAllowed:'حساب Google ده مش مضاف للوحة لسه. اطلب من صاحب اللوحة يضيف {0} في قواعد Firestore، وبعدين اعمل تحديث للصفحة.',createMine:'اعمل البروفايل بتاعك',inviteT:'دعوة شخص',inviteS:'ضيف الـ Gmail بتاعه في قائمة قواعد Firestore، وابعتله الرابط ده. هيسجل دخول ويعمل البروفايل بتاعه.',copyLink:'نسخ الرابط',copied:'الرابط اتنسخ',setup:'<b>محتاج إعداد.</b> حط إعدادات Firebase في ملف <code>firebase-config.js</code> — شوف README.',iosHint:'على iPhone: Share ← Add to Home Screen',signInFail:'الدخول ماكملش — جرّب تاني.',addPhoto:'إضافة صورة',create:'إنشاء البروفايل',
+ v_today:'النهارده',v_curriculum:'المنهج',v_log:'التسجيل',v_team:'الفريق',v_goals:'الأهداف',
+ choose:'اختار البروفايل…',addOpt:'+ إضافة متعلم',loading:'جاري تحميل اللوحة…',connecting:'جاري الاتصال بقاعدة البيانات المشتركة',whoStudy:'مين بيذاكر؟',welcome:'أهلًا — اعمل البروفايل بتاعك',pickName:'اختار اسمك من فوق، أو اعمل بروفايل من صفحة الأهداف.',
+ morning:'صباح الخير',afternoon:'مساء الخير',evening:'مساء الخير',roadmapDone:'خلّصت {0}% من خطتك',
+ kToday:'النهارده · الهدف {0} دقيقة',kWeek:'الأسبوع ده · {0}% من {1} ساعة',kStreak:'أيام متتالية',kLessons:'درس خلص · {0} ساعة مذاكرة',day:'يوم',days:'أيام',min:'دقيقة',h:'ساعة',
+ chooseFirst:'اختار أو اعمل بروفايل عشان تبدأ.',realX:'الوقت الحقيقي × {0}',items:'عنصر',left:'ساعة باقية',need:'محتاج',minDay:'دقيقة/يوم',by:'قبل',pace:'معدلك',next:'التالي',done:'خلص',trackDone:'المسار خلص',noTracks:'مفيش مسارات — اختارها من صفحة الأهداف.',
+ s_good:'ماشي صح',s_warn:'متأخر شوية',s_bad:'متأخر',s_none:'لسه مفيش معدل',s_done:'خلص',ofMin:'من {0} دقيقة',goal:'الهدف',startWith:'ابدأ بـ',planDone:'حققت هدف النهارده. عاش!',
+ source:'المصدر',contentH:'ساعة محتوى',markTopic:'علّم الموضوع كله خلص',k0:'درس',k1:'لاب',k2:'إصلاح',k3:'مشروع',
+ noSess:'مفيش جلسات في اليوم ده لسه.',del:'حذف',todayN:'{0}/{1} النهارده',
+ noLearners:'مفيش متعلمين لسه. اعملوا بروفايلات من صفحة الأهداف.',you:'(إنت)',leading:'متصدر الأسبوع',tToday:'النهارده',tWeek:'الأسبوع ده',tStreak:'أيام متتالية',tRoad:'من الخطة · {0} درس',thisWk:'الأسبوع ده',
+ e_study:'ذاكر <b>{0} دقيقة</b> {1}',e_journal:'كتب في اليوميات: “{0}”',e_done:'خلّص <b>{0}</b> عنصر في {1}',e_cheer:'بعت لـ {0}: {1}',feedEmpty:'لسه مفيش نشاط — سجّل جلسة عشان تبدأ.',
+ c1:'👏 عاش',c2:'🔥 كمّل',c3:'💪 إنت قدها',c4:'☕ خد بريك',
+ neededAll:'المطلوب يوميًا لكل الأهداف',goalOk:'هدفك — كفاية',goalLow:'هدفك — أقل من المطلوب',actual:'معدلك الفعلي (14 يوم) · {0}% من المطلوب',
+ pLow:'منخفضة',pNormal:'عادية',pHigh:'عالية',pTop:'قصوى',hLeft:'{0} ساعة باقية ← <b>{1} دقيقة/يوم</b>',firstProfile:'اعمل أو اختار بروفايل الأول.',
+ t_saved:'الجلسة اتحفظت',t_done:'خلص +10 نقطة',t_topic:'الموضوع اتعلّم خلص',t_del:'الجلسة اتحذفت',t_sent:'اتبعت!',t_journal:'اليوميات اتحفظت',t_habits:'العادات اتحدثت',t_goals:'الأهداف اتحفظت',t_welcome:'أهلًا يا {0}!',t_short:'الجلسة قصيرة جدًا',t_savedMin:'اتحفظ {0} دقيقة',t_noProfile:'اختار بروفايل ومسارات الأول',t_noWrite:'إنت بتشوف بس — اطلب صلاحية Contributor من صاحب اللوحة',t_fail:'ماتحفظش — جرّب تاني',t_photo:'الصورة اتحدثت',t_badPhoto:'مقدرتش أقرا الصورة دي',
+ offline:'<b>معاينة بدون اتصال.</b> افتح الصفحة من رابط claude.ai عشان تحفظ وتشارك تقدمك — التعديلات هنا مش بتتحفظ.',stillConn:'لسه بيتصل… البيانات ممكن تكون قديمة',synced:'متزامن',syncing:'بيتزامن…',noConn:'مقدرش يتصل',focusBlockNote:'جلسة تركيز',
+ hab:['إنجليزي: 20 كلمة جديدة / مراجعة Anki','إنجليزي: 15 دقيقة استماع أو كلام','ألماني: 15 دقيقة (Nicos Weg / Anki)','مسألة SQL أو Python واحدة','اكتب ملاحظات النهارده على GitHub'],
+ tn:{da:'تحليل البيانات',de:'هندسة البيانات',ai:'أتمتة الذكاء الاصطناعي',net:'الشبكات',en:'الإنجليزية',ger:'الألمانية'}}
+};
+let lang = 'en';
+const t = (k, ...a) => String((I[lang][k] ?? I.en[k] ?? k)).replace(/\{(\d)\}/g, (_, i) => a[+i]);
+const loc = () => lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB';
+
+/* ---------- data ---------- */
+const CUR = JSON.parse(document.getElementById('curData').textContent);
+const T = {}; const TIDS = [];
+for (const tr of CUR.tracks) {
+  const flat = []; let i = 0;
+  tr.s.forEach((s, si) => s.t.forEach((tp, ti) => tp.l.forEach(l => flat.push({i: i++, si, ti, sec: s.n, topic: tp.n, title: l[0], min: l[1], kind: l[2]}))));
+  tr.flat = flat; tr.total = flat.reduce((a, b) => a + b.min, 0); T[tr.id] = tr; TIDS.push(tr.id);
+}
+const tName = id => (I[lang].tn || {})[id] || T[id]?.name || id;
+const VIEWS = [['today','M3 12h4l3-8 4 16 3-8h4'],['curriculum','M4 5h16M4 12h16M4 19h10'],['log','M12 5v14M5 12h14'],['team','M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 3-5 6-5s6 2 6 5m2-5c3 0 6 2 6 5'],['goals','M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0-5a4 4 0 1 0 0-8 4 4 0 0 0 0 8z']];
+
+const S = {learners: {}, done: {}, days: {}, cheers: [], ready: false};
+const made = new Set(); let db = null, be = null, authU = null, denied = false, me = null, view = 'today', curT = null, openSec = new Set(), openTop = new Set(), q = '', newPhoto = null;
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const dstr = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const dparse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const addD = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const today = () => dstr(new Date());
+const fmtD = s => dparse(s).toLocaleDateString(loc(), {day: 'numeric', month: 'short'});
+const ls = {get(k){try{return JSON.parse(localStorage.getItem('scc.'+k))}catch{return null}}, set(k,v){try{localStorage.setItem('scc.'+k,JSON.stringify(v))}catch{}}};
+function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
+const queues = {};
+function write(path, fn){
+  queues[path] = (queues[path] || Promise.resolve()).then(fn).catch(e => { toast(e?.code === 'invalid_argument' || /permission/.test(e?.code || '') ? t('t_noWrite') : e?.code === 'quota_exceeded' ? (e.message || t('t_fail')) : t('t_fail')); console.warn(e); });
+  return queues[path];
+}
+const order = () => Object.keys(S.learners).sort((a, b) => (S.learners[a].created || 0) - (S.learners[b].created || 0));
+const pColor = lid => ['var(--p0)','var(--p1)','var(--p2)','var(--p3)'][Math.max(order().indexOf(lid), 0) % 4];
+const okPhoto = p => typeof p === 'string' && p.length < 60000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p);
+function avatar(lid, cls = 'av', photo){ const l = S.learners[lid] || {}; const p = photo !== undefined ? photo : l.photo;
+  return okPhoto(p) ? `<img class="${cls}" src="${p}" alt="">` : `<span class="${cls}" style="background:${pColor(lid)}">${esc((l.name || '?').trim()[0]?.toUpperCase() || '?')}</span>`; }
+function readPhoto(file){ return new Promise((res, rej) => { const img = new Image(); const url = URL.createObjectURL(file);
+  img.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 160; const s = Math.min(img.width, img.height);
+    c.getContext('2d').drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 160, 160); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', .82)); };
+  img.onerror = () => { URL.revokeObjectURL(url); rej(); }; img.src = url; }); }
+
+/* ---------- metrics ---------- */
+const L = lid => S.learners[lid] || {};
+const tracksOf = lid => (L(lid).tracks || []).filter(x => T[x]);
+const doneMap = (lid, tid) => (S.done[lid] && S.done[lid][tid]) || {};
+const daysOf = lid => S.days[lid] || {};
+function dayMin(lid, d){ const x = daysOf(lid)[d]; return x ? (x.sessions || []).reduce((a, s) => a + (+s.min || 0), 0) : 0; }
+function trackPct(lid, tid){ const dm = doneMap(lid, tid); let m = 0; for (const k in dm) { const l = T[tid].flat[+k]; if (l) m += l.min; } return m / T[tid].total * 100; }
+function remainingH(lid, tid){ return T[tid].total * (1 - trackPct(lid, tid) / 100) / 60 * (T[tid].real ? 1 : (L(lid).mult || 2)); }
+function pace(lid, tid){ let m = 0; const t0 = new Date(); for (let i = 0; i < 14; i++){ const x = daysOf(lid)[dstr(addD(t0, -i))]; if (x) for (const s of x.sessions || []) if (s.track === tid) m += +s.min || 0; } return m / 14; }
+const DEF_T = {da: 90, de: 240, ai: 150, net: 180, en: 300, ger: 365};
+function target(lid, tid){ return (L(lid).targets || {})[tid] || dstr(addD(new Date(), DEF_T[tid] || 180)); }
+function need(lid, tid){ const dl = Math.max(1, Math.round((dparse(target(lid, tid)) - dparse(today())) / 864e5)); return remainingH(lid, tid) * 60 / dl; }
+function streak(lid){ let n = 0, d = new Date(); if (!dayMin(lid, dstr(d))) d = addD(d, -1); while (dayMin(lid, dstr(d)) > 0){ n++; d = addD(d, -1); } return n; }
+function weekMin(lid, back = 0){ const n = new Date(); const mon = addD(n, -((n.getDay() + 6) % 7) - 7 * back); let m = 0; for (let i = 0; i < 7; i++) m += dayMin(lid, dstr(addD(mon, i))); return m; }
+function overall(lid){ const ts = tracksOf(lid); if (!ts.length) return 0; let d = 0, a = 0; for (const x of ts){ a += T[x].total; d += T[x].total * trackPct(lid, x) / 100; } return d / a * 100; }
+function lessonsDone(lid){ let n = 0; for (const x of tracksOf(lid)) n += Object.keys(doneMap(lid, x)).length; return n; }
+function totalH(lid){ let m = 0; for (const d in daysOf(lid)) m += dayMin(lid, d); return m / 60; }
+function nextL(lid, tid){ const dm = doneMap(lid, tid); return T[tid].flat.find(l => !(l.i in dm)); }
+function status(lid, tid){ const p = pace(lid, tid), n = need(lid, tid); if (trackPct(lid, tid) >= 99.9) return ['good','s_done']; if (!p) return ['none','s_none']; if (p >= n) return ['good','s_good']; if (p >= .7 * n) return ['warn','s_warn']; return ['bad','s_bad']; }
+const habitsOf = lid => L(lid).habits || I[lang].hab;
+
+/* ---------- writes ---------- */
+function setDone(tid, idxs, on){
+  const path = `learners/${me}/done/${tid}`;
+  const items = Object.assign({}, doneMap(me, tid)); const d = today();
+  for (const i of idxs) on ? (items[i] = items[i] || d) : delete items[i];
+  S.done[me] = S.done[me] || {}; S.done[me][tid] = items; render();
+  if (db) write(path, () => db.doc(path).set({items}));
+}
+function saveDay(d, patch){
+  const path = `learners/${me}/days/${d}`;
+  const cur = Object.assign({sessions: [], habits: [], j: {}}, daysOf(me)[d] || {}, patch);
+  S.days[me] = S.days[me] || {}; S.days[me][d] = cur; render();
+  if (db) write(path, () => db.doc(path).set(JSON.parse(JSON.stringify(cur))));
+}
+function addSession(d, track, min, focus, note){
+  const x = daysOf(me)[d] || {};
+  saveDay(d, {sessions: [...(x.sessions || []), {id: Math.random().toString(36).slice(2, 9), track, min: Math.round(min), focus: +focus, note: note || '', at: Date.now()}]});
+}
+function saveLearner(lid, data){
+  const nx = Object.assign({}, S.learners[lid], data); for (const k in nx) if (nx[k] === undefined) delete nx[k];
+  S.learners[lid] = nx; render();
+  if (db) write('learners/' + lid, () => db.doc('learners/' + lid).set(JSON.parse(JSON.stringify(nx))));
+}
+
+/* ---------- render: static + header ---------- */
+function applyLang(){
+  document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
+  document.querySelectorAll('[data-tp]').forEach(e => e.placeholder = t(e.dataset.tp));
+  $('langBtn').textContent = lang === 'ar' ? 'English' : 'عربي'; $('langBtn').lang = lang === 'ar' ? 'en' : 'ar';
+  $('nTracks').innerHTML = ''; $('gF').dataset.lid = ''; $('tTrack').dataset.k = ''; $('lTrack').dataset.k = '';
+  render();
+}
+function renderHeader(){
+  $('nav').innerHTML = VIEWS.map(([k]) => `<a href="#${k}" ${k === view ? 'aria-current="page"' : ''}>${t('v_' + k)}</a>`).join('');
+  $('tabbar').innerHTML = VIEWS.map(([k, p]) => `<a href="#${k}" ${k === view ? 'aria-current="page"' : ''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>${t('v_' + k)}</a>`).join('');
+  const ids = order();
+  $('meChip').innerHTML = me && S.learners[me] ? avatar(me) : '';
+  if (!me || !S.learners[me]){
+    $('meAv').innerHTML = '';
+    $('helloT').textContent = !authU && be ? t('signInT') : S.ready ? t('welcome') : t('loading');
+    $('helloS').textContent = !authU && be ? '' : S.ready ? t('addNote') : t('connecting');
+    $('kpis').innerHTML = ''; return;
+  }
+  const hr = new Date().getHours();
+  $('meAv').innerHTML = avatar(me);
+  $('helloT').textContent = `${t(hr < 12 ? 'morning' : hr < 18 ? 'afternoon' : 'evening')}, ${L(me).name || ''}`;
+  $('helloS').textContent = `${new Date().toLocaleDateString(loc(), {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'})} · ${t('roadmapDone', overall(me).toFixed(1))}`;
+  const tm = dayMin(me, today()), g = L(me).goal || 180, wk = weekMin(me) / 60, wg = L(me).weekly || 18, st = streak(me);
+  $('kpis').innerHTML = [
+    ['hot', `${Math.round(tm)} ${t('min')}`, t('kToday', g)],
+    ['', `${wk.toFixed(1)} ${t('h')}`, t('kWeek', Math.round(wk / wg * 100), wg)],
+    ['', `${st} ${t(st === 1 ? 'day' : 'days')}`, t('kStreak')],
+    ['', `${lessonsDone(me)}`, t('kLessons', totalH(me).toFixed(0))]
+  ].map(([c, b, s]) => `<div class="kpi ${c}"><b class="num">${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+}
+
+/* ---------- render: today ---------- */
+function renderToday(){
+  if (!me) { $('tracks').innerHTML = `<div class="empty">${t('chooseFirst')}</div>`; return; }
+  const ts = tracksOf(me);
+  $('trkNote').textContent = t('realX', L(me).mult || 2);
+  $('tracks').innerHTML = ts.length ? ts.map(tid => {
+    const tr = T[tid], p = trackPct(me, tid), [sc, st] = status(me, tid), nx = nextL(me, tid);
+    return `<div class="trk"><div class="h"><span class="n"><i class="dot" style="background:${tr.color}"></i>${esc(tName(tid))} <span class="st ${sc}">${t(st)}</span></span><span class="p num">${p.toFixed(1)}%</span></div>
+    <div class="bar"><i style="width:${Math.max(p, .5).toFixed(2)}%;background:${tr.color}"></i></div>
+    <div class="muted small">${Object.keys(doneMap(me, tid)).length}/${tr.flat.length} ${t('items')} · ${remainingH(me, tid).toFixed(0)} ${t('left')} · ${t('need')} <b>${need(me, tid).toFixed(0)} ${t('minDay')}</b> ${t('by')} ${fmtD(target(me, tid))} · ${t('pace')} ${pace(me, tid).toFixed(0)} ${t('minDay')}</div>
+    ${nx ? `<div class="next"><span title="${esc(nx.topic)}">${t('next')}: <span class="en">${esc(nx.title)}</span></span><button class="btn sm" data-done="${tid}:${nx.i}">${t('done')}</button></div>` : `<div class="next"><span>${t('trackDone')}</span></div>`}</div>`;
+  }).join('') : `<div class="empty">${t('noTracks')}</div>`;
+  const tm = dayMin(me, today()), g = L(me).goal || 180;
+  $('ringV').textContent = Math.round(tm); $('ringG').textContent = t('ofMin', g);
+  $('ringArc').setAttribute('stroke-dasharray', `${Math.min(tm / g, 1) * 100} 100`);
+  if ($('tTrack').dataset.k !== ts.join()) { $('tTrack').innerHTML = ts.map(x => `<option value="${x}">${esc(tName(x))}</option>`).join(''); $('tTrack').dataset.k = ts.join(); }
+  const W = 20, end = new Date(), start = addD(end, -((end.getDay() + 6) % 7) - 7 * (W - 1));
+  let hh = '';
+  for (let i = 0; i < W * 7; i++){ const d = addD(start, i), s = dstr(d), m = dayMin(me, s), fut = d > end;
+    const lv = fut ? 'fut' : m <= 0 ? '' : m >= g ? 'l4' : m >= g * .66 ? 'l3' : m >= g * .33 ? 'l2' : 'l1';
+    hh += `<i class="${lv}" title="${fut ? '' : `${fmtD(s)} · ${(m / 60).toFixed(1)} ${t('h')}`}"></i>`; }
+  $('heat').innerHTML = hh;
+  const days = [...Array(14)].map((_, i) => dstr(addD(new Date(), i - 13)));
+  const per = days.map(d => { const o = {}; for (const s of (daysOf(me)[d] || {}).sessions || []) o[s.track] = (o[s.track] || 0) + (+s.min || 0); return o; });
+  const sum = o => Object.values(o).reduce((a, b) => a + b, 0);
+  const mx = Math.max(g, ...per.map(sum)) * 1.1;
+  $('bars').innerHTML = per.map((o, i) => `<div class="c" title="${fmtD(days[i])}: ${(sum(o) / 60).toFixed(1)} ${t('h')}">${TIDS.filter(x => o[x]).map(x => `<i style="height:${o[x] / mx * 100}%;background:${T[x].color}"></i>`).join('')}</div>`).join('') + `<div class="goal" style="bottom:${g / mx * 100}%"><span>${t('goal')}</span></div>`;
+  $('barsX').innerHTML = days.map((d, i) => `<span>${i % 2 ? '' : dparse(d).getDate()}</span>`).join('');
+  $('barsL').innerHTML = ts.map(x => `<span><i class="dot" style="background:${T[x].color}"></i>${esc(tName(x))}</span>`).join('');
+  const left = Math.max(g - tm, 0) || g; const sc = {};
+  for (const x of ts){ if (trackPct(me, x) >= 99.9) continue; const n = need(me, x), p = pace(me, x); sc[x] = ((L(me).weights || {})[x] ?? 20) * (1 + Math.min(Math.max((n - p) / Math.max(n, 1), 0), 1)); }
+  const tot = Object.values(sc).reduce((a, b) => a + b, 0) || 1;
+  $('plan').innerHTML = Object.entries(sc).sort((a, b) => b[1] - a[1]).map(([x, s]) => { const m = Math.round(left * s / tot / 5) * 5; if (m < 10) return ''; const nx = nextL(me, x);
+    return `<li><b>${esc(tName(x))}</b> — <span class="num">${m} ${t('min')}</span>${nx ? `<div class="muted small">${t('startWith')}: <span class="en">${esc(nx.title)}</span></div>` : ''}</li>`; }).join('') || `<li class="muted">${t('planDone')}</li>`;
+}
+
+/* ---------- render: curriculum ---------- */
+function renderCurr(){
+  const ts = me && tracksOf(me).length ? tracksOf(me) : TIDS;
+  if (!ts.includes(curT)) curT = ts[0];
+  $('ttabs').innerHTML = ts.map(x => `<button data-tt="${x}" aria-pressed="${x === curT}"><i class="dot" style="background:${T[x].color}"></i>${esc(tName(x))} <span class="muted small num">${me ? trackPct(me, x).toFixed(0) + '%' : ''}</span></button>`).join('');
+  const tr = T[curT], dm = me ? doneMap(me, curT) : {}, qq = q.trim().toLowerCase();
+  let h = `<p class="muted small">${t('source')}: ${esc(tr.src)} · ${tr.flat.length} ${t('items')} · ${(tr.total / 60).toFixed(0)} ${t('contentH')}</p>`;
+  tr.s.forEach((s, si) => {
+    const ls_ = tr.flat.filter(l => l.si === si), nd_ = ls_.filter(l => l.i in dm).length, pm = ls_.reduce((a, l) => a + (l.i in dm ? l.min : 0), 0) / ls_.reduce((a, l) => a + l.min, 0) * 100;
+    const hits = qq ? ls_.filter(l => (l.title + ' ' + l.topic).toLowerCase().includes(qq)) : null;
+    if (hits && !hits.length) return;
+    const open = qq || openSec.has(curT + si);
+    h += `<div class="sec"><button data-sec="${curT + si}" aria-expanded="${!!open}"><b class="en">${esc(s.n)}</b><div class="bar" style="margin:0"><i style="width:${Math.max(pm, .5)}%;background:${tr.color}"></i></div><span class="muted small num">${nd_}/${ls_.length}</span></button>`;
+    if (open) s.t.forEach((tp, ti) => {
+      const items = ls_.filter(l => l.ti === ti && (!hits || hits.includes(l))); if (!items.length) return;
+      const nd = items.filter(l => l.i in dm).length, k = curT + si + '.' + ti, to = qq || openTop.has(k) || (nd > 0 && nd < items.length);
+      h += `<div class="topic"><button data-top="${k}" aria-expanded="${!!to}"><span class="en">${nd === items.length ? '✓ ' : ''}${esc(tp.n)}</span><span class="muted small num">${nd}/${items.length}</span></button>`;
+      if (to) h += items.map(l => `<label class="les ${l.i in dm ? 'd' : ''}"><input type="checkbox" data-l="${curT}:${l.i}" ${l.i in dm ? 'checked' : ''} ${me ? '' : 'disabled'}><span class="tt en">${esc(l.title)}</span><span class="k">${t('k' + l.kind)}</span><span class="m num">${Math.round(l.min)}m</span></label>`).join('') +
+        (me && nd < items.length ? `<div style="padding:8px 12px;border-top:1px solid var(--line)"><button class="btn ghost sm" data-all="${curT}:${items.map(l => l.i).join(',')}">${t('markTopic')}</button></div>` : '');
+      h += '</div>';
+    });
+    h += '</div>';
+  });
+  $('cur').innerHTML = h;
+}
+
+/* ---------- render: log ---------- */
+function renderLog(){
+  if (!me) return;
+  const d = $('lDate').value || today(), x = daysOf(me)[d] || {}, ts = tracksOf(me);
+  if ($('lTrack').dataset.k !== ts.join()) { $('lTrack').innerHTML = ts.map(y => `<option value="${y}">${esc(tName(y))}</option>`).join(''); $('lTrack').dataset.k = ts.join(); }
+  $('sessDay').textContent = fmtD(d);
+  $('sessList').innerHTML = (x.sessions || []).length ? x.sessions.map(s => `<div class="next"><span><i class="dot" style="background:${T[s.track]?.color || '#888'}"></i> <b class="num">${Math.round(s.min)} ${t('min')}</b> ${esc(tName(s.track))} · ${esc(s.focus)}/5 ${s.note ? '· ' + esc(s.note) : ''}</span><button class="btn ghost sm" data-del="${esc(s.id)}">${t('del')}</button></div>`).join('') : `<div class="empty">${t('noSess')}</div>`;
+  const hb = habitsOf(me), have = new Set((daysOf(me)[today()] || {}).habits || []);
+  $('habits').innerHTML = hb.map((h, i) => `<label class="les ${have.has(h) ? 'd' : ''}"><input type="checkbox" data-hab="${i}" ${have.has(h) ? 'checked' : ''}><span class="tt">${esc(h)}</span></label>`).join('');
+  $('habN').textContent = t('todayN', hb.filter(h => have.has(h)).length, hb.length);
+  if (document.activeElement !== $('habEdit')) $('habEdit').value = hb.join('\n');
+  const j = (daysOf(me)[today()] || {}).j || {};
+  for (const [id, k] of [['jWins','wins'],['jBlock','blockers'],['jTom','tomorrow']]) if (document.activeElement !== $(id) && !$(id).dataset.dirty) $(id).value = j[k] || '';
+}
+
+/* ---------- render: team ---------- */
+function renderTeam(){
+  const ids = order();
+  if (!ids.length){ $('lanes').innerHTML = `<div class="empty">${t('noLearners')}</div>`; $('feed').innerHTML = ''; $('cmp').innerHTML = ''; $('wk').innerHTML = ''; $('wkX').innerHTML = ''; return; }
+  const wkm = Object.fromEntries(ids.map(id => [id, weekMin(id)])), top = Math.max(...Object.values(wkm)), lead = Object.values(wkm).filter(v => v === top).length === 1;
+  $('lanes').innerHTML = ids.map(id => `<div class="lane" style="--pc:${pColor(id)}"><div class="ph" style="margin:0"><div class="who2">${avatar(id)}<h3>${esc(L(id).name || '—')}${id === me ? ` <span class="muted small">${t('you')}</span>` : ''}</h3></div>${ids.length > 1 && top > 0 && lead && wkm[id] === top ? `<span class="lead">${t('leading')}</span>` : ''}</div>
+    <div class="ks"><div><b class="num">${(dayMin(id, today()) / 60).toFixed(1)} ${t('h')}</b><span class="muted small">${t('tToday')}</span></div><div><b class="num">${(wkm[id] / 60).toFixed(1)} ${t('h')}</b><span class="muted small">${t('tWeek')}</span></div><div><b class="num">${streak(id)}</b><span class="muted small">${t('tStreak')}</span></div><div><b class="num">${overall(id).toFixed(1)}%</b><span class="muted small">${t('tRoad', lessonsDone(id))}</span></div></div>
+    ${id !== me && me ? `<div class="cheer">${['c1','c2','c3','c4'].map(c => `<button data-cheer="${esc(id)}|${c}">${t(c)}</button>`).join('')}</div>` : ''}</div>`).join('');
+  const wks = [7, 6, 5, 4, 3, 2, 1, 0], vals = wks.map(b => ids.map(id => weekMin(id, b) / 60)), mx = Math.max(1, ...vals.flat()) * 1.1;
+  $('wk').innerHTML = vals.map(v => `<div class="g">${v.map((h, j) => `<i style="height:${h / mx * 100}%;background:${pColor(ids[j])}" title="${esc(L(ids[j]).name)}: ${h.toFixed(1)} ${t('h')}"></i>`).join('')}</div>`).join('');
+  const n0 = new Date(), mon = addD(n0, -((n0.getDay() + 6) % 7));
+  $('wkX').innerHTML = wks.map(b => `<span>${b ? fmtD(dstr(addD(mon, -7 * b))) : t('thisWk')}</span>`).join('');
+  $('wkL').innerHTML = ids.map(id => `<span><i class="dot" style="background:${pColor(id)}"></i>${esc(L(id).name)}</span>`).join('');
+  const all = TIDS.filter(x => ids.some(id => tracksOf(id).includes(x)));
+  $('cmp').innerHTML = all.map(x => `<div class="r"><span style="font-weight:600;display:flex;gap:8px;align-items:center"><i class="dot" style="background:${T[x].color}"></i>${esc(tName(x))}</span><div class="bb">${ids.filter(id => tracksOf(id).includes(x)).map(id => { const p = trackPct(id, x); return `<div><div class="bar" style="margin:0"><i style="width:${Math.max(p, .5)}%;background:${pColor(id)}"></i></div><span class="num">${p.toFixed(0)}% ${esc((L(id).name || '').split(' ')[0].slice(0, 8))}</span></div>`; }).join('')}</div></div>`).join('');
+  const ev = [];
+  for (const id of ids){
+    for (const [d, x] of Object.entries(daysOf(id))){
+      for (const s of x.sessions || []) ev.push({at: s.at || dparse(d).getTime(), id, txt: t('e_study', Math.round(s.min), esc(tName(s.track))) + (s.note ? ` — “${esc(s.note)}”` : '')});
+      if (x.j && x.j.wins) ev.push({at: x.j.at || dparse(d).getTime() + 72e6, id, txt: t('e_journal', esc(x.j.wins))});
+    }
+    for (const x of tracksOf(id)){ const byDay = {}; for (const d of Object.values(doneMap(id, x))) byDay[d] = (byDay[d] || 0) + 1;
+      for (const [d, n] of Object.entries(byDay)) ev.push({at: dparse(d).getTime() + 7e7, day: true, id, txt: t('e_done', n, esc(tName(x)))}); }
+  }
+  for (const c of S.cheers) if (S.learners[c.from]) ev.push({at: c.at, id: c.from, txt: t('e_cheer', esc(L(c.to).name || '—'), esc(I[lang][c.msg] ? t(c.msg) : c.msg))});
+  ev.sort((a, b) => b.at - a.at);
+  $('feed').innerHTML = ev.slice(0, 30).map(e => `<li>${avatar(e.id)}<div><b>${esc(L(e.id).name || '—')}</b> ${e.txt}<div class="muted small">${e.day ? new Date(e.at).toLocaleDateString(loc(), {day: 'numeric', month: 'short'}) : new Date(e.at).toLocaleString(loc(), {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})}</div></div></li>`).join('') || `<li class="muted">${t('feedEmpty')}</li>`;
+}
+
+/* ---------- render: goals ---------- */
+function renderGoals(force){
+  if (!$('nTracks').innerHTML) $('nTracks').innerHTML = TIDS.map(x => `<label class="les" style="border:0;padding:4px 0"><input type="checkbox" value="${x}" checked><i class="dot" style="background:${T[x].color}"></i>${esc(tName(x))}</label>`).join('');
+  $('nAv').innerHTML = newPhoto ? `<img class="av" src="${newPhoto}" alt="">` : `<span class="av" style="background:var(--line);color:var(--ink2)">+</span>`;
+  const has = !!(me && S.learners[me]);
+  $('newP').classList.toggle('hidden', has); $('invP').classList.toggle('hidden', !has); $('gF').closest('.panel').classList.toggle('hidden', !has); $('real').closest('.panel').classList.toggle('hidden', !has);
+  $('linkBox').value = location.origin + location.pathname; $('whoEmail').textContent = authU?.email || '';
+  if (!has){ if (!$('nName').value && authU?.name) $('nName').value = authU.name; return; }
+  const l = L(me);
+  $('gAv').innerHTML = avatar(me);
+  if (force || $('gF').dataset.lid !== me){
+    $('gF').dataset.lid = me; $('gName').value = l.name || ''; $('gDaily').value = l.goal || 180; $('gWeek').value = l.weekly || 18; $('gMult').value = l.mult || 2; $('gMultV').textContent = l.mult || 2;
+    $('gTracks').innerHTML = TIDS.map(x => `<div class="tg"><label><input type="checkbox" name="gt" value="${x}" ${tracksOf(me).includes(x) ? 'checked' : ''}><i class="dot" style="background:${T[x].color}"></i>${esc(tName(x))}</label>
+      <input type="date" name="gd" data-t2="${x}" value="${target(me, x)}" aria-label="${esc(tName(x))}"><select class="f" name="gw" data-t2="${x}" aria-label="${esc(tName(x))}">${[['10','pLow'],['20','pNormal'],['35','pHigh'],['50','pTop']].map(([v, n]) => `<option value="${v}" ${String((l.weights || {})[x] ?? 20) === v ? 'selected' : ''}>${t(n)}</option>`).join('')}</select>
+      <span class="muted small">${t('hLeft', remainingH(me, x).toFixed(0), need(me, x).toFixed(0))}</span></div>`).join('');
+  }
+  const ts = tracksOf(me), nd = ts.reduce((a, x) => a + need(me, x), 0), pc = ts.reduce((a, x) => a + pace(me, x), 0), g = l.goal || 180;
+  $('real').innerHTML = `<div class="kpis r3" style="margin:0">${[[`${nd.toFixed(0)} ${t('min')}`, t('neededAll')], [`${g} ${t('min')}`, g >= nd ? t('goalOk') : t('goalLow')], [`${pc.toFixed(0)} ${t('min')}`, t('actual', Math.round(pc / Math.max(nd, 1) * 100))]].map(([b, s]) => `<div class="kpi" style="background:var(--bg);border-color:var(--line)"><b class="num" style="color:var(--ink);font-size:24px">${b}</b><span style="color:var(--ink2)">${s}</span></div>`).join('')}</div>`;
+}
+
+function render(){
+  if (render._q) return; render._q = requestAnimationFrame(() => { render._q = 0;
+    renderHeader();
+    const gate = be && !authU, onboard = authU && S.ready && !S.learners[me];
+    const v = gate ? 'signin' : onboard ? 'goals' : view;
+    $('v-signin').classList.toggle('hidden', v !== 'signin');
+    for (const [k] of VIEWS) $('v-' + k).classList.toggle('hidden', k !== v);
+    $('nav').classList.toggle('hidden', gate || onboard); $('tabbar').classList.toggle('hidden', gate || onboard);
+    document.querySelector('.hello').classList.toggle('hidden', !!gate);
+    if (gate) { $('gateMsg').textContent = denied ? t('notAllowed', authU?.email || '') : ''; return; }
+    ({today: renderToday, curriculum: renderCurr, log: renderLog, team: renderTeam, goals: renderGoals})[v]();
+  });
+}
+
+/* ---------- events ---------- */
+function route(){ const h = location.hash.slice(1); view = VIEWS.some(v => v[0] === h) ? h : 'today'; render(); }
+addEventListener('hashchange', route);
+$('langBtn').addEventListener('click', () => { lang = lang === 'ar' ? 'en' : 'ar'; ls.set('lang', lang); applyLang(); });
+$('gSignIn').addEventListener('click', () => be && be.signIn().catch(() => { $('gateMsg').textContent = t('signInFail'); }));
+$('signOut').addEventListener('click', () => be && be.signOut());
+$('copyLink').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('linkBox').value); toast(t('copied')); } catch { $('linkBox').select(); } });
+let deferredInstall = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; $('installBtn').classList.remove('hidden'); });
+$('installBtn').addEventListener('click', async () => { if (!deferredInstall) return toast(t('iosHint')); deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; $('installBtn').classList.add('hidden'); });
+if (/iphone|ipad/i.test(navigator.userAgent) && !navigator.standalone) { $('installBtn').classList.remove('hidden'); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-done],[data-sec],[data-top],[data-tt],[data-all],[data-del],[data-cheer]'); if (!b) return;
+  const d = b.dataset;
+  if (d.done){ const [x, i] = d.done.split(':'); setDone(x, [+i], true); toast(t('t_done')); }
+  else if (d.sec){ openSec.has(d.sec) ? openSec.delete(d.sec) : openSec.add(d.sec); renderCurr(); }
+  else if (d.top){ openTop.has(d.top) ? openTop.delete(d.top) : openTop.add(d.top); renderCurr(); }
+  else if (d.tt){ curT = d.tt; renderCurr(); }
+  else if (d.all){ const [x, ix] = d.all.split(':'); setDone(x, ix.split(',').map(Number), true); toast(t('t_topic')); }
+  else if (d.del){ const dd = $('lDate').value || today(); saveDay(dd, {sessions: ((daysOf(me)[dd] || {}).sessions || []).filter(s => s.id !== d.del)}); toast(t('t_del')); }
+  else if (d.cheer){ const [to, msg] = d.cheer.split('|'); const c = {from: me, to, msg, at: Date.now()}; S.cheers.push(c); render(); if (db) db.collection('cheers').add(c).catch(() => toast(t('t_fail'))); toast(t('t_sent')); }
+});
+document.addEventListener('change', async e => {
+  const x = e.target;
+  if (x.dataset.l){ const [tid, i] = x.dataset.l.split(':'); setDone(tid, [+i], x.checked); }
+  if (x.dataset.hab !== undefined){ const hb = habitsOf(me), have = new Set((daysOf(me)[today()] || {}).habits || []), h = hb[+x.dataset.hab]; x.checked ? have.add(h) : have.delete(h); saveDay(today(), {habits: [...have]}); }
+  if (x.id === 'lDate') renderLog();
+  if (x.id === 'gMult') $('gMultV').textContent = x.value;
+  if ((x.id === 'gPhoto' || x.id === 'nPhoto') && x.files[0]){
+    try { const p = await readPhoto(x.files[0]); if (x.id === 'gPhoto'){ saveLearner(me, {photo: p}); toast(t('t_photo')); } else { newPhoto = p; renderGoals(); } } catch { toast(t('t_badPhoto')); }
+    x.value = '';
+  }
+});
+$('gPhotoDel').addEventListener('click', () => { if (me) saveLearner(me, {photo: undefined}); });
+$('search').addEventListener('input', e => { q = e.target.value; renderCurr(); });
+$('logF').addEventListener('submit', e => { e.preventDefault(); if (!me || !$('lTrack').value) return toast(t('t_noProfile'));
+  addSession($('lDate').value || today(), $('lTrack').value, +$('lMin').value || 0, $('lFocus').value, $('lNote').value.trim()); $('lNote').value = ''; toast(t('t_saved')); });
+for (const id of ['jWins','jBlock','jTom']) $(id).addEventListener('input', () => $(id).dataset.dirty = 1);
+$('jF').addEventListener('submit', e => { e.preventDefault(); if (!me) return; saveDay(today(), {j: {wins: $('jWins').value.trim(), blockers: $('jBlock').value.trim(), tomorrow: $('jTom').value.trim(), at: Date.now()}}); for (const id of ['jWins','jBlock','jTom']) delete $(id).dataset.dirty; toast(t('t_journal')); });
+$('habSave').addEventListener('click', () => { saveLearner(me, {habits: $('habEdit').value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 12)}); toast(t('t_habits')); });
+$('gF').addEventListener('submit', e => { e.preventDefault();
+  const tracks = [...document.querySelectorAll('[name=gt]:checked')].map(x => x.value), targets = {}, weights = {};
+  document.querySelectorAll('[name=gd]').forEach(x => { if (x.value) targets[x.dataset.t2] = x.value; });
+  document.querySelectorAll('[name=gw]').forEach(x => weights[x.dataset.t2] = +x.value);
+  saveLearner(me, {name: $('gName').value.trim() || '—', goal: +$('gDaily').value || 180, weekly: +$('gWeek').value || 18, mult: +$('gMult').value || 2, tracks, targets, weights});
+  renderGoals(true); toast(t('t_goals')); });
+$('nF').addEventListener('submit', async e => { e.preventDefault(); const name = $('nName').value.trim(); if (!name) return;
+  const tracks = [...$('nTracks').querySelectorAll('input:checked')].map(x => x.value);
+  if (!authU) return; const id = authU.uid, targets = {};
+  for (const x of TIDS) targets[x] = dstr(addD(new Date(), DEF_T[x] || 180));
+  me = id; made.add(id);
+  saveLearner(id, {name, tracks, goal: 180, weekly: 18, mult: 2, targets, weights: {}, habits: I[lang].hab, created: Date.now(), photo: newPhoto || undefined});
+  newPhoto = null; $('nName').value = ''; toast(t('t_welcome', name)); location.hash = 'today'; });
+
+/* ---------- focus timer ---------- */
+function tick(){
+  const tm = ls.get('timer'), len = +$('tLen').value * 60;
+  $('tStart').classList.toggle('hidden', !!tm); $('tStop').classList.toggle('hidden', !tm); $('tCancel').classList.toggle('hidden', !tm);
+  if (!tm){ $('tDisp').textContent = `${pad(+$('tLen').value)}:00`; $('tDisp').style.color = ''; return; }
+  const left = (tm.len || len) - (Date.now() - tm.start) / 1000, a = Math.abs(left);
+  $('tDisp').textContent = `${left < 0 ? '+' : ''}${pad(Math.floor(a / 60))}:${pad(Math.floor(a % 60))}`;
+  $('tDisp').style.color = left < 0 ? 'var(--good)' : 'var(--acc)';
+}
+$('tLen').addEventListener('change', tick);
+$('tStart').addEventListener('click', () => { if (!me || !$('tTrack').value) return toast(t('t_noProfile')); ls.set('timer', {start: Date.now(), track: $('tTrack').value, lid: me, len: +$('tLen').value * 60}); tick(); });
+$('tCancel').addEventListener('click', () => { ls.set('timer', null); tick(); });
+$('tStop').addEventListener('click', () => { const tm = ls.get('timer'); ls.set('timer', null); tick(); if (!tm) return; const m = (Date.now() - tm.start) / 60000;
+  if (m >= 1 && tm.lid === me){ addSession(today(), tm.track, m, 4, t('focusBlockNote')); toast(t('t_savedMin', Math.round(m))); } else toast(t('t_short')); });
+setInterval(tick, 1000);
+
+/* ---------- boot ---------- */
+lang = ls.get('lang') || ((navigator.language || '').startsWith('ar') ? 'ar' : 'en');
+$('lDate').value = today(); $('lDate').max = today();
+applyLang(); route(); tick();
+let unsub = [];
+function startData(){
+  unsub.forEach(u => u()); unsub = []; S.learners = {}; S.done = {}; S.days = {}; S.cheers = []; S.ready = false; denied = false;
+  const to = setTimeout(() => { $('sync').textContent = t('stillConn'); }, 10000);
+  const subs = {};
+  const follow = lid => {
+    if (subs[lid]) return; subs[lid] = 1;
+    unsub.push(db.collection(`learners/${lid}/done`).onSnapshot(s => { const o = {}; for (const d of s.docs) o[d.id] = Object.assign({}, (d.data() || {}).items); S.done[lid] = o; render(); }, e => console.warn(e)));
+    unsub.push(db.collection(`learners/${lid}/days`).onSnapshot(s => { const o = {}; for (const d of s.docs) o[d.id] = d.data(); S.days[lid] = o; render(); }, e => console.warn(e)));
+  };
+  unsub.push(db.collection('learners').onSnapshot(s => {
+    clearTimeout(to); $('sync').textContent = s.metadata.fromCache ? t('syncing') : t('synced');
+    const o = {}; for (const d of s.docs) { o[d.id] = d.data(); follow(d.id); }
+    for (const id of made) if (!o[id] && S.learners[id]) o[id] = S.learners[id];
+    S.learners = o; if (!s.metadata.fromCache) S.ready = true; render();
+  }, e => { clearTimeout(to); if (e && /permission/i.test(e.code || '')) { denied = true; be.signOut(true); } $('sync').textContent = t('noConn'); S.ready = true; render(); }));
+  unsub.push(db.collection('cheers').orderBy('at', 'desc').limit(60).onSnapshot(s => { S.cheers = s.docs.map(d => d.data()); render(); }, () => {}));
+}
+function connect(b){
+  be = b; db = b.db;
+  if (!db){ S.ready = true; $('banner').innerHTML = `<div class="panel" style="margin-bottom:18px;border-color:var(--warn)">${t('setup')}</div>`; be = null; render(); return; }
+  b.onAuth(u => {
+    if (!u){ authU = null; me = null; if (!denied) unsub.forEach(f => f()); render(); return; }
+    authU = u; me = u.uid; startData(); render();
+  });
+}
+if (window.sccBackend) connect(window.sccBackend); else addEventListener('scc-backend', e => connect(e.detail), {once: true});
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
