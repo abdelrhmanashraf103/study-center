@@ -148,7 +148,12 @@ def main() -> int:
     for jid, j in old.items():  # keep recent jobs that a source no longer returns
         if jid not in found and j.get("first", "") >= cutoff:
             found[jid] = j
-    jobs = sorted(found.values(), key=lambda j: (j.get("posted") or ""), reverse=True)
+    jobs, seen = [], set()
+    for j in sorted(found.values(), key=lambda j: (j.get("posted") or ""), reverse=True):
+        sig = (j["title"].lower(), (j.get("company") or "").lower())  # same job listed twice
+        if sig not in seen:
+            seen.add(sig)
+            jobs.append(j)
     jobs = [j for j in jobs if (j.get("posted") or "")[:10] >= cutoff or j.get("first", "") >= cutoff][:MAX_JOBS]
     OUT.write_text(json.dumps({"updated": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), "sources": stats, "jobs": jobs},
                               ensure_ascii=False, indent=0), encoding="utf-8")
