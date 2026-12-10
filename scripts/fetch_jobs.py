@@ -23,12 +23,14 @@ KEEP_DAYS = 21
 MAX_JOBS = 800
 UA = {"User-Agent": "study-center-jobs/1.0 (+https://github.com)"}
 
-TRACKS = [  # checked in this order — the first match wins
-    ("de", r"data engineer|analytics engineer|etl|elt|data platform|big data|databricks|spark|data warehouse|dwh|data pipeline|dbt|snowflake|airflow|kafka|data architect|bi engineer"),
-    ("ai", r"automation|ai engineer|a\.i\.|artificial intelligence|machine learning|\bml\b|mlops|llm|genai|generative ai|prompt engineer|\brpa\b|n8n|zapier|make\.com|ai developer|ai specialist|\bnlp\b|deep learning|computer vision|data scientist"),
-    ("net", r"network engineer|network administrator|network admin|network specialist|network security|noc engineer|\bnoc\b|ccna|ccnp|ccie|cisco|infrastructure engineer|system administrator|sysadmin|it infrastructure|wan|lan engineer|firewall|fortinet|palo alto|telecom engineer|network technician"),
-    ("da", r"data analyst|data analysis|business intelligence|\bbi\b analyst|bi developer|bi specialist|power bi|tableau|reporting analyst|reporting specialist|insights analyst|analytics specialist|business analyst|financial analyst|marketing analyst|product analyst|operations analyst|sql analyst|data specialist|\bexcel\b"),
+TRACKS = [  # matched against the job title, in this order — the first match wins
+    ("de", r"data engineer|daten-?ingenieur|analytics engineer|\betl\b|\belt\b|data platform|big data|databricks|\bspark\b|data warehouse|\bdwh\b|data pipeline|\bdbt\b|snowflake|airflow|kafka|data architect|bi engineer"),
+    ("ai", r"ai automation|automation engineer|automation specialist|automation developer|automation consultant|workflow automation|process automation|intelligent automation|\brpa\b|n8n|zapier|make\.com|power automate|uipath|ai engineer|ai developer|ai specialist|ai consultant|machine learning|\bml\b|mlops|\bllm|genai|generative ai|prompt engineer|\bnlp\b|deep learning|computer vision|data scientist|künstliche intelligenz|\bki[- ]"),
+    ("net", r"network engineer|network administrator|network admin|network specialist|network security|network architect|noc engineer|\bnoc\b|ccna|ccnp|ccie|cisco|netzwerk|infrastructure engineer|system administrator|systemadministrator|sysadmin|it-administrator|it infrastructure|firewall|fortinet|palo alto|telecom engineer|network technician|systemintegration"),
+    ("da", r"data analyst|datenanalyst|data analysis|business intelligence|\bbi\b|power bi|tableau|reporting analyst|reporting specialist|insights analyst|analytics specialist|business analyst|financial analyst|marketing analyst|product analyst|operations analyst|sql analyst|data specialist|\bexcel\b"),
 ]
+# industrial / trade jobs that share words like "automation" or "network"
+EXCLUDE = r"ausbildung|elektroniker|elektriker|elektrotechni|mechatroni|automatiker|\bsps\b|\bplc\b|schaltschrank|anlagen|maschinenbau|techniker|monteur|fahrer|pflege|verkäufer|lager"
 JSEARCH_QUERIES = [  # 4 calls/day ≈ 120/month, inside JSearch's free plan
     ("data analyst OR power bi OR business intelligence jobs in Egypt", "eg"),
     ("data engineer OR ETL developer OR analytics engineer jobs in Egypt", "eg"),
@@ -45,12 +47,11 @@ def get_json(url: str, headers: dict | None = None, timeout: int = 30):
 
 
 def classify(title: str, extra: str = "") -> str | None:
-    text = f"{title} {extra}".lower()
+    t = (title or "").lower()
+    if re.search(EXCLUDE, t):
+        return None
     for tid, pattern in TRACKS:
-        if re.search(pattern, title.lower()):
-            return tid
-    for tid, pattern in TRACKS:  # fall back to tags/category, but only for strong words
-        if tid != "da" and re.search(pattern, text):
+        if re.search(pattern, t):
             return tid
     return None
 
@@ -117,7 +118,12 @@ def main() -> int:
     old = {}
     if OUT.exists():
         try:
-            old = {j["id"]: j for j in json.loads(OUT.read_text(encoding="utf-8")).get("jobs", [])}
+            old = {}
+            for j in json.loads(OUT.read_text(encoding="utf-8")).get("jobs", []):
+                tr = classify(j.get("title", ""))  # re-check older jobs with the current rules
+                if tr:
+                    j["track"] = tr
+                    old[j["id"]] = j
         except Exception:
             old = {}
     sources = [("jobicy", from_jobicy), ("remotive", from_remotive), ("arbeitnow", from_arbeitnow)]
