@@ -14,6 +14,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -78,14 +79,33 @@ def job(src: str, raw_id, title, company, location, url, posted, remote=False, e
             "remote": bool(remote), "url": url, "posted": norm_date(posted), "source": src, "track": track}
 
 
+def _jsearch_items(data):
+    """JSearch answers either {"data": [...]} (older versions) or {"data": {"jobs": [...], "cursor": ...}} (v5)."""
+    d = data.get("data") if isinstance(data, dict) else data
+    if isinstance(d, dict):
+        d = d.get("jobs") or d.get("data") or d.get("results") or []
+    return d or []
+
+
 def from_jsearch(key: str):
+    headers = {"X-RapidAPI-Key": key, "X-RapidAPI-Host": "jsearch.p.rapidapi.com"}
+    path = None
     for q, country in JSEARCH_QUERIES:
-        url = "https://jsearch.p.rapidapi.com/search?" + urllib.parse.urlencode({"query": q, "page": 1, "num_pages": 1, "country": country, "date_posted": "3days"})
-        data = get_json(url, {"X-RapidAPI-Key": key, "X-RapidAPI-Host": "jsearch.p.rapidapi.com"})
-        for j in data.get("data") or []:
-            loc = ", ".join(x for x in [j.get("job_city"), j.get("job_country")] if x)
+        params = urllib.parse.urlencode({"query": q, "num_pages": 1, "country": country, "date_posted": "3days"})
+        data = None
+        for cand in ([path] if path else ["search", "search-v2"]):
+            try:
+                data = get_json(f"https://jsearch.p.rapidapi.com/{cand}?{params}", headers)
+                path = cand
+                break
+            except urllib.error.HTTPError as e:
+                if e.code != 404 or cand == "search-v2":
+                    raise
+        for j in _jsearch_items(data):
+            loc = ", ".join(x for x in [j.get("job_city"), j.get("job_state"), j.get("job_country")] if x) or j.get("job_location") or ""
+            link = j.get("job_apply_link") or (j.get("apply_options") or [{}])[0].get("apply_link") or j.get("job_google_link")
             yield job(j.get("job_publisher") or "Google Jobs", j.get("job_id"), j.get("job_title"), j.get("employer_name"), loc,
-                      j.get("job_apply_link"), j.get("job_posted_at_datetime_utc"), j.get("job_is_remote"))
+                      link, j.get("job_posted_at_datetime_utc") or j.get("job_posted_at_timestamp"), j.get("job_is_remote"))
         time.sleep(1)
 
 
