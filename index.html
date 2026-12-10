@@ -4,90 +4,97 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Study Command Center</title>
-<meta name="claude:search" content="A shared study progress tracker hosted on GitHub Pages with Firebase,, in English or Arabic, for learners following data analysis, data engineering, AI automation, networking, English and German roadmaps. Each person has a profile with a photo, ticks lessons, runs a focus timer, logs habits and a daily journal, and sees streaks, hours and per-track progress. A team view compares learners side by side with weekly hours and an activity feed with cheers. Like a habit tracker crossed with a course checklist and a fitness leaderboard.">
-<meta name="theme-color" content="#0b1f4b">
+<meta name="description" content="Shared study tracker for Data Analysis, Data Engineering, AI Automation, Networking, English and German, with daily job listings.">
+<meta name="theme-color" content="#f4f7ff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Study Center">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script type="module" src="backend.js"></script>
 <style>
-/* VOICE: calm, precise work tool — a graphics-desk scoreboard, not a toy.
-   IDEA: a mission-control board: one oxford band with the day's numbers, white instrument panels below.
-   PICTURE: today's ring + per-track gauges; the team view is a two-lane scoreboard with faces.
-   COLOUR and TYPE: oxford #0b1f4b band, white panels, magenta #e0115f for the one result; tracks use validated categorical slots. Red Hat Display / Text; IBM Plex Sans Arabic in Arabic.
-   LAYOUT: band with nav and KPIs, then a 2-column panel grid that stacks under 860px; bottom tab bar on phones; full RTL in Arabic. */
-:root{color-scheme:light dark;
---bg:light-dark(#eef1f6,#070f26);--panel:light-dark(#ffffff,#0e1a3a);--line:light-dark(#dfe4ec,#1d2b52);
---ink:light-dark(#10162a,#eef1f8);--ink2:light-dark(#5b6478,#9aa6c3);--band:#0b1f4b;
---acc:#e0115f;--blue:light-dark(#257de0,#338ced);--good:light-dark(#0a8a1f,#2bc14a);--warn:light-dark(#b07800,#fbb315);--bad:light-dark(#c62f30,#f06364);
---h0:light-dark(#e4e8ef,#13214a);--h1:light-dark(#b6d5f8,#0f4a96);--h2:light-dark(#6aabf1,#2370cd);--h3:light-dark(#257de0,#519ced);--h4:light-dark(#0f4a96,#9dc8f7);
---p0:#257de0;--p1:#f47230;--p2:#00a888;--p3:#6a4ce2;
---ft:"Red Hat Text",system-ui,-apple-system,"Segoe UI",sans-serif;--fd:"Red Hat Display","Red Hat Text",system-ui,-apple-system,"Segoe UI",sans-serif}
-:root[lang=ar]{--ft:"IBM Plex Sans Arabic","Red Hat Text",system-ui,"Segoe UI",sans-serif;--fd:"IBM Plex Sans Arabic","Red Hat Display",system-ui,"Segoe UI",sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: bright, energetic study companion — confident, never childish.
+   IDEA: a sunlit training board: white cards on a pale sky, every number big and bold.
+   PICTURE: today's ring and track gauges that fill as you load the page; confetti when you finish something.
+   COLOUR and TYPE: white + sky #f4f7ff, ink #0b1533, blue #2563eb lead, magenta #db2777 for the one result; Plus Jakarta Sans 600–800 / Cairo for Arabic.
+   LAYOUT: light gradient band with KPI cards, 2-column panel grid, bottom tab bar on phones, full RTL in Arabic. */
+:root{color-scheme:light;--bg:#f4f7ff;--panel:#ffffff;--line:#e1e7f3;--soft:#eef2fb;--ink:#0b1533;--ink2:#3e4a66;--ink3:#6b7691;
+--blue:#2563eb;--acc:#db2777;--good:#0f8a3c;--warn:#b26b00;--bad:#c62828;
+--h0:#e6ebf5;--h1:#bfd6fb;--h2:#7fb0f5;--h3:#2f7ae5;--h4:#163f99;
+--p0:#2563eb;--p1:#f2701e;--p2:#0d9f7f;--p3:#7c3aed;
+--sh:0 1px 2px rgba(16,24,40,.05),0 6px 20px rgba(37,99,235,.07);--shh:0 2px 4px rgba(16,24,40,.06),0 14px 34px rgba(37,99,235,.14);
+--ft:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[lang=ar]{--ft:"Cairo","Plus Jakarta Sans",system-ui,"Segoe UI",sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--ft);overflow-x:clip}
-h1,h2,h3{font-family:var(--fd);margin:0;line-height:1.15;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 var(--ft);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--ft);margin:0;line-height:1.2;font-weight:800;text-wrap:balance;letter-spacing:-.01em}
+:root[lang=ar] h1,:root[lang=ar] h2,:root[lang=ar] h3{letter-spacing:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-.muted{color:var(--ink2)}.small{font-size:13px}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.muted{color:var(--ink2)}.small{font-size:14px}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .hidden{display:none!important}
-.av{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-family:var(--fd);flex:none;object-fit:cover;overflow:hidden}
+.av{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:800;flex:none;object-fit:cover;overflow:hidden}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes growY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes boom{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script type="module" src="backend.js"></script>
 </head>
 <body>
 
 <style>
-.band{background:var(--band);color:#fff;padding:14px 0 26px;padding-top:max(14px,env(safe-area-inset-top))}
+.band{background:linear-gradient(135deg,#e8f0ff 0%,#f5f0ff 55%,#fff1f6 100%);border-bottom:1px solid var(--line);padding:14px 0 26px;padding-top:max(14px,env(safe-area-inset-top))}
 .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-weight:800;font-size:19px;margin-inline-end:auto}
-.brand svg{flex:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;margin-inline-end:auto;color:var(--ink)}
 .nav{display:flex;gap:4px;flex-wrap:wrap}
-.nav a{color:#c9d4ee;text-decoration:none;padding:9px 14px;border-radius:10px;font-weight:500;min-height:44px;display:flex;align-items:center}
-.nav a[aria-current=page]{background:rgba(255,255,255,.12);color:#fff}
+.nav a{color:var(--ink2);text-decoration:none;padding:9px 14px;border-radius:12px;font-weight:700;min-height:44px;display:flex;align-items:center;transition:background .2s,color .2s}
+.nav a:hover{background:rgba(37,99,235,.08);color:var(--blue)}
+.nav a[aria-current=page]{background:var(--blue);color:#fff;box-shadow:0 6px 16px rgba(37,99,235,.3)}
 .who{display:flex;align-items:center;gap:8px}
-.who select{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:9px 12px;min-height:44px;color:#fff;max-width:180px}
-.who select option{color:#10162a}
-.chipbtn{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:10px;padding:9px 12px;min-height:44px;font-weight:700}
+.chipbtn{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:9px 14px;min-height:44px;font-weight:700;box-shadow:var(--sh);transition:transform .15s}
+.chipbtn:hover{transform:translateY(-1px)}
+.bell{position:relative;width:44px;padding:0;display:flex;align-items:center;justify-content:center}
+.bell b{position:absolute;top:-6px;inset-inline-end:-6px;background:var(--acc);color:#fff;font-size:12px;min-width:20px;height:20px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.bell.ring svg{animation:wiggle .5s 3}
 .hello{margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
 .hello .me{display:flex;gap:16px;align-items:center}
-.hello .av{width:64px;height:64px;font-size:26px;border:3px solid rgba(255,255,255,.25)}
-.hello h1{font-size:clamp(26px,4vw,42px);font-weight:800}
-.hello p{margin:6px 0 0;color:#b9c5e3}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
-.kpi{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 16px}
-.kpi b{display:block;font-family:var(--fd);font-size:clamp(22px,3vw,32px);font-weight:800;line-height:1.2}
-.kpi span{color:#b9c5e3;font-size:13px}
-.kpi.hot b{color:#ff6b9f}
-.sync{font-size:13px;color:#b9c5e3}
+.hello .av{width:66px;height:66px;font-size:26px;border:3px solid #fff;box-shadow:var(--sh)}
+.hello h1{font-size:clamp(28px,4.2vw,44px)}
+.hello p{margin:6px 0 0;color:var(--ink2);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--sh);border-top:4px solid var(--c,var(--blue));animation:rise .5s both;animation-delay:calc(var(--i,0)*70ms)}
+.kpi b{display:block;font-size:clamp(26px,3.2vw,34px);font-weight:800;line-height:1.15;color:var(--ink)}
+.kpi b.pop{animation:pop .45s}
+.kpi span{color:var(--ink2);font-size:14px;font-weight:600}
+.sync{font-size:14px;color:var(--ink3);font-weight:600}
 .tabbar{display:none}
-@media(max-width:760px){
+@media(max-width:820px){
  .nav{display:none}
  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
- .tabbar{display:flex;position:fixed;inset:auto 0 0 0;z-index:20;background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
- .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;color:var(--ink2);text-decoration:none;font-size:12px;min-height:56px;justify-content:center}
- .tabbar a[aria-current=page]{color:var(--blue);font-weight:700}
- body{padding-bottom:76px}
+ .tabbar{display:flex;position:fixed;inset:auto 0 0 0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+ .tabbar a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;color:var(--ink3);text-decoration:none;font-size:11px;font-weight:700;min-height:58px;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .tabbar a[aria-current=page]{color:var(--blue)}
+ body{padding-bottom:80px}
  html{scroll-padding-bottom:90px}
- .hello .av{width:52px;height:52px;font-size:22px}
+ .hello .av{width:54px;height:54px;font-size:22px}
 }
 </style>
 <header class="band">
  <div class="wrap">
   <div class="top">
-   <div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#16336f"/><rect x="5" y="17" width="4" height="9" rx="1.5" fill="#338ced"/><rect x="11" y="12" width="4" height="14" rx="1.5" fill="#f47230"/><rect x="17" y="15" width="4" height="11" rx="1.5" fill="#00a888"/><rect x="23" y="7" width="4" height="19" rx="1.5" fill="#e0115f"/></svg><span data-t="brand">Study Command Center</span></div>
+   <div class="brand"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2563eb"/><rect x="5" y="17" width="4" height="9" rx="1.5" fill="#bfd6fb"/><rect x="11" y="12" width="4" height="14" rx="1.5" fill="#fff"/><rect x="17" y="15" width="4" height="11" rx="1.5" fill="#bfd6fb"/><rect x="23" y="7" width="4" height="19" rx="1.5" fill="#f9a8d4"/></svg><span data-t="brand">Study Command Center</span></div>
    <nav class="nav" id="nav"></nav>
-   <div class="who"><span id="meChip"></span><button class="chipbtn" id="langBtn" lang="ar">عربي</button><button class="chipbtn hidden" id="installBtn" data-t="install">Install app</button></div>
+   <div class="who"><button class="chipbtn bell hidden" id="bellBtn" aria-label="Notifications"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><b id="bellN" class="hidden"></b></button><span id="meChip"></span><button class="chipbtn" id="langBtn" lang="ar">عربي</button><button class="chipbtn hidden" id="installBtn" data-t="install">Install app</button></div>
   </div>
   <div class="hello">
-   <div class="me"><span id="meAv"></span><div><h1 id="helloT">Loading your board…</h1><p id="helloS"></p></div></div>
+   <div class="me"><span id="meAv"></span><div><h1 id="helloT">Loading…</h1><p id="helloS"></p></div></div>
    <div class="sync" id="sync"></div>
   </div>
   <div class="kpis" id="kpis"></div>
@@ -96,209 +103,293 @@ button{cursor:pointer}
 <nav class="tabbar" id="tabbar"></nav>
 
 <style>
-main.wrap{padding-top:22px;padding-bottom:40px}
-.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
-.col{display:grid;gap:18px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
-.panel h2{font-size:20px;font-weight:700;margin-bottom:4px}
+main.wrap{padding-top:24px;padding-bottom:44px}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+.col{display:grid;gap:20px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:var(--sh);transition:box-shadow .25s,transform .25s}
+.panel:hover{box-shadow:var(--shh)}
+.anim .panel{animation:rise .55s both;animation-delay:calc(var(--i,0)*80ms)}
+.panel h2{font-size:21px;margin-bottom:4px}
 .ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.btn{border:0;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:700;background:var(--blue);color:#fff}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn.acc{background:var(--acc)}
-.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
-input[type=text],input[type=number],input[type=date],select.f,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;min-height:44px}
-textarea{min-height:76px;resize:vertical}
-label.l{display:block;font-size:13px;color:var(--ink2);margin:10px 0 4px}
+.ph .row>*{flex:none}
+.btn{border:0;border-radius:12px;padding:10px 18px;min-height:46px;font-weight:800;background:var(--blue);color:#fff;box-shadow:0 6px 16px rgba(37,99,235,.25);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(37,99,235,.32)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.acc{background:var(--acc);box-shadow:0 6px 16px rgba(219,39,119,.28)}
+.btn.sm{min-height:38px;padding:6px 14px;font-size:15px}
+.btn.danger{background:#fff;color:var(--bad);border:1px solid #f3c4c4;box-shadow:none}
+input[type=text],input[type=number],input[type=date],input[type=search],select.f,textarea{width:100%;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;font-weight:600;min-height:46px;transition:border-color .15s}
+input:focus,select.f:focus,textarea:focus{border-color:var(--blue);outline:none}
+textarea{min-height:80px;resize:vertical}
+label.l{display:block;font-size:14px;color:var(--ink2);font-weight:700;margin:10px 0 4px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1 1 150px}
-.empty{padding:26px;text-align:center;color:var(--ink2)}
-.toast{pointer-events:none;position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:700;z-index:40;opacity:0;transition:opacity .25s}
-.toast.on{opacity:1}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}#v-today .grid>.col:last-child{order:-1}}
+.empty{padding:26px;text-align:center;color:var(--ink2);font-weight:600}
+.toast{pointer-events:none;position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;font-weight:700;z-index:40;opacity:0;transition:opacity .25s,transform .25s;box-shadow:var(--shh)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.confetti{position:fixed;pointer-events:none;z-index:50;width:9px;height:14px;border-radius:2px;animation:boom .95s cubic-bezier(.2,.7,.3,1) forwards}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;min-height:42px;font-weight:700;display:inline-flex;gap:8px;align-items:center;transition:all .15s}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}#v-today .grid>.col:last-child{order:-1}}
 </style>
 <main class="wrap">
 <div id="banner"></div>
 
 <style>
+.gate{max-width:580px;margin:30px auto;text-align:center;padding:38px 26px}
+.gate h2{font-size:30px;margin-bottom:10px}
+.gbtn{display:inline-flex;gap:12px;align-items:center;background:#fff;color:#1f1f1f;border:1.5px solid #c7ccd6;border-radius:14px;padding:12px 24px;font-weight:800;min-height:54px;margin-top:18px;box-shadow:var(--sh);transition:transform .15s}
+.gbtn:hover{transform:translateY(-2px)}
+</style>
+<section id="v-signin" class="view hidden"><div class="panel gate"><h2 data-t="signInT">Sign in</h2><p class="muted" data-t="signInS"></p>
+<button class="gbtn" id="gSignIn"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span data-t="signInBtn">Continue with Google</span></button>
+<p class="muted small" id="gateMsg" style="margin-top:16px"></p></div></section>
+
+<style>
 .ringbox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
-.ring{width:150px;height:150px;position:relative}
+.ring{width:156px;height:156px;position:relative}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring #ringArc{transition:stroke-dasharray 1.1s cubic-bezier(.2,.8,.2,1)}
 .ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.ring .c b{font-family:var(--fd);font-size:34px;font-weight:800;line-height:1}
+.ring .c b{font-size:38px;font-weight:800;line-height:1}
 .trk{padding:14px 0;border-top:1px solid var(--line)}
 .trk:first-child{border-top:0;padding-top:4px}
 .trk .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.trk .n{font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.dot{width:10px;height:10px;border-radius:3px;flex:none;display:inline-block}
-.trk .p{font-family:var(--fd);font-weight:800;font-size:20px}
-.bar{height:10px;background:var(--h0);border-radius:6px;overflow:hidden;margin:8px 0 6px}
-.bar>i{display:block;height:100%;border-radius:6px}
-.st{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
-.st.good{color:var(--good)}.st.warn{color:var(--warn)}.st.bad{color:var(--bad)}.st.none{color:var(--ink2)}
-.next{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:8px;background:var(--bg);border-radius:10px;padding:8px 10px}
+.trk .n{font-weight:800;font-size:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dot{width:12px;height:12px;border-radius:4px;flex:none;display:inline-block}
+.trk .p{font-weight:800;font-size:22px}
+.bar{height:12px;background:var(--h0);border-radius:8px;overflow:hidden;margin:8px 0 6px}
+.bar>i{display:block;height:100%;border-radius:8px;transform-origin:left center}
+:root[dir=rtl] .bar>i{transform-origin:right center}
+.anim .bar>i{animation:grow 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:.15s}
+.st{font-size:13px;font-weight:800;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.st.good{color:var(--good);background:#e3f6ea}.st.warn{color:var(--warn);background:#fff3dc}.st.bad{color:var(--bad);background:#fde8e8}.st.none{color:var(--ink3);background:var(--soft)}
+.next{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:8px;background:var(--soft);border-radius:12px;padding:8px 10px}
 .next .btn{flex:none}
-.next span{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.heat{display:grid;grid-template-rows:repeat(7,14px);grid-auto-flow:column;grid-auto-columns:14px;gap:3px;overflow-x:auto;padding-bottom:4px}
-.heat i{border-radius:3px;background:var(--h0)}
+.next span{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.heat{display:grid;grid-template-rows:repeat(7,15px);grid-auto-flow:column;grid-auto-columns:15px;gap:3px;overflow-x:auto;padding-bottom:4px}
+.heat i{border-radius:4px;background:var(--h0)}
 .heat i.l1{background:var(--h1)}.heat i.l2{background:var(--h2)}.heat i.l3{background:var(--h3)}.heat i.l4{background:var(--h4)}
 .heat i.fut{background:transparent}
-.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin-top:8px;align-items:center}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--ink2);font-weight:600;margin-top:8px;align-items:center}
 .legend span{display:flex;gap:6px;align-items:center}
-.cols{display:flex;align-items:flex-end;gap:6px;height:170px;position:relative;border-bottom:1px solid var(--line);padding-top:10px}
-.cols .c{flex:1;display:flex;flex-direction:column-reverse;height:100%;gap:2px}
-.cols .c i{display:block;border-radius:3px 3px 0 0}
-.cols .goal{position:absolute;inset-inline:0;border-top:2px dotted var(--ink2);pointer-events:none}
-.cols .goal span{position:absolute;inset-inline-end:0;top:-18px;font-size:12px;color:var(--ink2);background:var(--panel);padding:0 4px}
-.xl{display:flex;gap:6px;font-size:11px;color:var(--ink2);margin-top:4px}.xl span{flex:1;text-align:center}
+.cols{display:flex;align-items:flex-end;gap:6px;height:180px;position:relative;border-bottom:2px solid var(--line);padding-top:10px}
+.cols .c{flex:1;display:flex;flex-direction:column-reverse;height:100%;gap:2px;transform-origin:bottom}
+.anim .cols .c{animation:growY .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d)*35ms)}
+.cols .c i{display:block;border-radius:4px 4px 0 0}
+.cols .goal{position:absolute;inset-inline:0;border-top:2px dashed var(--ink3);pointer-events:none}
+.cols .goal span{position:absolute;inset-inline-end:0;top:-20px;font-size:12px;font-weight:700;color:var(--ink2);background:#fff;padding:0 4px}
+.xl{display:flex;gap:6px;font-size:12px;font-weight:600;color:var(--ink3);margin-top:4px}.xl span{flex:1;text-align:center}
 .timer{display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 0}
-.timer .t{font-family:"Red Hat Display",var(--fd);font-size:clamp(48px,9vw,72px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1;direction:ltr}
-.plan li{margin:6px 0}
+.timer .t{font-family:"Plus Jakarta Sans",sans-serif;font-size:clamp(50px,9vw,74px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1;direction:ltr}
+.plan li{margin:8px 0;font-weight:600}
 @media(max-width:480px){.ringbox{grid-template-columns:minmax(0,1fr);justify-items:center}.ringbox h2{text-align:center}}
 </style>
-<style>
-.gate{max-width:560px;margin:30px auto;text-align:center;padding:36px 24px}
-.gate h2{font-size:28px;margin-bottom:8px}
-.gbtn{display:inline-flex;gap:12px;align-items:center;background:#fff;color:#1f1f1f;border:1px solid #c7ccd6;border-radius:12px;padding:12px 22px;font-weight:700;min-height:52px;margin-top:18px}
-</style>
-<section id="v-signin" class="view hidden"><div class="panel gate"><h2 data-t="signInT">Sign in to your study board</h2><p class="muted" data-t="signInS">Each person signs in with their own Google account. Everyone on the board sees each other's progress; only you can change yours.</p>
-<button class="gbtn" id="gSignIn"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span data-t="signInBtn">Continue with Google</span></button>
-<p class="muted small" id="gateMsg" style="margin-top:16px"></p></div></section>
-
 <section id="v-today" class="view">
  <div class="grid">
   <div class="col">
-   <div class="panel"><div class="ph"><h2 data-t="whereAmI">Where am I in each track?</h2><span class="muted small" id="trkNote"></span></div><div id="tracks"></div></div>
-   <div class="panel"><div class="ph"><h2 data-t="consistency">Consistency</h2><span class="muted small" data-t="last20">last 20 weeks</span></div><div class="heat" id="heat" dir="ltr"></div>
-    <div class="legend"><span data-t="less">less</span><span><i class="dot" style="background:var(--h0)"></i></span><span><i class="dot" style="background:var(--h1)"></i></span><span><i class="dot" style="background:var(--h2)"></i></span><span><i class="dot" style="background:var(--h3)"></i></span><span><i class="dot" style="background:var(--h4)"></i></span><span data-t="goalMet">goal met</span></div></div>
+   <div class="panel" style="--i:0"><div class="ph"><h2 data-t="whereAmI"></h2><span class="muted small" id="trkNote"></span></div><div id="tracks"></div></div>
+   <div class="panel" style="--i:2"><div class="ph"><h2 data-t="consistency"></h2><span class="muted small" data-t="last20"></span></div><div class="heat" id="heat" dir="ltr"></div>
+    <div class="legend"><span data-t="less"></span><span><i class="dot" style="background:var(--h0)"></i></span><span><i class="dot" style="background:var(--h1)"></i></span><span><i class="dot" style="background:var(--h2)"></i></span><span><i class="dot" style="background:var(--h3)"></i></span><span><i class="dot" style="background:var(--h4)"></i></span><span data-t="goalMet"></span></div></div>
   </div>
   <div class="col">
-   <div class="panel">
-    <div class="ringbox"><div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--h0)" stroke-width="3.2"/><circle id="ringArc" cx="18" cy="18" r="15.9" fill="none" stroke="var(--acc)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0 100"/></svg><div class="c"><b id="ringV">0</b><span class="muted small" id="ringG"></span></div></div>
-     <div><h2 data-t="focusBlock">Focus block</h2><div class="timer"><div class="t" id="tDisp">50:00</div>
+   <div class="panel" style="--i:1">
+    <div class="ringbox"><div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--h0)" stroke-width="3.4"/><circle id="ringArc" cx="18" cy="18" r="15.9" fill="none" stroke="url(#rg)" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="0 100"/><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#db2777"/></linearGradient></defs></svg><div class="c"><b id="ringV">0</b><span class="muted small" id="ringG"></span></div></div>
+     <div><h2 data-t="focusBlock"></h2><div class="timer"><div class="t" id="tDisp">50:00</div>
       <div class="row" style="width:100%"><select class="f" id="tTrack" aria-label="Track"></select><select class="f" id="tLen" aria-label="Minutes"><option>25</option><option selected>50</option><option>60</option><option>90</option></select></div>
-      <div class="row" style="width:100%"><button class="btn" id="tStart" data-t="start">Start</button><button class="btn acc hidden" id="tStop" data-t="stopSave">Stop &amp; save</button><button class="btn ghost hidden" id="tCancel" data-t="cancel">Cancel</button></div></div></div></div>
+      <div class="row" style="width:100%"><button class="btn" id="tStart" data-t="start"></button><button class="btn acc hidden" id="tStop" data-t="stopSave"></button><button class="btn ghost hidden" id="tCancel" data-t="cancel"></button></div></div></div></div>
    </div>
-   <div class="panel"><div class="ph"><h2 data-t="last14">Last 14 days</h2><span class="muted small" data-t="hoursPerDay">hours per day</span></div><div class="cols" id="bars"></div><div class="xl" id="barsX"></div><div class="legend" id="barsL"></div></div>
-   <div class="panel"><h2 data-t="todayPlan">Today's plan</h2><p class="muted small" style="margin:4px 0 8px" data-t="planNote">Your remaining minutes, split by priority and how far behind each track is.</p><ol class="plan" id="plan"></ol></div>
+   <div class="panel" style="--i:3"><div class="ph"><h2 data-t="last14"></h2><span class="muted small" data-t="hoursPerDay"></span></div><div class="cols" id="bars"></div><div class="xl" id="barsX"></div><div class="legend" id="barsL"></div></div>
+   <div class="panel" style="--i:4"><h2 data-t="todayPlan"></h2><p class="muted small" style="margin:4px 0 8px" data-t="planNote"></p><ol class="plan" id="plan"></ol></div>
   </div>
  </div>
 </section>
 
 <style>
-.ttabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
-.ttabs button{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;min-height:44px;display:flex;gap:8px;align-items:center}
-.ttabs button[aria-pressed=true]{border-color:var(--ink);font-weight:700}
+.ttabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.ttabs .chip{flex:none}
 .sec{border-top:1px solid var(--line)}
-.sec>button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:12px;align-items:center;background:none;border:0;padding:14px 4px;text-align:start;min-height:52px}
-.topic{margin:0 0 10px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.topic>button{width:100%;display:flex;justify-content:space-between;gap:10px;background:var(--bg);border:0;padding:10px 12px;text-align:start;min-height:44px;font-weight:600}
-.les{display:flex;gap:10px;align-items:center;padding:8px 12px;border-top:1px solid var(--line);font-size:15px;min-height:44px;cursor:pointer}
-.les input{width:20px;height:20px;flex:none;accent-color:var(--blue)}
-.les .k{font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--bg);color:var(--ink2);flex:none}
-.les.d span.tt{color:var(--ink2);text-decoration:line-through}
-.les .m{margin-inline-start:auto;color:var(--ink2);font-size:13px;flex:none}
+.sec>button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:12px;align-items:center;background:none;border:0;padding:14px 4px;text-align:start;min-height:54px;font-weight:800}
+.topic{margin:0 0 10px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.topic>button{width:100%;display:flex;justify-content:space-between;gap:10px;background:var(--soft);border:0;padding:10px 12px;text-align:start;min-height:46px;font-weight:700}
+.les{display:flex;gap:10px;align-items:center;padding:8px 12px;border-top:1px solid var(--line);font-size:16px;font-weight:600;min-height:46px;cursor:pointer;transition:background .15s}
+.les:hover{background:#f8faff}
+.les input{width:21px;height:21px;flex:none;accent-color:var(--blue)}
+.les .k{font-size:12px;font-weight:800;padding:2px 7px;border-radius:7px;background:var(--soft);color:var(--ink2);flex:none}
+.les.d span.tt{color:var(--ink3);text-decoration:line-through}
+.les .m{margin-inline-start:auto;color:var(--ink3);font-size:14px;flex:none}
 .en{direction:ltr;unicode-bidi:isolate}
 @media(max-width:600px){.les .k{display:none}}
 </style>
 <section id="v-curriculum" class="view hidden">
  <div class="panel">
-  <div class="ph"><h2 data-t="curTitle">Curriculum checklist</h2><input type="text" id="search" data-tp="search" placeholder="Search lessons…" style="max-width:280px"></div>
+  <div class="ph"><h2 data-t="curTitle"></h2><input type="search" id="search" data-tp="search" style="max-width:280px"></div>
   <div class="ttabs" id="ttabs"></div>
   <div id="cur"></div>
+ </div>
+</section>
+
+<style>
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.ccard{border:1.5px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:8px;border-top:5px solid var(--c);background:#fff;transition:transform .2s,box-shadow .2s}
+.ccard:hover{transform:translateY(-3px);box-shadow:var(--shh)}
+.ccard h3{font-size:18px}
+.ccard .acts{display:flex;gap:6px;flex-wrap:wrap}
+.drop{border:2px dashed #b9c8ea;border-radius:16px;padding:22px;text-align:center;background:#f8faff;transition:background .2s,border-color .2s}
+.drop.over{background:#eaf1ff;border-color:var(--blue)}
+.drop input{display:none}
+.prev{max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:10px}
+.prev table,.ed table{width:100%;border-collapse:collapse;font-size:15px}
+.prev th,.prev td,.ed th,.ed td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+.prev th,.ed th{background:var(--soft);font-weight:800;position:sticky;top:0}
+.ed input,.ed select{min-height:38px!important;padding:6px 8px!important;font-size:15px!important}
+.ed{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.swatches button{width:32px;height:32px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line)}
+.swatches button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+@media(max-width:600px){.ed .hide-s{display:none}}
+</style>
+<section id="v-courses" class="view hidden">
+ <div class="col">
+  <div class="panel"><div class="ph"><h2 data-t="myCourses"></h2><span class="muted small" data-t="myCoursesNote"></span></div><div class="cgrid" id="myC"></div></div>
+  <div class="grid">
+   <div class="panel"><h2 data-t="newCourse"></h2><p class="muted small" data-t="newCourseNote"></p>
+    <label class="l" for="ncName" data-t="courseName"></label><input type="text" id="ncName" maxlength="60">
+    <label class="l" data-t="color"></label><div class="swatches" id="ncColor"></div>
+    <div class="drop" id="drop" style="margin-top:14px"><b data-t="dropT"></b><p class="muted small" style="margin:6px 0 10px" data-t="dropS"></p>
+     <label class="btn ghost sm" style="display:inline-flex;align-items:center"><span data-t="chooseFile"></span><input type="file" id="xlFile" accept=".xlsx,.xls,.csv"></label>
+     <button class="btn ghost sm" id="tplBtn" type="button" data-t="template"></button></div>
+    <div id="impPrev"></div>
+    <div class="row" style="margin-top:14px"><button class="btn" id="ncSave" data-t="createCourse"></button></div>
+   </div>
+   <div class="panel"><div class="ph"><h2 data-t="library"></h2><span class="muted small" data-t="libraryNote"></span></div><div class="cgrid" id="libC"></div></div>
+  </div>
+  <div class="panel hidden" id="edP"><div class="ph"><h2 id="edT"></h2><div class="row" style="flex:0 1 auto"><button class="btn ghost sm" id="edClose" data-t="close"></button><button class="btn sm" id="edSave" data-t="saveCourse"></button></div></div>
+   <div class="row"><div><label class="l" for="edName" data-t="courseName"></label><input type="text" id="edName" maxlength="60"></div><div><label class="l" data-t="color"></label><div class="swatches" id="edColor"></div></div></div>
+   <p class="muted small" data-t="edNote"></p>
+   <div class="ed" id="edTable"></div>
+   <div class="row" style="margin-top:12px"><button class="btn ghost sm" id="edAdd" data-t="addLesson"></button><label class="btn ghost sm" style="display:inline-flex;align-items:center;flex:0 0 auto"><span data-t="appendXl"></span><input type="file" id="edXl" accept=".xlsx,.xls,.csv" style="display:none"></label><button class="btn danger sm" id="edDel" data-t="deleteCourse" style="flex:0 0 auto"></button></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.job:first-child{border-top:0}
+.job a{color:var(--ink);text-decoration:none;font-weight:800;font-size:17px}
+.job a:hover{color:var(--blue)}
+.job .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--ink2);font-weight:600;margin-top:4px}
+.tag{font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--ink2)}
+.tag.new{background:#fde7f2;color:var(--acc)}
+.star{background:none;border:1.5px solid var(--line);border-radius:12px;min-width:44px;min-height:44px;font-size:20px;transition:transform .15s}
+.star:hover{transform:scale(1.08)}
+.star[aria-pressed=true]{background:#fff7d6;border-color:#f5c542}
+</style>
+<section id="v-jobs" class="view hidden">
+ <div class="panel">
+  <div class="ph"><h2 data-t="jobsT"></h2><span class="muted small" id="jobsUpd"></span></div>
+  <div class="row" style="margin-bottom:12px"><input type="search" id="jq" data-tp="jobSearch" style="flex:2 1 220px"><select class="f" id="jWhere" style="flex:1 1 150px"></select></div>
+  <div class="chips" id="jChips" style="margin-bottom:8px"></div>
+  <div id="jobList"></div>
  </div>
 </section>
 
 <section id="v-log" class="view hidden">
  <div class="grid">
   <div class="col">
-   <div class="panel"><h2 data-t="logTitle">Log a study session</h2>
-    <form id="logF"><div class="row"><div><label class="l" for="lDate" data-t="date">Date</label><input type="date" id="lDate"></div><div><label class="l" for="lTrack" data-t="track">Track</label><select class="f" id="lTrack"></select></div></div>
-    <div class="row"><div><label class="l" for="lMin" data-t="minutes">Minutes</label><input type="number" id="lMin" min="5" max="600" step="5" value="60"></div><div><label class="l" for="lFocus" data-t="focus">Focus (1–5)</label><select class="f" id="lFocus"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></div></div>
-    <label class="l" for="lNote" data-t="note">What did you learn or build?</label><input type="text" id="lNote" maxlength="200">
-    <div style="margin-top:14px"><button class="btn" type="submit" data-t="saveSession">Save session</button></div></form>
+   <div class="panel"><h2 data-t="logTitle"></h2>
+    <form id="logF"><div class="row"><div><label class="l" for="lDate" data-t="date"></label><input type="date" id="lDate"></div><div><label class="l" for="lTrack" data-t="track"></label><select class="f" id="lTrack"></select></div></div>
+    <div class="row"><div><label class="l" for="lMin" data-t="minutes"></label><input type="number" id="lMin" min="5" max="600" step="5" value="60"></div><div><label class="l" for="lFocus" data-t="focus"></label><select class="f" id="lFocus"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></div></div>
+    <label class="l" for="lNote" data-t="note"></label><input type="text" id="lNote" maxlength="200">
+    <div style="margin-top:14px"><button class="btn" type="submit" data-t="saveSession"></button></div></form>
    </div>
-   <div class="panel"><div class="ph"><h2 data-t="sessions">Sessions</h2><span class="muted small" id="sessDay"></span></div><div id="sessList"></div></div>
+   <div class="panel"><div class="ph"><h2 data-t="sessions"></h2><span class="muted small" id="sessDay"></span></div><div id="sessList"></div></div>
   </div>
   <div class="col">
-   <div class="panel"><div class="ph"><h2 data-t="habits">Daily habits</h2><span class="muted small num" id="habN"></span></div><div id="habits"></div>
-    <details style="margin-top:10px"><summary class="muted small" data-t="editHabits">Edit habit list</summary><textarea id="habEdit"></textarea><button class="btn ghost sm" id="habSave" style="margin-top:6px" data-t="saveList">Save list</button></details></div>
-   <div class="panel"><h2 data-t="journal">Journal</h2>
-    <form id="jF"><label class="l" for="jWins" data-t="jWins">What did I finish today?</label><textarea id="jWins" maxlength="600"></textarea>
-    <label class="l" for="jBlock" data-t="jBlock">What blocked me?</label><textarea id="jBlock" maxlength="600"></textarea>
-    <label class="l" for="jTom" data-t="jTom">First thing tomorrow</label><input type="text" id="jTom" maxlength="200">
-    <div style="margin-top:14px"><button class="btn" type="submit" data-t="saveJournal">Save journal</button></div></form>
+   <div class="panel"><div class="ph"><h2 data-t="habits"></h2><span class="muted small num" id="habN"></span></div><div id="habits"></div>
+    <details style="margin-top:10px"><summary class="muted small" data-t="editHabits"></summary><textarea id="habEdit"></textarea><button class="btn ghost sm" id="habSave" style="margin-top:6px" data-t="saveList"></button></details></div>
+   <div class="panel"><h2 data-t="journal"></h2>
+    <form id="jF"><label class="l" for="jWins" data-t="jWins"></label><textarea id="jWins" maxlength="600"></textarea>
+    <label class="l" for="jBlock" data-t="jBlock"></label><textarea id="jBlock" maxlength="600"></textarea>
+    <label class="l" for="jTom" data-t="jTom"></label><input type="text" id="jTom" maxlength="200">
+    <div style="margin-top:14px"><button class="btn" type="submit" data-t="saveJournal"></button></div></form>
    </div>
   </div>
  </div>
 </section>
 
 <style>
-.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
-.lane{border-radius:14px;padding:16px;border:1px solid var(--line);border-top:5px solid var(--pc)}
+.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.lane{border-radius:18px;padding:16px;border:1.5px solid var(--line);border-top:6px solid var(--pc);background:#fff}
 .lane .who2{display:flex;gap:12px;align-items:center}
-.lane .av{width:52px;height:52px;font-size:22px}
-.lane h3{font-size:22px;font-weight:800}
+.lane .av{width:54px;height:54px;font-size:22px}
+.lane h3{font-size:22px}
 .lane .ks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
-.lane .ks div{background:var(--bg);border-radius:10px;padding:10px}
-.lane .ks b{font-family:var(--fd);font-size:24px;font-weight:800;display:block;line-height:1.2}
-.lead{font-size:13px;font-weight:700;color:var(--acc)}
+.lane .ks div{background:var(--soft);border-radius:12px;padding:10px}
+.lane .ks b{font-size:25px;font-weight:800;display:block;line-height:1.2}
+.lead{font-size:13px;font-weight:800;color:var(--acc);background:#fde7f2;padding:3px 10px;border-radius:999px}
 .cmp{display:grid;gap:12px}
-.cmp .r{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}
+.cmp .r{display:grid;grid-template-columns:160px minmax(0,1fr);gap:12px;align-items:center}
 .cmp .bb{display:grid;gap:4px}
-.cmp .bb div{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:8px;align-items:center;font-size:13px}
-.wk{display:flex;align-items:flex-end;gap:10px;height:180px;border-bottom:1px solid var(--line)}
-.wk .g{flex:1;display:flex;gap:3px;align-items:flex-end;height:100%}
-.wk .g i{flex:1;border-radius:4px 4px 0 0;min-height:2px}
+.cmp .bb div{display:grid;grid-template-columns:minmax(0,1fr) 80px;gap:8px;align-items:center;font-size:14px;font-weight:600}
+.wk{display:flex;align-items:flex-end;gap:10px;height:190px;border-bottom:2px solid var(--line)}
+.wk .g{flex:1;display:flex;gap:3px;align-items:flex-end;height:100%;transform-origin:bottom}
+.anim .wk .g{animation:growY .8s cubic-bezier(.2,.8,.2,1) both}
+.wk .g i{flex:1;border-radius:5px 5px 0 0;min-height:2px}
 .feed{list-style:none;margin:0;padding:0}
-.feed li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.feed li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;padding:11px 0;border-top:1px solid var(--line);font-weight:600}
 .feed li:first-child{border-top:0}
+.feed li.me2{background:linear-gradient(90deg,#fff1f7,transparent);border-radius:10px}
 .cheer{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.cheer button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:40px}
+.cheer button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;min-height:42px;font-weight:700;transition:transform .15s,background .15s}
+.cheer button:hover{transform:translateY(-2px) scale(1.04);background:#fff7d6}
 @media(max-width:600px){.cmp .r{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="v-team" class="view hidden">
  <div class="col">
-  <div class="panel"><div class="ph"><h2 data-t="scoreboard">Team scoreboard</h2><span class="muted small" data-t="scoreNote">everyone on this board can see each other's progress</span></div><div class="lanes" id="lanes"></div></div>
+  <div class="panel"><div class="ph"><h2 data-t="scoreboard"></h2><span class="muted small" data-t="scoreNote"></span></div><div class="lanes" id="lanes"></div></div>
   <div class="grid">
    <div class="col">
-    <div class="panel"><div class="ph"><h2 data-t="weekly">Weekly hours</h2><span class="muted small" data-t="last8">last 8 weeks</span></div><div class="wk" id="wk" dir="ltr"></div><div class="xl" id="wkX" dir="ltr"></div><div class="legend" id="wkL"></div></div>
-    <div class="panel"><h2 style="margin-bottom:12px" data-t="byTrack">Track by track</h2><div class="cmp" id="cmp"></div></div>
+    <div class="panel"><div class="ph"><h2 data-t="weekly"></h2><span class="muted small" data-t="last8"></span></div><div class="wk" id="wk" dir="ltr"></div><div class="xl" id="wkX" dir="ltr"></div><div class="legend" id="wkL"></div></div>
+    <div class="panel"><h2 style="margin-bottom:12px" data-t="byTrack"></h2><div class="cmp" id="cmp"></div></div>
    </div>
-   <div class="panel"><h2 data-t="activity">Activity</h2><ul class="feed" id="feed"></ul></div>
+   <div class="panel" id="actP"><div class="ph"><h2 data-t="activity"></h2><button class="btn ghost sm hidden" id="notifBtn" data-t="enableNotif"></button></div><ul class="feed" id="feed"></ul></div>
   </div>
  </div>
 </section>
 
 <style>
 .tg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.35fr) minmax(0,.9fr) minmax(0,1.1fr);gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
-.tg label{display:flex;gap:8px;align-items:center;font-weight:600;min-height:44px}
-.tg input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue)}
+.tg label{display:flex;gap:8px;align-items:center;font-weight:700;min-height:44px}
+.tg input[type=checkbox]{width:21px;height:21px;accent-color:var(--blue)}
 .photo{display:flex;gap:14px;align-items:center;margin-top:10px}
-.photo .av{width:72px;height:72px;font-size:28px}
+.photo .av{width:74px;height:74px;font-size:28px}
 .photo input{display:none}
 .kpis.r3{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(max-width:600px){.kpis.r3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.tg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.kpis.r3{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="v-goals" class="view hidden">
  <div class="grid">
-  <div class="panel"><h2 data-t="myGoals">My goals</h2>
+  <div class="panel" id="gP"><h2 data-t="myGoals"></h2>
    <form id="gF">
-   <div class="photo"><span id="gAv"></span><div><label class="btn ghost sm" style="display:inline-flex;align-items:center"><span data-t="changePhoto">Change photo</span><input type="file" id="gPhoto" accept="image/*"></label> <button type="button" class="btn ghost sm" id="gPhotoDel" data-t="removePhoto">Remove</button><div class="muted small" data-t="photoNote">Square-cropped and resized to 160 px.</div></div></div>
-   <div class="row"><div><label class="l" for="gName" data-t="name">Name</label><input type="text" id="gName" maxlength="40"></div><div><label class="l" for="gDaily" data-t="dailyGoal">Daily goal (min)</label><input type="number" id="gDaily" min="15" max="900" step="15"></div><div><label class="l" for="gWeek" data-t="weeklyGoal">Weekly goal (h)</label><input type="number" id="gWeek" min="1" max="100"></div></div>
-   <label class="l" for="gMult"><span data-t="mult">Real study time = video time ×</span> <b id="gMultV"></b></label><input type="range" id="gMult" min="1" max="4" step="0.25" style="width:100%">
-   <p class="muted small" data-t="multNote">Videos are 1×; practice, notes and labs usually take 2–3× the video length.</p>
-   <h3 style="font-size:16px;margin:16px 0 4px" data-t="myTracks">My tracks — target date and priority</h3>
+   <div class="photo"><span id="gAv"></span><div><label class="btn ghost sm" style="display:inline-flex;align-items:center"><span data-t="changePhoto"></span><input type="file" id="gPhoto" accept="image/*"></label> <button type="button" class="btn ghost sm" id="gPhotoDel" data-t="removePhoto"></button><div class="muted small" data-t="photoNote"></div></div></div>
+   <div class="row"><div><label class="l" for="gName" data-t="name"></label><input type="text" id="gName" maxlength="40"></div><div><label class="l" for="gDaily" data-t="dailyGoal"></label><input type="number" id="gDaily" min="15" max="900" step="15"></div><div><label class="l" for="gWeek" data-t="weeklyGoal"></label><input type="number" id="gWeek" min="1" max="100"></div></div>
+   <label class="l" for="gMult"><span data-t="mult"></span> <b id="gMultV"></b></label><input type="range" id="gMult" min="1" max="4" step="0.25" style="width:100%">
+   <p class="muted small" data-t="multNote"></p>
+   <h3 style="font-size:17px;margin:16px 0 4px" data-t="myTracks"></h3>
    <div id="gTracks"></div>
-   <div style="margin-top:14px"><button class="btn" type="submit" data-t="saveGoals">Save goals</button></div></form>
+   <div style="margin-top:14px"><button class="btn" type="submit" data-t="saveGoals"></button></div></form>
   </div>
   <div class="col">
-   <div class="panel"><h2 data-t="realistic">Is my daily goal realistic?</h2><div id="real" style="margin-top:10px"></div></div>
-   <div class="panel" id="invP"><h2 data-t="inviteT">Invite someone</h2><p class="muted small" data-t="inviteS">Add their Gmail address to the list in your Firestore rules, then send them this link. They sign in and create their own profile.</p><div class="row"><input type="text" id="linkBox" readonly><button class="btn ghost" id="copyLink" type="button" data-t="copyLink" style="flex:0 0 auto">Copy link</button></div>
-   <p style="margin-top:14px"><button class="btn ghost sm" id="signOut" type="button" data-t="signOut">Sign out</button> <span class="muted small" id="whoEmail"></span></p></div>
-   <div class="panel" id="newP"><h2 data-t="createMine">Create your profile</h2><p class="muted small" data-t="addNote">Pick your name, photo and the tracks you are studying.</p>
-    <form id="nF"><div class="photo"><span id="nAv"></span><label class="btn ghost sm" style="display:inline-flex;align-items:center"><span data-t="addPhoto">Add photo</span><input type="file" id="nPhoto" accept="image/*"></label></div>
-    <label class="l" for="nName" data-t="name">Name</label><input type="text" id="nName" maxlength="40" required>
-    <div id="nTracks" style="margin-top:8px"></div><div style="margin-top:12px"><button class="btn" type="submit" data-t="create">Create profile</button></div></form></div>
+   <div class="panel" id="realP"><h2 data-t="realistic"></h2><div id="real" style="margin-top:10px"></div></div>
+   <div class="panel" id="invP"><h2 data-t="inviteT"></h2><p class="muted small" data-t="inviteS"></p><div class="row"><input type="text" id="linkBox" readonly><button class="btn ghost" id="copyLink" type="button" data-t="copyLink" style="flex:0 0 auto"></button></div>
+    <p style="margin-top:14px"><button class="btn ghost sm" id="signOut" type="button" data-t="signOut"></button> <span class="muted small" id="whoEmail"></span></p></div>
+   <div class="panel" id="newP"><h2 data-t="createMine"></h2><p class="muted small" data-t="addNote"></p>
+    <form id="nF"><div class="photo"><span id="nAv"></span><label class="btn ghost sm" style="display:inline-flex;align-items:center"><span data-t="addPhoto"></span><input type="file" id="nPhoto" accept="image/*"></label></div>
+    <label class="l" for="nName" data-t="name"></label><input type="text" id="nName" maxlength="40" required>
+    <div id="nTracks" style="margin-top:8px"></div><div style="margin-top:12px"><button class="btn" type="submit" data-t="create"></button></div></form></div>
   </div>
  </div>
 </section>
@@ -310,60 +401,77 @@ label.l{display:block;font-size:13px;color:var(--ink2);margin:10px 0 4px}
 {
 /* ---------- i18n ---------- */
 const I = {
-en: {brand:'Study Command Center',install:'Install app',whereAmI:'Where am I in each track?',consistency:'Consistency',last20:'last 20 weeks',less:'less',goalMet:'goal met',focusBlock:'Focus block',start:'Start',stopSave:'Stop & save',cancel:'Cancel',last14:'Last 14 days',hoursPerDay:'hours per day',todayPlan:"Today's plan",planNote:'Your remaining minutes, split by priority and how far behind each track is.',curTitle:'Curriculum checklist',search:'Search lessons…',logTitle:'Log a study session',date:'Date',track:'Track',minutes:'Minutes',focus:'Focus (1–5)',note:'What did you learn or build?',saveSession:'Save session',sessions:'Sessions',habits:'Daily habits',editHabits:'Edit habit list',saveList:'Save list',journal:'Journal',jWins:'What did I finish today?',jBlock:'What blocked me?',jTom:'First thing tomorrow',saveJournal:'Save journal',scoreboard:'Team scoreboard',scoreNote:"everyone on this board can see each other's progress",weekly:'Weekly hours',last8:'last 8 weeks',byTrack:'Track by track',activity:'Activity',myGoals:'My goals',changePhoto:'Change photo',removePhoto:'Remove',photoNote:'Square-cropped and resized to 160 px.',name:'Name',dailyGoal:'Daily goal (min)',weeklyGoal:'Weekly goal (h)',mult:'Real study time = video time ×',multNote:'Applies to video courses (Data Analysis, Data Engineering, Networking): practice, notes and labs usually take 2–3× the video length. German, English and AI Automation are already planned in study hours.',myTracks:'My tracks — target date and priority',saveGoals:'Save goals',realistic:'Is my daily goal realistic?',addLearner:'Add a learner',addNote:'Pick your name, photo and the tracks you are studying.',signInT:'Sign in to your study board',signInS:"Each person signs in with their own Google account. Everyone on the board sees each other's progress; only you can change yours.",signInBtn:'Continue with Google',signOut:'Sign out',notAllowed:'This Google account is not on the board yet. Ask the owner to add {0} to the Firestore rules, then reload.',createMine:'Create your profile',inviteT:'Invite someone',inviteS:'Add their Gmail address to the list in your Firestore rules, then send them this link. They sign in and create their own profile.',copyLink:'Copy link',copied:'Link copied',setup:'<b>Setup needed.</b> Paste your Firebase settings into <code>firebase-config.js</code> — see README.',iosHint:'On iPhone: Share → Add to Home Screen',signInFail:'Sign-in did not finish — try again.',addPhoto:'Add photo',create:'Create profile',
- v_today:'Today',v_curriculum:'Curriculum',v_log:'Log',v_team:'Team',v_goals:'Goals',
- choose:'Choose profile…',addOpt:'+ Add learner',loading:'Loading your board…',connecting:'Connecting to the shared database',whoStudy:'Who is studying?',welcome:'Welcome — create your profile',pickName:'Pick your name above, or create a profile in Goals.',
+en: {brand:'Study Command Center',install:'Install app',whereAmI:'Where am I in each track?',consistency:'Consistency',last20:'last 20 weeks',less:'less',goalMet:'goal met',focusBlock:'Focus block',start:'Start',stopSave:'Stop & save',cancel:'Cancel',last14:'Last 14 days',hoursPerDay:'hours per day',todayPlan:"Today's plan",planNote:'Your remaining minutes, split by priority and how far behind each track is.',curTitle:'Curriculum checklist',search:'Search lessons…',logTitle:'Log a study session',date:'Date',track:'Track',minutes:'Minutes',focus:'Focus (1–5)',note:'What did you learn or build?',saveSession:'Save session',sessions:'Sessions',habits:'Daily habits',editHabits:'Edit habit list',saveList:'Save list',journal:'Journal',jWins:'What did I finish today?',jBlock:'What blocked me?',jTom:'First thing tomorrow',saveJournal:'Save journal',scoreboard:'Team scoreboard',scoreNote:"everyone on this board can see each other's progress",weekly:'Weekly hours',last8:'last 8 weeks',byTrack:'Track by track',activity:'Activity',myGoals:'My goals',changePhoto:'Change photo',removePhoto:'Remove',photoNote:'Square-cropped and resized to 160 px.',name:'Name',dailyGoal:'Daily goal (min)',weeklyGoal:'Weekly goal (h)',mult:'Real study time = video time ×',multNote:'Applies to video courses: practice, notes and labs usually take 2–3× the video length. German, English, AI Automation and your own courses count study time as written.',myTracks:'My tracks — target date and priority',saveGoals:'Save goals',realistic:'Is my daily goal realistic?',addNote:'Pick your name, photo and the tracks you are studying.',addPhoto:'Add photo',create:'Create profile',
+ signInT:'Sign in to your study board',signInS:"Each person signs in with their own Google account. Everyone on the board sees each other's progress; only you can change yours.",signInBtn:'Continue with Google',signOut:'Sign out',notAllowed:'This Google account is not on the board yet. Ask the owner to add {0} to the Firestore rules, then reload.',createMine:'Create your profile',inviteT:'Invite someone',inviteS:'Add their Gmail address to the list in your Firestore rules, then send them this link. They sign in and create their own profile.',copyLink:'Copy link',copied:'Link copied',setup:'<b>Setup needed.</b> Paste your Firebase settings into <code>firebase-config.js</code> — see README.',iosHint:'On iPhone: Share → Add to Home Screen',signInFail:'Sign-in did not finish — try again.',
+ v_today:'Today',v_curriculum:'Curriculum',v_courses:'Courses',v_jobs:'Jobs',v_log:'Log',v_team:'Team',v_goals:'Goals',
+ loading:'Loading your board…',connecting:'Connecting…',welcome:'Welcome — create your profile',
  morning:'Good morning',afternoon:'Good afternoon',evening:'Good evening',roadmapDone:'{0}% of your roadmap done',
  kToday:'today · goal {0} min',kWeek:'this week · {0}% of {1} h',kStreak:'study streak',kLessons:'lessons done · {0} h studied',day:'day',days:'days',min:'min',h:'h',
- chooseFirst:'Choose or create a profile to start.',realX:'real time × {0}',items:'items',left:'h left',need:'need',minDay:'min/day',by:'by',pace:'pace',next:'Next',done:'Done',trackDone:'Track complete',noTracks:'No tracks selected — choose them in Goals.',
- s_good:'on track',s_warn:'slightly behind',s_bad:'behind',s_none:'no pace yet',s_done:'done',ofMin:'of {0} min',goal:'goal',startWith:'start with',planDone:'Goal met for today. Nice work.',
+ chooseFirst:'Create your profile to start.',realX:'video time × {0}',items:'items',left:'h left',need:'need',minDay:'min/day',by:'by',pace:'pace',next:'Next',done:'Done',trackDone:'Track complete 🎉',noTracks:'No tracks selected — add them in Courses or Goals.',
+ s_good:'on track',s_warn:'slightly behind',s_bad:'behind',s_none:'no pace yet',s_done:'done',ofMin:'of {0} min',goal:'goal',startWith:'start with',planDone:'Goal met for today. Nice work! 🎉',
  source:'Source',contentH:'h of content',markTopic:'Mark topic done',k0:'lesson',k1:'lab',k2:'break/fix',k3:'project',
  noSess:'No sessions on this day yet.',del:'Delete',todayN:'{0}/{1} today',
- noLearners:'No learners yet. Create profiles in Goals.',you:'(you)',leading:'leading this week',tToday:'today',tWeek:'this week',tStreak:'day streak',tRoad:'roadmap · {0} lessons',thisWk:'this wk',
- e_study:'studied <b>{0} min</b> of {1}',e_journal:'journal: “{0}”',e_done:'finished <b>{0}</b> items in {1}',e_cheer:'sent {0} {1}',feedEmpty:'Nothing yet — log a session to start the feed.',
+ noLearners:'No learners yet.',you:'(you)',leading:'leading this week 🏆',tToday:'today',tWeek:'this week',tStreak:'day streak',tRoad:'roadmap · {0} lessons',thisWk:'this wk',
+ e_study:'studied <b>{0} min</b> of {1}',e_journal:'journal: “{0}”',e_done:'finished <b>{0}</b> {2} in {1}',e_cheer:'sent {0} {1}',e_cheerMe:'sent you {0}',feedEmpty:'Nothing yet — log a session to start the feed.',item1:'item',itemN:'items',
  c1:'👏 Great job',c2:'🔥 Keep going',c3:'💪 You got this',c4:'☕ Take a break',
  neededAll:'needed per day for all targets',goalOk:'your goal — enough',goalLow:'your goal — below what targets need',actual:'actual pace (14 days) · {0}% of needed',
- pLow:'Low',pNormal:'Normal',pHigh:'High',pTop:'Top',hLeft:'{0} h left → <b>{1} min/day</b>',firstProfile:'Create or choose a profile first.',
- t_saved:'Session saved',t_done:'Marked done +10 XP',t_topic:'Topic marked done',t_del:'Session deleted',t_sent:'Sent!',t_journal:'Journal saved',t_habits:'Habits updated',t_goals:'Goals saved',t_welcome:'Welcome, {0}!',t_short:'Too short to save',t_savedMin:'Saved {0} min',t_noProfile:'Choose a profile and tracks first',t_noWrite:'You can only view this board — ask the owner for Contributor access',t_fail:'Could not save — try again',t_photo:'Photo updated',t_badPhoto:'Could not read that image',
- offline:'<b>Offline preview.</b> Open this page from its claude.ai link to save and share progress — changes here are not kept.',stillConn:'Still connecting… data may be out of date',synced:'synced',syncing:'syncing…',noConn:'could not connect',focusBlockNote:'Focus block',
- hab:['English: 20 new words / Anki review','English: 15 min listening or speaking','German: 15 min (Nicos Weg / Anki)','1 SQL or Python practice problem','Write today\'s notes on GitHub'],
+ pLow:'Low',pNormal:'Normal',pHigh:'High',pTop:'Top',hLeft:'{0} h left → <b>{1} min/day</b>',
+ t_saved:'Session saved',t_done:'Done! +10 XP',t_topic:'Topic marked done',t_del:'Session deleted',t_sent:'Sent!',t_journal:'Journal saved',t_habits:'Habits updated',t_goals:'Goals saved',t_welcome:'Welcome, {0}!',t_short:'Too short to save',t_savedMin:'Saved {0} min',t_noProfile:'Create your profile and pick tracks first',t_noWrite:'You can only view this board',t_fail:'Could not save — try again',t_photo:'Photo updated',t_badPhoto:'Could not read that image',t_cheerIn:'{0} sent you {1}',
+ stillConn:'Still connecting… data may be out of date',synced:'synced',syncing:'syncing…',noConn:'could not connect',focusBlockNote:'Focus block',
+ enableNotif:'Turn on alerts',notifOn:'Alerts are on',
+ myCourses:'My courses',myCoursesNote:'the tracks you are studying — built-in or your own',newCourse:'Build your own course',newCourseNote:'Name it, then upload an Excel/CSV sheet or add lessons one by one after creating it.',courseName:'Course name',color:'Colour',dropT:'Drop an Excel or CSV file here',dropS:'Columns: Section · Topic · Lesson · Minutes · Type (lesson / lab / project). Missing columns are fine.',chooseFile:'Choose file',template:'Download template',createCourse:'Create course',library:'Course library',libraryNote:'ready-made tracks — add one, or copy it to edit',
+ add:'Add',remove:'Remove',customize:'Copy & edit',edit:'Edit',close:'Close',saveCourse:'Save course',addLesson:'+ Add lesson',appendXl:'Append from Excel',deleteCourse:'Delete course',edNote:'Edit any cell. Empty section or topic rows inherit the one above. Progress is kept per lesson.',
+ cSection:'Section',cTopic:'Topic',cLesson:'Lesson',cMin:'Min',cType:'Type',own:'your course',lessonsN:'{0} lessons · {1} h',inMine:'in my tracks',
+ imported:'{0} lessons found in {1} sections',impNone:'No lessons found — check the columns.',needName:'Give the course a name',courseSaved:'Course saved',courseMade:'Course created',courseDel:'Course deleted',confirmDel:'Tap again to delete this course and its progress',xlLoading:'Reading file…',
+ jobsT:'Jobs today',jobSearch:'Search title or company…',jAll:'All',jSaved:'★ Saved',wAll:'Anywhere',wEgypt:'Egypt',wRemote:'Remote',wGulf:'Gulf',wEurope:'Europe',jUpd:'updated {0} · {1} jobs',jNone:'No matching jobs.',jNoData:'No jobs yet. Run the "Daily jobs" workflow once on GitHub (Actions tab) — then it runs every morning.',jNew:'new',jApplied:'applied',markApplied:'Applied',
+ hab:['English: 20 new words / Anki review','English: 15 min listening or speaking','German: 15 min (Nicos Weg / Anki)','1 SQL or Python practice problem','Check today\'s jobs & apply to one'],
  tn:{da:'Data Analysis',de:'Data Engineering',ai:'AI Automation',net:'Networking',en:'English',ger:'German'}},
-ar: {brand:'مركز متابعة المذاكرة',install:'تثبيت التطبيق',whereAmI:'أنا فين في كل مسار؟',consistency:'الالتزام',last20:'آخر 20 أسبوع',less:'أقل',goalMet:'حققت الهدف',focusBlock:'جلسة تركيز',start:'ابدأ',stopSave:'إيقاف وحفظ',cancel:'إلغاء',last14:'آخر 14 يوم',hoursPerDay:'ساعات يوميًا',todayPlan:'خطة النهارده',planNote:'الدقايق الباقية من هدفك، متوزعة حسب الأولوية وحسب تأخرك في كل مسار.',curTitle:'قائمة المنهج',search:'ابحث في الدروس…',logTitle:'تسجيل جلسة مذاكرة',date:'التاريخ',track:'المسار',minutes:'الدقائق',focus:'التركيز (1–5)',note:'اتعلمت أو عملت إيه؟',saveSession:'حفظ الجلسة',sessions:'الجلسات',habits:'العادات اليومية',editHabits:'تعديل قائمة العادات',saveList:'حفظ القائمة',journal:'اليوميات',jWins:'خلّصت إيه النهارده؟',jBlock:'إيه اللي عطّلني؟',jTom:'أول حاجة بكرة',saveJournal:'حفظ اليوميات',scoreboard:'لوحة الفريق',scoreNote:'كل اللي على اللوحة بيشوفوا تقدم بعض',weekly:'الساعات الأسبوعية',last8:'آخر 8 أسابيع',byTrack:'مسار بمسار',activity:'النشاط',myGoals:'أهدافي',changePhoto:'تغيير الصورة',removePhoto:'إزالة',photoNote:'بتتقص مربع وبتتصغر لـ 160 بكسل.',name:'الاسم',dailyGoal:'الهدف اليومي (دقيقة)',weeklyGoal:'الهدف الأسبوعي (ساعة)',mult:'وقت المذاكرة الحقيقي = مدة الفيديو ×',multNote:'بيتطبق على كورسات الفيديو (تحليل البيانات، هندسة البيانات، الشبكات): التطبيق والملاحظات واللابات بتاخد عادة 2–3 أضعاف مدة الفيديو. الألماني والإنجليزي والأتمتة متحسبين بساعات مذاكرة فعلية.',myTracks:'مساراتي — تاريخ الهدف والأولوية',saveGoals:'حفظ الأهداف',realistic:'هل هدفي اليومي واقعي؟',addLearner:'إضافة متعلم',addNote:'اختار اسمك وصورتك والمسارات اللي بتذاكرها.',signInT:'سجّل دخول للوحة المذاكرة',signInS:'كل واحد بيدخل بحساب Google بتاعه. كل اللي على اللوحة بيشوفوا تقدم بعض، ومحدش يقدر يعدّل غير تقدمه.',signInBtn:'الدخول بحساب Google',signOut:'تسجيل خروج',notAllowed:'حساب Google ده مش مضاف للوحة لسه. اطلب من صاحب اللوحة يضيف {0} في قواعد Firestore، وبعدين اعمل تحديث للصفحة.',createMine:'اعمل البروفايل بتاعك',inviteT:'دعوة شخص',inviteS:'ضيف الـ Gmail بتاعه في قائمة قواعد Firestore، وابعتله الرابط ده. هيسجل دخول ويعمل البروفايل بتاعه.',copyLink:'نسخ الرابط',copied:'الرابط اتنسخ',setup:'<b>محتاج إعداد.</b> حط إعدادات Firebase في ملف <code>firebase-config.js</code> — شوف README.',iosHint:'على iPhone: Share ← Add to Home Screen',signInFail:'الدخول ماكملش — جرّب تاني.',addPhoto:'إضافة صورة',create:'إنشاء البروفايل',
- v_today:'النهارده',v_curriculum:'المنهج',v_log:'التسجيل',v_team:'الفريق',v_goals:'الأهداف',
- choose:'اختار البروفايل…',addOpt:'+ إضافة متعلم',loading:'جاري تحميل اللوحة…',connecting:'جاري الاتصال بقاعدة البيانات المشتركة',whoStudy:'مين بيذاكر؟',welcome:'أهلًا — اعمل البروفايل بتاعك',pickName:'اختار اسمك من فوق، أو اعمل بروفايل من صفحة الأهداف.',
+ar: {brand:'مركز متابعة المذاكرة',install:'تثبيت التطبيق',whereAmI:'أنا فين في كل مسار؟',consistency:'الالتزام',last20:'آخر 20 أسبوع',less:'أقل',goalMet:'حققت الهدف',focusBlock:'جلسة تركيز',start:'ابدأ',stopSave:'إيقاف وحفظ',cancel:'إلغاء',last14:'آخر 14 يوم',hoursPerDay:'ساعات يوميًا',todayPlan:'خطة النهارده',planNote:'الدقايق الباقية من هدفك، متوزعة حسب الأولوية وحسب تأخرك في كل مسار.',curTitle:'قائمة المنهج',search:'ابحث في الدروس…',logTitle:'تسجيل جلسة مذاكرة',date:'التاريخ',track:'المسار',minutes:'الدقائق',focus:'التركيز (1–5)',note:'اتعلمت أو عملت إيه؟',saveSession:'حفظ الجلسة',sessions:'الجلسات',habits:'العادات اليومية',editHabits:'تعديل قائمة العادات',saveList:'حفظ القائمة',journal:'اليوميات',jWins:'خلّصت إيه النهارده؟',jBlock:'إيه اللي عطّلني؟',jTom:'أول حاجة بكرة',saveJournal:'حفظ اليوميات',scoreboard:'لوحة الفريق',scoreNote:'كل اللي على اللوحة بيشوفوا تقدم بعض',weekly:'الساعات الأسبوعية',last8:'آخر 8 أسابيع',byTrack:'مسار بمسار',activity:'النشاط',myGoals:'أهدافي',changePhoto:'تغيير الصورة',removePhoto:'إزالة',photoNote:'بتتقص مربع وبتتصغر لـ 160 بكسل.',name:'الاسم',dailyGoal:'الهدف اليومي (دقيقة)',weeklyGoal:'الهدف الأسبوعي (ساعة)',mult:'وقت المذاكرة الحقيقي = مدة الفيديو ×',multNote:'بيتطبق على كورسات الفيديو: التطبيق والملاحظات بتاخد 2–3 أضعاف الفيديو. الألماني والإنجليزي والأتمتة وكورساتك الخاصة متحسبين بساعات مذاكرة فعلية.',myTracks:'مساراتي — تاريخ الهدف والأولوية',saveGoals:'حفظ الأهداف',realistic:'هل هدفي اليومي واقعي؟',addNote:'اختار اسمك وصورتك والمسارات اللي بتذاكرها.',addPhoto:'إضافة صورة',create:'إنشاء البروفايل',
+ signInT:'سجّل دخول للوحة المذاكرة',signInS:'كل واحد بيدخل بحساب Google بتاعه. كل اللي على اللوحة بيشوفوا تقدم بعض، ومحدش يقدر يعدّل غير تقدمه.',signInBtn:'الدخول بحساب Google',signOut:'تسجيل خروج',notAllowed:'حساب Google ده مش مضاف للوحة لسه. اطلب من صاحب اللوحة يضيف {0} في قواعد Firestore، وبعدين اعمل تحديث للصفحة.',createMine:'اعمل البروفايل بتاعك',inviteT:'دعوة شخص',inviteS:'ضيف الـ Gmail بتاعه في قائمة قواعد Firestore، وابعتله الرابط ده.',copyLink:'نسخ الرابط',copied:'الرابط اتنسخ',setup:'<b>محتاج إعداد.</b> حط إعدادات Firebase في ملف <code>firebase-config.js</code>.',iosHint:'على iPhone: Share ← Add to Home Screen',signInFail:'الدخول ماكملش — جرّب تاني.',
+ v_today:'النهارده',v_curriculum:'المنهج',v_courses:'الكورسات',v_jobs:'الوظائف',v_log:'التسجيل',v_team:'الفريق',v_goals:'الأهداف',
+ loading:'جاري تحميل اللوحة…',connecting:'جاري الاتصال…',welcome:'أهلًا — اعمل البروفايل بتاعك',
  morning:'صباح الخير',afternoon:'مساء الخير',evening:'مساء الخير',roadmapDone:'خلّصت {0}% من خطتك',
  kToday:'النهارده · الهدف {0} دقيقة',kWeek:'الأسبوع ده · {0}% من {1} ساعة',kStreak:'أيام متتالية',kLessons:'درس خلص · {0} ساعة مذاكرة',day:'يوم',days:'أيام',min:'دقيقة',h:'ساعة',
- chooseFirst:'اختار أو اعمل بروفايل عشان تبدأ.',realX:'الوقت الحقيقي × {0}',items:'عنصر',left:'ساعة باقية',need:'محتاج',minDay:'دقيقة/يوم',by:'قبل',pace:'معدلك',next:'التالي',done:'خلص',trackDone:'المسار خلص',noTracks:'مفيش مسارات — اختارها من صفحة الأهداف.',
- s_good:'ماشي صح',s_warn:'متأخر شوية',s_bad:'متأخر',s_none:'لسه مفيش معدل',s_done:'خلص',ofMin:'من {0} دقيقة',goal:'الهدف',startWith:'ابدأ بـ',planDone:'حققت هدف النهارده. عاش!',
+ chooseFirst:'اعمل البروفايل بتاعك عشان تبدأ.',realX:'مدة الفيديو × {0}',items:'عنصر',left:'ساعة باقية',need:'محتاج',minDay:'دقيقة/يوم',by:'قبل',pace:'معدلك',next:'التالي',done:'خلص',trackDone:'المسار خلص 🎉',noTracks:'مفيش مسارات — ضيفها من الكورسات أو الأهداف.',
+ s_good:'ماشي صح',s_warn:'متأخر شوية',s_bad:'متأخر',s_none:'لسه مفيش معدل',s_done:'خلص',ofMin:'من {0} دقيقة',goal:'الهدف',startWith:'ابدأ بـ',planDone:'حققت هدف النهارده. عاش! 🎉',
  source:'المصدر',contentH:'ساعة محتوى',markTopic:'علّم الموضوع كله خلص',k0:'درس',k1:'لاب',k2:'إصلاح',k3:'مشروع',
  noSess:'مفيش جلسات في اليوم ده لسه.',del:'حذف',todayN:'{0}/{1} النهارده',
- noLearners:'مفيش متعلمين لسه. اعملوا بروفايلات من صفحة الأهداف.',you:'(إنت)',leading:'متصدر الأسبوع',tToday:'النهارده',tWeek:'الأسبوع ده',tStreak:'أيام متتالية',tRoad:'من الخطة · {0} درس',thisWk:'الأسبوع ده',
- e_study:'ذاكر <b>{0} دقيقة</b> {1}',e_journal:'كتب في اليوميات: “{0}”',e_done:'خلّص <b>{0}</b> عنصر في {1}',e_cheer:'بعت لـ {0}: {1}',feedEmpty:'لسه مفيش نشاط — سجّل جلسة عشان تبدأ.',
+ noLearners:'مفيش متعلمين لسه.',you:'(إنت)',leading:'متصدر الأسبوع 🏆',tToday:'النهارده',tWeek:'الأسبوع ده',tStreak:'أيام متتالية',tRoad:'من الخطة · {0} درس',thisWk:'الأسبوع ده',
+ e_study:'ذاكر <b>{0} دقيقة</b> {1}',e_journal:'كتب في اليوميات: “{0}”',e_done:'خلّص <b>{0}</b> {2} في {1}',e_cheer:'بعت لـ {0}: {1}',e_cheerMe:'بعتلك: {0}',feedEmpty:'لسه مفيش نشاط — سجّل جلسة عشان تبدأ.',item1:'عنصر',itemN:'عناصر',
  c1:'👏 عاش',c2:'🔥 كمّل',c3:'💪 إنت قدها',c4:'☕ خد بريك',
  neededAll:'المطلوب يوميًا لكل الأهداف',goalOk:'هدفك — كفاية',goalLow:'هدفك — أقل من المطلوب',actual:'معدلك الفعلي (14 يوم) · {0}% من المطلوب',
- pLow:'منخفضة',pNormal:'عادية',pHigh:'عالية',pTop:'قصوى',hLeft:'{0} ساعة باقية ← <b>{1} دقيقة/يوم</b>',firstProfile:'اعمل أو اختار بروفايل الأول.',
- t_saved:'الجلسة اتحفظت',t_done:'خلص +10 نقطة',t_topic:'الموضوع اتعلّم خلص',t_del:'الجلسة اتحذفت',t_sent:'اتبعت!',t_journal:'اليوميات اتحفظت',t_habits:'العادات اتحدثت',t_goals:'الأهداف اتحفظت',t_welcome:'أهلًا يا {0}!',t_short:'الجلسة قصيرة جدًا',t_savedMin:'اتحفظ {0} دقيقة',t_noProfile:'اختار بروفايل ومسارات الأول',t_noWrite:'إنت بتشوف بس — اطلب صلاحية Contributor من صاحب اللوحة',t_fail:'ماتحفظش — جرّب تاني',t_photo:'الصورة اتحدثت',t_badPhoto:'مقدرتش أقرا الصورة دي',
- offline:'<b>معاينة بدون اتصال.</b> افتح الصفحة من رابط claude.ai عشان تحفظ وتشارك تقدمك — التعديلات هنا مش بتتحفظ.',stillConn:'لسه بيتصل… البيانات ممكن تكون قديمة',synced:'متزامن',syncing:'بيتزامن…',noConn:'مقدرش يتصل',focusBlockNote:'جلسة تركيز',
- hab:['إنجليزي: 20 كلمة جديدة / مراجعة Anki','إنجليزي: 15 دقيقة استماع أو كلام','ألماني: 15 دقيقة (Nicos Weg / Anki)','مسألة SQL أو Python واحدة','اكتب ملاحظات النهارده على GitHub'],
+ pLow:'منخفضة',pNormal:'عادية',pHigh:'عالية',pTop:'قصوى',hLeft:'{0} ساعة باقية ← <b>{1} دقيقة/يوم</b>',
+ t_saved:'الجلسة اتحفظت',t_done:'خلص! +10 نقطة',t_topic:'الموضوع اتعلّم خلص',t_del:'الجلسة اتحذفت',t_sent:'اتبعت!',t_journal:'اليوميات اتحفظت',t_habits:'العادات اتحدثت',t_goals:'الأهداف اتحفظت',t_welcome:'أهلًا يا {0}!',t_short:'الجلسة قصيرة جدًا',t_savedMin:'اتحفظ {0} دقيقة',t_noProfile:'اعمل البروفايل واختار مسارات الأول',t_noWrite:'إنت بتشوف بس',t_fail:'ماتحفظش — جرّب تاني',t_photo:'الصورة اتحدثت',t_badPhoto:'مقدرتش أقرا الصورة دي',t_cheerIn:'{0} بعتلك: {1}',
+ stillConn:'لسه بيتصل… البيانات ممكن تكون قديمة',synced:'متزامن',syncing:'بيتزامن…',noConn:'مقدرش يتصل',focusBlockNote:'جلسة تركيز',
+ enableNotif:'شغّل التنبيهات',notifOn:'التنبيهات شغالة',
+ myCourses:'كورساتي',myCoursesNote:'المسارات اللي بتذاكرها — جاهزة أو من عملك',newCourse:'اعمل كورس خاص بيك',newCourseNote:'اكتب اسمه، وارفع شيت Excel أو CSV، أو ضيف الدروس واحد واحد بعد ما تعمله.',courseName:'اسم الكورس',color:'اللون',dropT:'اسحب ملف Excel أو CSV هنا',dropS:'الأعمدة: القسم · الموضوع · الدرس · الدقائق · النوع (درس / لاب / مشروع). لو عمود ناقص مفيش مشكلة.',chooseFile:'اختار ملف',template:'نزّل نموذج',createCourse:'إنشاء الكورس',library:'مكتبة الكورسات',libraryNote:'مسارات جاهزة — ضيفها، أو انسخها وعدّل عليها',
+ add:'إضافة',remove:'شيل',customize:'انسخ وعدّل',edit:'تعديل',close:'قفل',saveCourse:'حفظ الكورس',addLesson:'+ إضافة درس',appendXl:'إضافة من Excel',deleteCourse:'حذف الكورس',edNote:'عدّل أي خانة. لو القسم أو الموضوع فاضي بياخد اللي فوقه. التقدم محفوظ لكل درس.',
+ cSection:'القسم',cTopic:'الموضوع',cLesson:'الدرس',cMin:'دقيقة',cType:'النوع',own:'كورسك',lessonsN:'{0} درس · {1} ساعة',inMine:'في مساراتي',
+ imported:'لقيت {0} درس في {1} قسم',impNone:'مالقيتش دروس — راجع الأعمدة.',needName:'اكتب اسم الكورس',courseSaved:'الكورس اتحفظ',courseMade:'الكورس اتعمل',courseDel:'الكورس اتحذف',confirmDel:'دوس تاني عشان تحذف الكورس وتقدمه',xlLoading:'بقرا الملف…',
+ jobsT:'وظائف النهارده',jobSearch:'ابحث بالمسمى أو الشركة…',jAll:'الكل',jSaved:'★ المحفوظة',wAll:'أي مكان',wEgypt:'مصر',wRemote:'عن بعد',wGulf:'الخليج',wEurope:'أوروبا',jUpd:'آخر تحديث {0} · {1} وظيفة',jNone:'مفيش وظائف مطابقة.',jNoData:'لسه مفيش وظائف. شغّل workflow اسمه "Daily jobs" مرة من GitHub (تبويب Actions) — وبعدها هيشتغل لوحده كل يوم الصبح.',jNew:'جديدة',jApplied:'قدّمت',markApplied:'قدّمت',
+ hab:['إنجليزي: 20 كلمة جديدة / مراجعة Anki','إنجليزي: 15 دقيقة استماع أو كلام','ألماني: 15 دقيقة (Nicos Weg / Anki)','مسألة SQL أو Python واحدة','شوف وظائف النهارده وقدّم على واحدة'],
  tn:{da:'تحليل البيانات',de:'هندسة البيانات',ai:'أتمتة الذكاء الاصطناعي',net:'الشبكات',en:'الإنجليزية',ger:'الألمانية'}}
 };
 let lang = 'en';
 const t = (k, ...a) => String((I[lang][k] ?? I.en[k] ?? k)).replace(/\{(\d)\}/g, (_, i) => a[+i]);
 const loc = () => lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB';
 
-/* ---------- data ---------- */
+/* ---------- curriculum (built-in + each learner's own) ---------- */
 const CUR = JSON.parse(document.getElementById('curData').textContent);
 const T = {}; const TIDS = [];
-for (const tr of CUR.tracks) {
+function flatten(tr, custom){
   const flat = []; let i = 0;
-  tr.s.forEach((s, si) => s.t.forEach((tp, ti) => tp.l.forEach(l => flat.push({i: i++, si, ti, sec: s.n, topic: tp.n, title: l[0], min: l[1], kind: l[2]}))));
-  tr.flat = flat; tr.total = flat.reduce((a, b) => a + b.min, 0); T[tr.id] = tr; TIDS.push(tr.id);
+  (tr.s || []).forEach((s, si) => (s.t || []).forEach((tp, ti) => (tp.l || []).forEach(l => { flat.push({key: custom ? String(l[3]) : String(i), i, si, ti, sec: s.n, topic: tp.n, title: l[0], min: +l[1] || 0, kind: +l[2] || 0}); i++; })));
+  tr.flat = flat; tr.total = flat.reduce((a, b) => a + b.min, 0) || 1; tr.custom = !!custom; return tr;
 }
-const tName = id => (I[lang].tn || {})[id] || T[id]?.name || id;
-const VIEWS = [['today','M3 12h4l3-8 4 16 3-8h4'],['curriculum','M4 5h16M4 12h16M4 19h10'],['log','M12 5v14M5 12h14'],['team','M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 3-5 6-5s6 2 6 5m2-5c3 0 6 2 6 5'],['goals','M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0-5a4 4 0 1 0 0-8 4 4 0 0 0 0 8z']];
+for (const tr of CUR.tracks) { flatten(tr, false); T[tr.id] = tr; TIDS.push(tr.id); }
+const CT = {}; // CT[lid][tid] = custom track
+const trk = (lid, tid) => T[tid] || (CT[lid] || {})[tid];
+const PALETTE = ['#2563eb','#f2701e','#0d9f7f','#d4a106','#db2777','#7c3aed','#0891b2','#65a30d','#dc2626','#475569'];
+const VIEWS = [['today','M3 12h4l3-8 4 16 3-8h4'],['curriculum','M4 5h16M4 12h16M4 19h10'],['courses','M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5'],['jobs','M3 7h18v13H3zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'],['log','M12 5v14M5 12h14'],['team','M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 3-5 6-5s6 2 6 5m2-5c3 0 6 2 6 5'],['goals','M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0-5a4 4 0 1 0 0-8 4 4 0 0 0 0 8z']];
 
-const S = {learners: {}, done: {}, days: {}, cheers: [], ready: false};
-const made = new Set(); let db = null, be = null, authU = null, denied = false, me = null, view = 'today', curT = null, openSec = new Set(), openTop = new Set(), q = '', newPhoto = null;
+const S = {learners: {}, done: {}, days: {}, cheers: [], ready: false, cheersErr: false};
+const made = new Set(); let db = null, be = null, authU = null, denied = false, me = null, view = 'today', curT = null, openSec = new Set(), openTop = new Set(), q = '', newPhoto = null, JOBS = null, jTrack = 'all', jWhere = 'all', jq = '', edId = null, edRows = null, imp = null, ncColor = PALETTE[5], edColor = null, delArm = 0;
 
 /* ---------- helpers ---------- */
 const $ = id => document.getElementById(id);
@@ -374,16 +482,22 @@ const dparse = s => { const [y, m, d] = s.split('-').map(Number); return new Dat
 const addD = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 const today = () => dstr(new Date());
 const fmtD = s => dparse(s).toLocaleDateString(loc(), {day: 'numeric', month: 'short'});
+const rid = () => Math.random().toString(36).slice(2, 8);
 const ls = {get(k){try{return JSON.parse(localStorage.getItem('scc.'+k))}catch{return null}}, set(k,v){try{localStorage.setItem('scc.'+k,JSON.stringify(v))}catch{}}};
-function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
+function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2400)}
+function confetti(el){ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; const r = el ? el.getBoundingClientRect() : {left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0};
+  for (let i = 0; i < 26; i++){ const s = document.createElement('i'); s.className = 'confetti'; s.style.left = (r.left + r.width / 2) + 'px'; s.style.top = (r.top + r.height / 2) + 'px'; s.style.background = PALETTE[i % 6];
+    s.style.setProperty('--x', (Math.random() * 260 - 130) + 'px'); s.style.setProperty('--y', (Math.random() * -200 - 40) + 'px'); s.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+    document.body.appendChild(s); setTimeout(() => s.remove(), 1000); } }
 const queues = {};
 function write(path, fn){
-  queues[path] = (queues[path] || Promise.resolve()).then(fn).catch(e => { toast(e?.code === 'invalid_argument' || /permission/.test(e?.code || '') ? t('t_noWrite') : e?.code === 'quota_exceeded' ? (e.message || t('t_fail')) : t('t_fail')); console.warn(e); });
+  queues[path] = (queues[path] || Promise.resolve()).then(fn).catch(e => { toast(/permission/.test(e?.code || '') ? t('t_noWrite') : t('t_fail')); console.warn(e); });
   return queues[path];
 }
 const order = () => Object.keys(S.learners).sort((a, b) => (S.learners[a].created || 0) - (S.learners[b].created || 0));
 const pColor = lid => ['var(--p0)','var(--p1)','var(--p2)','var(--p3)'][Math.max(order().indexOf(lid), 0) % 4];
 const okPhoto = p => typeof p === 'string' && p.length < 60000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p);
+const okColor = c => /^#[0-9a-f]{6}$/i.test(c || '') ? c : '#475569';
 function avatar(lid, cls = 'av', photo){ const l = S.learners[lid] || {}; const p = photo !== undefined ? photo : l.photo;
   return okPhoto(p) ? `<img class="${cls}" src="${p}" alt="">` : `<span class="${cls}" style="background:${pColor(lid)}">${esc((l.name || '?').trim()[0]?.toUpperCase() || '?')}</span>`; }
 function readPhoto(file){ return new Promise((res, rej) => { const img = new Image(); const url = URL.createObjectURL(file);
@@ -393,30 +507,33 @@ function readPhoto(file){ return new Promise((res, rej) => { const img = new Ima
 
 /* ---------- metrics ---------- */
 const L = lid => S.learners[lid] || {};
-const tracksOf = lid => (L(lid).tracks || []).filter(x => T[x]);
+const tracksOf = lid => (L(lid).tracks || []).filter(x => trk(lid, x));
+const tName = (tid, lid = me) => { const c = (CT[lid] || {})[tid]; return c ? c.name : (I[lang].tn || {})[tid] || T[tid]?.name || tid; };
+const tColor = (tid, lid = me) => okColor(trk(lid, tid)?.color);
 const doneMap = (lid, tid) => (S.done[lid] && S.done[lid][tid]) || {};
 const daysOf = lid => S.days[lid] || {};
 function dayMin(lid, d){ const x = daysOf(lid)[d]; return x ? (x.sessions || []).reduce((a, s) => a + (+s.min || 0), 0) : 0; }
-function trackPct(lid, tid){ const dm = doneMap(lid, tid); let m = 0; for (const k in dm) { const l = T[tid].flat[+k]; if (l) m += l.min; } return m / T[tid].total * 100; }
-function remainingH(lid, tid){ return T[tid].total * (1 - trackPct(lid, tid) / 100) / 60 * (T[tid].real ? 1 : (L(lid).mult || 2)); }
+function trackPct(lid, tid){ const tr = trk(lid, tid); if (!tr) return 0; const dm = doneMap(lid, tid); let m = 0; for (const l of tr.flat) if (l.key in dm) m += l.min; return Math.min(100, m / tr.total * 100); }
+const isReal = (lid, tid) => { const tr = trk(lid, tid); return !tr || tr.real || tr.custom; };
+function remainingH(lid, tid){ const tr = trk(lid, tid); if (!tr) return 0; return tr.total * (1 - trackPct(lid, tid) / 100) / 60 * (isReal(lid, tid) ? 1 : (L(lid).mult || 2)); }
 function pace(lid, tid){ let m = 0; const t0 = new Date(); for (let i = 0; i < 14; i++){ const x = daysOf(lid)[dstr(addD(t0, -i))]; if (x) for (const s of x.sessions || []) if (s.track === tid) m += +s.min || 0; } return m / 14; }
 const DEF_T = {da: 90, de: 240, ai: 150, net: 180, en: 300, ger: 365};
-function target(lid, tid){ return (L(lid).targets || {})[tid] || dstr(addD(new Date(), DEF_T[tid] || 180)); }
+function target(lid, tid){ return (L(lid).targets || {})[tid] || dstr(addD(new Date(), DEF_T[tid] || 120)); }
 function need(lid, tid){ const dl = Math.max(1, Math.round((dparse(target(lid, tid)) - dparse(today())) / 864e5)); return remainingH(lid, tid) * 60 / dl; }
 function streak(lid){ let n = 0, d = new Date(); if (!dayMin(lid, dstr(d))) d = addD(d, -1); while (dayMin(lid, dstr(d)) > 0){ n++; d = addD(d, -1); } return n; }
 function weekMin(lid, back = 0){ const n = new Date(); const mon = addD(n, -((n.getDay() + 6) % 7) - 7 * back); let m = 0; for (let i = 0; i < 7; i++) m += dayMin(lid, dstr(addD(mon, i))); return m; }
-function overall(lid){ const ts = tracksOf(lid); if (!ts.length) return 0; let d = 0, a = 0; for (const x of ts){ a += T[x].total; d += T[x].total * trackPct(lid, x) / 100; } return d / a * 100; }
+function overall(lid){ const ts = tracksOf(lid); if (!ts.length) return 0; let d = 0, a = 0; for (const x of ts){ const tr = trk(lid, x); a += tr.total; d += tr.total * trackPct(lid, x) / 100; } return d / a * 100; }
 function lessonsDone(lid){ let n = 0; for (const x of tracksOf(lid)) n += Object.keys(doneMap(lid, x)).length; return n; }
 function totalH(lid){ let m = 0; for (const d in daysOf(lid)) m += dayMin(lid, d); return m / 60; }
-function nextL(lid, tid){ const dm = doneMap(lid, tid); return T[tid].flat.find(l => !(l.i in dm)); }
+function nextL(lid, tid){ const dm = doneMap(lid, tid); return trk(lid, tid)?.flat.find(l => !(l.key in dm)); }
 function status(lid, tid){ const p = pace(lid, tid), n = need(lid, tid); if (trackPct(lid, tid) >= 99.9) return ['good','s_done']; if (!p) return ['none','s_none']; if (p >= n) return ['good','s_good']; if (p >= .7 * n) return ['warn','s_warn']; return ['bad','s_bad']; }
 const habitsOf = lid => L(lid).habits || I[lang].hab;
 
 /* ---------- writes ---------- */
-function setDone(tid, idxs, on){
+function setDone(tid, keys, on){
   const path = `learners/${me}/done/${tid}`;
   const items = Object.assign({}, doneMap(me, tid)); const d = today();
-  for (const i of idxs) on ? (items[i] = items[i] || d) : delete items[i];
+  for (const k of keys) on ? (items[k] = items[k] || d) : delete items[k];
   S.done[me] = S.done[me] || {}; S.done[me][tid] = items; render();
   if (db) write(path, () => db.doc(path).set({items}));
 }
@@ -427,64 +544,80 @@ function saveDay(d, patch){
   if (db) write(path, () => db.doc(path).set(JSON.parse(JSON.stringify(cur))));
 }
 function addSession(d, track, min, focus, note){
-  const x = daysOf(me)[d] || {};
-  saveDay(d, {sessions: [...(x.sessions || []), {id: Math.random().toString(36).slice(2, 9), track, min: Math.round(min), focus: +focus, note: note || '', at: Date.now()}]});
+  const x = daysOf(me)[d] || {}, before = dayMin(me, today());
+  saveDay(d, {sessions: [...(x.sessions || []), {id: rid(), track, min: Math.round(min), focus: +focus, note: note || '', at: Date.now()}]});
+  const g = L(me).goal || 180; if (d === today() && before < g && before + min >= g) setTimeout(() => confetti($('ringV')), 300);
 }
 function saveLearner(lid, data){
   const nx = Object.assign({}, S.learners[lid], data); for (const k in nx) if (nx[k] === undefined) delete nx[k];
   S.learners[lid] = nx; render();
   if (db) write('learners/' + lid, () => db.doc('learners/' + lid).set(JSON.parse(JSON.stringify(nx))));
 }
+function saveTrack(tid, tr){
+  const doc = {name: tr.name, color: okColor(tr.color), s: tr.s, created: tr.created || Date.now()};
+  CT[me] = CT[me] || {}; CT[me][tid] = flatten(JSON.parse(JSON.stringify(doc)), true); render();
+  const path = `learners/${me}/tracks/${tid}`;
+  if (db) write(path, () => db.doc(path).set(doc));
+}
 
-/* ---------- render: static + header ---------- */
+/* ---------- static text + header ---------- */
 function applyLang(){
   document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
   document.querySelectorAll('[data-tp]').forEach(e => e.placeholder = t(e.dataset.tp));
   $('langBtn').textContent = lang === 'ar' ? 'English' : 'عربي'; $('langBtn').lang = lang === 'ar' ? 'en' : 'ar';
   $('nTracks').innerHTML = ''; $('gF').dataset.lid = ''; $('tTrack').dataset.k = ''; $('lTrack').dataset.k = '';
-  render();
+  $('jWhere').innerHTML = [['all','wAll'],['egypt','wEgypt'],['remote','wRemote'],['gulf','wGulf'],['europe','wEurope']].map(([v, k]) => `<option value="${v}">${t(k)}</option>`).join(''); $('jWhere').value = jWhere;
+  render(true);
 }
+const lastK = {};
 function renderHeader(){
   $('nav').innerHTML = VIEWS.map(([k]) => `<a href="#${k}" ${k === view ? 'aria-current="page"' : ''}>${t('v_' + k)}</a>`).join('');
-  $('tabbar').innerHTML = VIEWS.map(([k, p]) => `<a href="#${k}" ${k === view ? 'aria-current="page"' : ''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>${t('v_' + k)}</a>`).join('');
-  const ids = order();
-  $('meChip').innerHTML = me && S.learners[me] ? avatar(me) : '';
-  if (!me || !S.learners[me]){
+  $('tabbar').innerHTML = VIEWS.map(([k, p]) => `<a href="#${k}" ${k === view ? 'aria-current="page"' : ''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>${t('v_' + k)}</a>`).join('');
+  const has = !!(me && S.learners[me]);
+  $('meChip').innerHTML = has ? avatar(me) : ''; $('bellBtn').classList.toggle('hidden', !has);
+  const unread = has ? S.cheers.filter(c => c.to === me && c.at > (ls.get('seen.' + me) || 0)).length : 0;
+  $('bellN').textContent = unread; $('bellN').classList.toggle('hidden', !unread);
+  if (!has){
     $('meAv').innerHTML = '';
-    $('helloT').textContent = !authU && be ? t('signInT') : S.ready ? t('welcome') : t('loading');
-    $('helloS').textContent = !authU && be ? '' : S.ready ? t('addNote') : t('connecting');
+    $('helloT').textContent = S.ready ? t('welcome') : t('loading');
+    $('helloS').textContent = S.ready ? t('addNote') : t('connecting');
     $('kpis').innerHTML = ''; return;
   }
   const hr = new Date().getHours();
   $('meAv').innerHTML = avatar(me);
   $('helloT').textContent = `${t(hr < 12 ? 'morning' : hr < 18 ? 'afternoon' : 'evening')}, ${L(me).name || ''}`;
-  $('helloS').textContent = `${new Date().toLocaleDateString(loc(), {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'})} · ${t('roadmapDone', overall(me).toFixed(1))}`;
+  $('helloS').textContent = `${new Date().toLocaleDateString(loc(), {weekday: 'long', day: 'numeric', month: 'long'})} · ${t('roadmapDone', overall(me).toFixed(1))}`;
   const tm = dayMin(me, today()), g = L(me).goal || 180, wk = weekMin(me) / 60, wg = L(me).weekly || 18, st = streak(me);
-  $('kpis').innerHTML = [
-    ['hot', `${Math.round(tm)} ${t('min')}`, t('kToday', g)],
-    ['', `${wk.toFixed(1)} ${t('h')}`, t('kWeek', Math.round(wk / wg * 100), wg)],
-    ['', `${st} ${t(st === 1 ? 'day' : 'days')}`, t('kStreak')],
-    ['', `${lessonsDone(me)}`, t('kLessons', totalH(me).toFixed(0))]
-  ].map(([c, b, s]) => `<div class="kpi ${c}"><b class="num">${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  const ks = [
+    ['var(--acc)', `${Math.round(tm)} ${t('min')}`, t('kToday', g)],
+    ['var(--blue)', `${wk.toFixed(1)} ${t('h')}`, t('kWeek', Math.round(wk / wg * 100), wg)],
+    ['var(--p1)', `${st} ${t(st === 1 ? 'day' : 'days')} 🔥`, t('kStreak')],
+    ['var(--p2)', `${lessonsDone(me)}`, t('kLessons', totalH(me).toFixed(0))]];
+  const sig = ks.map(k => k[1]).join('|') + lang;
+  if ($('kpis').dataset.sig !== sig){
+    const prev = ($('kpis').dataset.sig || '').split('|');
+    $('kpis').innerHTML = ks.map(([c, b, s], i) => `<div class="kpi" style="--c:${c};--i:${i}"><b class="num ${prev[i] && prev[i] !== b ? 'pop' : ''}">${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+    $('kpis').dataset.sig = sig;
+  }
 }
 
-/* ---------- render: today ---------- */
+/* ---------- today ---------- */
 function renderToday(){
-  if (!me) { $('tracks').innerHTML = `<div class="empty">${t('chooseFirst')}</div>`; return; }
+  if (!me || !S.learners[me]) { $('tracks').innerHTML = `<div class="empty">${t('chooseFirst')}</div>`; return; }
   const ts = tracksOf(me);
   $('trkNote').textContent = t('realX', L(me).mult || 2);
   $('tracks').innerHTML = ts.length ? ts.map(tid => {
-    const tr = T[tid], p = trackPct(me, tid), [sc, st] = status(me, tid), nx = nextL(me, tid);
-    return `<div class="trk"><div class="h"><span class="n"><i class="dot" style="background:${tr.color}"></i>${esc(tName(tid))} <span class="st ${sc}">${t(st)}</span></span><span class="p num">${p.toFixed(1)}%</span></div>
-    <div class="bar"><i style="width:${Math.max(p, .5).toFixed(2)}%;background:${tr.color}"></i></div>
-    <div class="muted small">${Object.keys(doneMap(me, tid)).length}/${tr.flat.length} ${t('items')} · ${remainingH(me, tid).toFixed(0)} ${t('left')} · ${t('need')} <b>${need(me, tid).toFixed(0)} ${t('minDay')}</b> ${t('by')} ${fmtD(target(me, tid))} · ${t('pace')} ${pace(me, tid).toFixed(0)} ${t('minDay')}</div>
-    ${nx ? `<div class="next"><span title="${esc(nx.topic)}">${t('next')}: <span class="en">${esc(nx.title)}</span></span><button class="btn sm" data-done="${tid}:${nx.i}">${t('done')}</button></div>` : `<div class="next"><span>${t('trackDone')}</span></div>`}</div>`;
+    const tr = trk(me, tid), c = tColor(tid), p = trackPct(me, tid), [sc, st] = status(me, tid), nx = nextL(me, tid);
+    return `<div class="trk"><div class="h"><span class="n"><i class="dot" style="background:${c}"></i>${esc(tName(tid))} <span class="st ${sc}">${t(st)}</span></span><span class="p num">${p.toFixed(1)}%</span></div>
+    <div class="bar"><i style="width:${Math.max(p, .5).toFixed(2)}%;background:${c}"></i></div>
+    <div class="muted small">${Object.keys(doneMap(me, tid)).length}/${tr.flat.length} ${t('items')} · ${remainingH(me, tid).toFixed(0)} ${t('left')} · ${t('need')} <b>${need(me, tid).toFixed(0)} ${t('minDay')}</b> ${t('by')} ${fmtD(target(me, tid))} · ${t('pace')} ${pace(me, tid).toFixed(0)}</div>
+    ${nx ? `<div class="next"><span title="${esc(nx.topic)}">${t('next')}: <span class="en">${esc(nx.title)}</span></span><button class="btn sm" data-done="${tid}:${esc(nx.key)}">${t('done')}</button></div>` : `<div class="next"><span>${t('trackDone')}</span></div>`}</div>`;
   }).join('') : `<div class="empty">${t('noTracks')}</div>`;
   const tm = dayMin(me, today()), g = L(me).goal || 180;
   $('ringV').textContent = Math.round(tm); $('ringG').textContent = t('ofMin', g);
-  $('ringArc').setAttribute('stroke-dasharray', `${Math.min(tm / g, 1) * 100} 100`);
-  if ($('tTrack').dataset.k !== ts.join()) { $('tTrack').innerHTML = ts.map(x => `<option value="${x}">${esc(tName(x))}</option>`).join(''); $('tTrack').dataset.k = ts.join(); }
+  requestAnimationFrame(() => $('ringArc').setAttribute('stroke-dasharray', `${Math.min(tm / g, 1) * 100} 100`));
+  if ($('tTrack').dataset.k !== ts.join() + lang) { $('tTrack').innerHTML = ts.map(x => `<option value="${x}">${esc(tName(x))}</option>`).join(''); $('tTrack').dataset.k = ts.join() + lang; }
   const W = 20, end = new Date(), start = addD(end, -((end.getDay() + 6) % 7) - 7 * (W - 1));
   let hh = '';
   for (let i = 0; i < W * 7; i++){ const d = addD(start, i), s = dstr(d), m = dayMin(me, s), fut = d > end;
@@ -495,9 +628,9 @@ function renderToday(){
   const per = days.map(d => { const o = {}; for (const s of (daysOf(me)[d] || {}).sessions || []) o[s.track] = (o[s.track] || 0) + (+s.min || 0); return o; });
   const sum = o => Object.values(o).reduce((a, b) => a + b, 0);
   const mx = Math.max(g, ...per.map(sum)) * 1.1;
-  $('bars').innerHTML = per.map((o, i) => `<div class="c" title="${fmtD(days[i])}: ${(sum(o) / 60).toFixed(1)} ${t('h')}">${TIDS.filter(x => o[x]).map(x => `<i style="height:${o[x] / mx * 100}%;background:${T[x].color}"></i>`).join('')}</div>`).join('') + `<div class="goal" style="bottom:${g / mx * 100}%"><span>${t('goal')}</span></div>`;
+  $('bars').innerHTML = per.map((o, i) => `<div class="c" style="--d:${i}" title="${fmtD(days[i])}: ${(sum(o) / 60).toFixed(1)} ${t('h')}">${Object.keys(o).map(x => `<i style="height:${o[x] / mx * 100}%;background:${tColor(x)}"></i>`).join('')}</div>`).join('') + `<div class="goal" style="bottom:${g / mx * 100}%"><span>${t('goal')}</span></div>`;
   $('barsX').innerHTML = days.map((d, i) => `<span>${i % 2 ? '' : dparse(d).getDate()}</span>`).join('');
-  $('barsL').innerHTML = ts.map(x => `<span><i class="dot" style="background:${T[x].color}"></i>${esc(tName(x))}</span>`).join('');
+  $('barsL').innerHTML = ts.map(x => `<span><i class="dot" style="background:${tColor(x)}"></i>${esc(tName(x))}</span>`).join('');
   const left = Math.max(g - tm, 0) || g; const sc = {};
   for (const x of ts){ if (trackPct(me, x) >= 99.9) continue; const n = need(me, x), p = pace(me, x); sc[x] = ((L(me).weights || {})[x] ?? 20) * (1 + Math.min(Math.max((n - p) / Math.max(n, 1), 0), 1)); }
   const tot = Object.values(sc).reduce((a, b) => a + b, 0) || 1;
@@ -505,25 +638,27 @@ function renderToday(){
     return `<li><b>${esc(tName(x))}</b> — <span class="num">${m} ${t('min')}</span>${nx ? `<div class="muted small">${t('startWith')}: <span class="en">${esc(nx.title)}</span></div>` : ''}</li>`; }).join('') || `<li class="muted">${t('planDone')}</li>`;
 }
 
-/* ---------- render: curriculum ---------- */
+/* ---------- curriculum ---------- */
 function renderCurr(){
   const ts = me && tracksOf(me).length ? tracksOf(me) : TIDS;
   if (!ts.includes(curT)) curT = ts[0];
-  $('ttabs').innerHTML = ts.map(x => `<button data-tt="${x}" aria-pressed="${x === curT}"><i class="dot" style="background:${T[x].color}"></i>${esc(tName(x))} <span class="muted small num">${me ? trackPct(me, x).toFixed(0) + '%' : ''}</span></button>`).join('');
-  const tr = T[curT], dm = me ? doneMap(me, curT) : {}, qq = q.trim().toLowerCase();
-  let h = `<p class="muted small">${t('source')}: ${esc(tr.src)} · ${tr.flat.length} ${t('items')} · ${(tr.total / 60).toFixed(0)} ${t('contentH')}</p>`;
-  tr.s.forEach((s, si) => {
-    const ls_ = tr.flat.filter(l => l.si === si), nd_ = ls_.filter(l => l.i in dm).length, pm = ls_.reduce((a, l) => a + (l.i in dm ? l.min : 0), 0) / ls_.reduce((a, l) => a + l.min, 0) * 100;
+  $('ttabs').innerHTML = ts.map(x => `<button class="chip" data-tt="${x}" aria-pressed="${x === curT}"><i class="dot" style="background:${tColor(x)}"></i>${esc(tName(x))} <span class="num" style="opacity:.75">${me && S.learners[me] ? trackPct(me, x).toFixed(0) + '%' : ''}</span></button>`).join('');
+  const tr = trk(me, curT); if (!tr) { $('cur').innerHTML = ''; return; }
+  const dm = me ? doneMap(me, curT) : {}, qq = q.trim().toLowerCase(), c = tColor(curT);
+  let h = `<p class="muted small">${tr.custom ? t('own') : `${t('source')}: ${esc(tr.src)}`} · ${tr.flat.length} ${t('items')} · ${(tr.total / 60).toFixed(0)} ${t('contentH')}</p>`;
+  (tr.s || []).forEach((s, si) => {
+    const ls_ = tr.flat.filter(l => l.si === si); if (!ls_.length) return;
+    const nd_ = ls_.filter(l => l.key in dm).length, pm = ls_.reduce((a, l) => a + (l.key in dm ? l.min : 0), 0) / (ls_.reduce((a, l) => a + l.min, 0) || 1) * 100;
     const hits = qq ? ls_.filter(l => (l.title + ' ' + l.topic).toLowerCase().includes(qq)) : null;
     if (hits && !hits.length) return;
     const open = qq || openSec.has(curT + si);
-    h += `<div class="sec"><button data-sec="${curT + si}" aria-expanded="${!!open}"><b class="en">${esc(s.n)}</b><div class="bar" style="margin:0"><i style="width:${Math.max(pm, .5)}%;background:${tr.color}"></i></div><span class="muted small num">${nd_}/${ls_.length}</span></button>`;
-    if (open) s.t.forEach((tp, ti) => {
+    h += `<div class="sec"><button data-sec="${curT + si}" aria-expanded="${!!open}"><span class="en">${esc(s.n)}</span><div class="bar" style="margin:0"><i style="width:${Math.max(pm, .5)}%;background:${c}"></i></div><span class="muted small num">${nd_}/${ls_.length}</span></button>`;
+    if (open) (s.t || []).forEach((tp, ti) => {
       const items = ls_.filter(l => l.ti === ti && (!hits || hits.includes(l))); if (!items.length) return;
-      const nd = items.filter(l => l.i in dm).length, k = curT + si + '.' + ti, to = qq || openTop.has(k) || (nd > 0 && nd < items.length);
+      const nd = items.filter(l => l.key in dm).length, k = curT + si + '.' + ti, to = qq || openTop.has(k) || (nd > 0 && nd < items.length);
       h += `<div class="topic"><button data-top="${k}" aria-expanded="${!!to}"><span class="en">${nd === items.length ? '✓ ' : ''}${esc(tp.n)}</span><span class="muted small num">${nd}/${items.length}</span></button>`;
-      if (to) h += items.map(l => `<label class="les ${l.i in dm ? 'd' : ''}"><input type="checkbox" data-l="${curT}:${l.i}" ${l.i in dm ? 'checked' : ''} ${me ? '' : 'disabled'}><span class="tt en">${esc(l.title)}</span><span class="k">${t('k' + l.kind)}</span><span class="m num">${Math.round(l.min)}m</span></label>`).join('') +
-        (me && nd < items.length ? `<div style="padding:8px 12px;border-top:1px solid var(--line)"><button class="btn ghost sm" data-all="${curT}:${items.map(l => l.i).join(',')}">${t('markTopic')}</button></div>` : '');
+      if (to) h += items.map(l => `<label class="les ${l.key in dm ? 'd' : ''}"><input type="checkbox" data-l="${curT}:${esc(l.key)}" ${l.key in dm ? 'checked' : ''} ${me ? '' : 'disabled'}><span class="tt en">${esc(l.title)}</span><span class="k">${t('k' + l.kind)}</span><span class="m num">${Math.round(l.min)}m</span></label>`).join('') +
+        (me && nd < items.length ? `<div style="padding:8px 12px;border-top:1px solid var(--line)"><button class="btn ghost sm" data-all="${curT}:${items.map(l => esc(l.key)).join(',')}">${t('markTopic')}</button></div>` : '');
       h += '</div>';
     });
     h += '</div>';
@@ -531,13 +666,96 @@ function renderCurr(){
   $('cur').innerHTML = h;
 }
 
-/* ---------- render: log ---------- */
+/* ---------- courses: library, own courses, Excel import, editor ---------- */
+const KIND_RE = [[3, /project|capstone|مشروع/i], [1, /lab|practice|exercise|لاب|عملي|تطبيق/i], [2, /fix|ticket|إصلاح/i]];
+const kindOf = v => { for (const [k, re] of KIND_RE) if (re.test(String(v || ''))) return k; return 0; };
+function toMin(v, hours){
+  if (v === '' || v == null) return 30;
+  if (typeof v === 'number') return Math.max(1, Math.round(v > 0 && v < 1 ? v * 1440 : hours ? v * 60 : v));
+  const s = String(v).trim(), m = s.match(/^(\d+):(\d{1,2})(?::(\d{1,2}))?$/);
+  if (m) return m[3] ? +m[1] * 60 + +m[2] : +m[1] + (+m[2] >= 30 ? 1 : 0) || 1;
+  const n = parseFloat(s.replace(',', '.')); return isNaN(n) ? 30 : Math.max(1, Math.round(hours || /h|ساع/i.test(s) ? n * 60 : n));
+}
+function parseRows(rows){
+  rows = rows.filter(r => r && r.some(c => String(c ?? '').trim() !== ''));
+  const H = {sec: /^(section|phase|module|level|part|قسم|القسم|مرحلة|المرحلة|وحدة|مستوى)/i, top: /^(topic|chapter|unit|موضوع|الموضوع|فصل)/i, les: /^(lesson|title|video|name|item|content|درس|الدرس|عنوان|العنوان|المحتوى)/i, min: /(min|duration|time|hour|length|مدة|المدة|دقائق|الدقائق|وقت|ساعات)/i, typ: /^(type|kind|نوع|النوع)/i};
+  let hi = -1, col = {};
+  for (let r = 0; r < Math.min(rows.length, 6); r++){ const c = {}; rows[r].forEach((v, j) => { const s = String(v ?? '').trim(); for (const k in H) if (!(k in c) && H[k].test(s)) { c[k] = j; break; } }); if ('les' in c) { hi = r; col = c; break; } }
+  if (hi < 0) { col = {les: 0, min: rows[0] && rows[0].length > 1 ? 1 : undefined}; }
+  const hours = hi >= 0 && 'min' in col && /hour|ساع/i.test(String(rows[hi][col.min]));
+  const out = []; let sec = '', top = '';
+  for (const r of rows.slice(hi + 1)){
+    const g = k => k in col && col[k] !== undefined ? r[col[k]] : '';
+    if (String(g('sec') ?? '').trim()) sec = String(g('sec')).trim();
+    if (String(g('top') ?? '').trim()) top = String(g('top')).trim();
+    const title = String(g('les') ?? '').trim(); if (!title) continue;
+    out.push({sec: sec || 'Course', top: top || sec || 'Lessons', title: title.slice(0, 200), min: toMin(g('min'), hours), kind: kindOf(g('typ') || title)});
+  }
+  return out.slice(0, 3000);
+}
+function rowsToS(list){ const s = []; for (const r of list){ let a = s[s.length - 1]; if (!a || a.n !== r.sec) s.push(a = {n: r.sec, t: []}); let b = a.t[a.t.length - 1]; if (!b || b.n !== r.top) a.t.push(b = {n: r.top, l: []}); b.l.push([r.title, r.min, r.kind, r.id || rid()]); } return s; }
+function sToRows(tr){ const out = []; for (const s of tr.s || []) for (const tp of s.t || []) for (const l of tp.l || []) out.push({sec: s.n, top: tp.n, title: l[0], min: +l[1] || 0, kind: +l[2] || 0, id: l[3]}); return out; }
+let XLSXp = null;
+function loadXLSX(){ return XLSXp || (XLSXp = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'; s.onload = () => res(window.XLSX); s.onerror = rej; document.head.appendChild(s); })); }
+async function readSheet(file){ toast(t('xlLoading')); const X = await loadXLSX(); const wb = X.read(await file.arrayBuffer(), {type: 'array'}); let all = [];
+  for (const n of wb.SheetNames){ const rows = X.utils.sheet_to_json(wb.Sheets[n], {header: 1, defval: '', raw: true}); const p = parseRows(rows); if (p.length > all.length) all = p; } return all; }
+function swatches(el, cur, cb){ el.innerHTML = PALETTE.map(c => `<button type="button" style="background:${c}" aria-pressed="${c === cur}" data-c="${c}" aria-label="${c}"></button>`).join(''); el.onclick = e => { const b = e.target.closest('[data-c]'); if (b) cb(b.dataset.c); }; }
+function renderCourses(){
+  if (!me || !S.learners[me]) return;
+  const mine = tracksOf(me), own = Object.keys(CT[me] || {});
+  const card = (tid, acts) => { const tr = trk(me, tid); return `<div class="ccard" style="--c:${tColor(tid)}"><h3>${esc(tName(tid))}</h3><div class="muted small">${t('lessonsN', tr.flat.length, (tr.total / 60).toFixed(0))}${mine.includes(tid) ? ` · <b>${trackPct(me, tid).toFixed(0)}%</b>` : ''}</div><div class="acts">${acts}</div></div>`; };
+  $('myC').innerHTML = [...new Set([...mine, ...own])].map(tid => card(tid, (mine.includes(tid) ? `<button class="btn ghost sm" data-rm="${tid}">${t('remove')}</button>` : `<button class="btn sm" data-addt="${tid}">${t('add')}</button>`) + ((CT[me] || {})[tid] ? `<button class="btn ghost sm" data-ed="${tid}">${t('edit')}</button>` : `<button class="btn ghost sm" data-cp="${tid}">${t('customize')}</button>`))).join('') || `<div class="empty">${t('noTracks')}</div>`;
+  $('libC').innerHTML = TIDS.map(tid => card(tid, (mine.includes(tid) ? `<span class="tag">✓ ${t('inMine')}</span>` : `<button class="btn sm" data-addt="${tid}">${t('add')}</button>`) + `<button class="btn ghost sm" data-cp="${tid}">${t('customize')}</button>`)).join('');
+  swatches($('ncColor'), ncColor, c => { ncColor = c; renderCourses(); });
+  $('impPrev').innerHTML = imp ? (imp.length ? `<p class="muted small" style="margin:10px 0 0"><b>${t('imported', imp.length, new Set(imp.map(r => r.sec)).size)}</b></p><div class="prev"><table><thead><tr><th>${t('cSection')}</th><th>${t('cTopic')}</th><th>${t('cLesson')}</th><th>${t('cMin')}</th></tr></thead><tbody>${imp.slice(0, 40).map(r => `<tr><td>${esc(r.sec)}</td><td>${esc(r.top)}</td><td>${esc(r.title)}</td><td class="num">${r.min}</td></tr>`).join('')}</tbody></table></div>` : `<p style="color:var(--bad)"><b>${t('impNone')}</b></p>`) : '';
+  renderEditor();
+}
+function renderEditor(){
+  $('edP').classList.toggle('hidden', !edId);
+  if (!edId || !edRows) return;
+  $('edT').textContent = $('edName').value || tName(edId);
+  swatches($('edColor'), edColor, c => { edColor = c; renderEditor(); });
+  const kinds = [0, 1, 2, 3].map(k => `<option value="${k}">${t('k' + k)}</option>`).join('');
+  $('edTable').innerHTML = `<table><thead><tr><th class="hide-s">${t('cSection')}</th><th class="hide-s">${t('cTopic')}</th><th>${t('cLesson')}</th><th style="width:80px">${t('cMin')}</th><th style="width:110px" class="hide-s">${t('cType')}</th><th style="width:44px"></th></tr></thead><tbody>${edRows.map((r, i) => `<tr data-r="${i}"><td class="hide-s"><input type="text" data-f="sec" value="${esc(r.sec)}"></td><td class="hide-s"><input type="text" data-f="top" value="${esc(r.top)}"></td><td><input type="text" data-f="title" value="${esc(r.title)}"></td><td><input type="number" data-f="min" min="1" value="${r.min}"></td><td class="hide-s"><select class="f" data-f="kind">${kinds.replace(`value="${r.kind}"`, `value="${r.kind}" selected`)}</select></td><td><button class="btn danger sm" data-rr="${i}" aria-label="${t('del')}">✕</button></td></tr>`).join('')}</tbody></table>`;
+}
+function openEditor(tid){ const tr = (CT[me] || {})[tid]; if (!tr) return; edId = tid; edRows = sToRows(tr); edColor = okColor(tr.color); $('edName').value = tr.name; delArm = 0; renderCourses(); setTimeout(() => $('edP').scrollIntoView({behavior: 'smooth', block: 'start'}), 50); }
+function copyTrack(tid){
+  const src = trk(me, tid); if (!src) return; const nid = 'c' + Date.now().toString(36) + rid().slice(0, 3);
+  const keyMap = {}; const s = (src.s || []).map(sec => ({n: sec.n, t: (sec.t || []).map(tp => ({n: tp.n, l: (tp.l || []).map(l => [l[0], l[1], l[2], rid()])}))}));
+  const nflat = flatten({s: JSON.parse(JSON.stringify(s))}, true).flat; src.flat.forEach((l, i) => { if (nflat[i]) keyMap[l.key] = nflat[i].key; });
+  saveTrack(nid, {name: tName(tid) + ' ✎', color: tColor(tid), s});
+  const old = doneMap(me, tid), items = {}; for (const k in old) if (keyMap[k]) items[keyMap[k]] = old[k];
+  if (Object.keys(items).length){ S.done[me] = S.done[me] || {}; S.done[me][nid] = items; if (db) write(`learners/${me}/done/${nid}`, () => db.doc(`learners/${me}/done/${nid}`).set({items})); }
+  const tracks = tracksOf(me).map(x => x === tid ? nid : x); if (!tracks.includes(nid)) tracks.push(nid);
+  saveLearner(me, {tracks}); toast(t('courseMade')); openEditor(nid);
+}
+
+/* ---------- jobs ---------- */
+const WHERE = {egypt: /egypt|cairo|giza|alexandria|مصر|القاهرة/i, remote: /remote|anywhere|worldwide|عن بعد/i, gulf: /saudi|riyadh|jeddah|uae|dubai|abu dhabi|qatar|doha|kuwait|bahrain|oman/i, europe: /germany|berlin|munich|europe|emea|netherlands|uk|london|france|spain|poland|ireland/i};
+async function loadJobs(){ try { const r = await fetch('jobs.json?t=' + Date.now(), {cache: 'no-store'}); JOBS = r.ok ? await r.json() : {jobs: []}; } catch { JOBS = {jobs: []}; } if (view === 'jobs') render(); }
+function renderJobs(){
+  if (!JOBS) { $('jobList').innerHTML = `<div class="empty">${t('loading')}</div>`; loadJobs(); return; }
+  const saved = L(me).saved || {}, list = JOBS.jobs || [];
+  $('jobsUpd').textContent = JOBS.updated ? t('jUpd', new Date(JOBS.updated).toLocaleString(loc(), {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}), list.length) : '';
+  const cnt = k => list.filter(j => j.track === k).length;
+  $('jChips').innerHTML = [['all', t('jAll') + ` · ${list.length}`], ...['da','de','ai','net'].map(k => [k, `${tName(k)} · ${cnt(k)}`]), ['saved', t('jSaved') + ` · ${Object.keys(saved).length}`]].map(([k, n]) => `<button class="chip" data-jt="${k}" aria-pressed="${k === jTrack}">${k in T ? `<i class="dot" style="background:${tColor(k)}"></i>` : ''}${esc(n)}</button>`).join('');
+  const qq = jq.trim().toLowerCase(), td = today();
+  let rows = jTrack === 'saved' ? Object.entries(saved).map(([id, s]) => Object.assign({id}, s)) : list.filter(j => jTrack === 'all' || j.track === jTrack);
+  if (jWhere !== 'all') rows = rows.filter(j => WHERE[jWhere].test((j.location || '') + ' ' + (j.remote ? 'remote' : '')));
+  if (qq) rows = rows.filter(j => ((j.title || '') + ' ' + (j.company || '')).toLowerCase().includes(qq));
+  rows.sort((a, b) => String(b.posted || b.at || '').localeCompare(String(a.posted || a.at || '')));
+  $('jobList').innerHTML = !list.length && jTrack !== 'saved' ? `<div class="empty">${t('jNoData')}</div>` : rows.slice(0, 150).map(j => { const sv = saved[j.id]; const url = /^https:\/\//.test(j.url || '') ? j.url : '#';
+    return `<div class="job"><div><a href="${esc(url)}" target="_blank" rel="noopener">${esc(j.title)}</a><div class="meta"><b>${esc(j.company || '')}</b>${j.location ? `<span>· ${esc(j.location)}</span>` : ''}${j.track && T[j.track] ? `<span class="tag" style="background:${tColor(j.track)}22;color:var(--ink)">${esc(tName(j.track))}</span>` : ''}${j.source ? `<span class="tag">${esc(j.source)}</span>` : ''}${j.first === td || (j.posted || '').slice(0, 10) === td ? `<span class="tag new">${t('jNew')}</span>` : ''}${sv?.applied ? `<span class="tag" style="background:#e3f6ea;color:var(--good)">✓ ${t('jApplied')}</span>` : ''}</div></div>
+    <div class="row" style="flex-wrap:nowrap;gap:6px">${sv ? `<button class="btn ghost sm" data-ap="${esc(j.id)}">${sv.applied ? '↺' : t('markApplied')}</button>` : ''}<button class="star" data-sv="${esc(j.id)}" aria-pressed="${!!sv}" aria-label="save">${sv ? '★' : '☆'}</button></div></div>`; }).join('') || `<div class="empty">${t('jNone')}</div>`;
+}
+
+/* ---------- log ---------- */
 function renderLog(){
-  if (!me) return;
+  if (!me || !S.learners[me]) return;
   const d = $('lDate').value || today(), x = daysOf(me)[d] || {}, ts = tracksOf(me);
-  if ($('lTrack').dataset.k !== ts.join()) { $('lTrack').innerHTML = ts.map(y => `<option value="${y}">${esc(tName(y))}</option>`).join(''); $('lTrack').dataset.k = ts.join(); }
+  if ($('lTrack').dataset.k !== ts.join() + lang) { $('lTrack').innerHTML = ts.map(y => `<option value="${y}">${esc(tName(y))}</option>`).join(''); $('lTrack').dataset.k = ts.join() + lang; }
   $('sessDay').textContent = fmtD(d);
-  $('sessList').innerHTML = (x.sessions || []).length ? x.sessions.map(s => `<div class="next"><span><i class="dot" style="background:${T[s.track]?.color || '#888'}"></i> <b class="num">${Math.round(s.min)} ${t('min')}</b> ${esc(tName(s.track))} · ${esc(s.focus)}/5 ${s.note ? '· ' + esc(s.note) : ''}</span><button class="btn ghost sm" data-del="${esc(s.id)}">${t('del')}</button></div>`).join('') : `<div class="empty">${t('noSess')}</div>`;
+  $('sessList').innerHTML = (x.sessions || []).length ? x.sessions.map(s => `<div class="next"><span><i class="dot" style="background:${tColor(s.track)}"></i> <b class="num">${Math.round(s.min)} ${t('min')}</b> ${esc(tName(s.track))} · ${esc(s.focus)}/5 ${s.note ? '· ' + esc(s.note) : ''}</span><button class="btn ghost sm" data-del="${esc(s.id)}">${t('del')}</button></div>`).join('') : `<div class="empty">${t('noSess')}</div>`;
   const hb = habitsOf(me), have = new Set((daysOf(me)[today()] || {}).habits || []);
   $('habits').innerHTML = hb.map((h, i) => `<label class="les ${have.has(h) ? 'd' : ''}"><input type="checkbox" data-hab="${i}" ${have.has(h) ? 'checked' : ''}><span class="tt">${esc(h)}</span></label>`).join('');
   $('habN').textContent = t('todayN', hb.filter(h => have.has(h)).length, hb.length);
@@ -546,66 +764,74 @@ function renderLog(){
   for (const [id, k] of [['jWins','wins'],['jBlock','blockers'],['jTom','tomorrow']]) if (document.activeElement !== $(id) && !$(id).dataset.dirty) $(id).value = j[k] || '';
 }
 
-/* ---------- render: team ---------- */
+/* ---------- team ---------- */
 function renderTeam(){
   const ids = order();
+  $('notifBtn').classList.toggle('hidden', !('Notification' in window) || Notification.permission === 'granted');
   if (!ids.length){ $('lanes').innerHTML = `<div class="empty">${t('noLearners')}</div>`; $('feed').innerHTML = ''; $('cmp').innerHTML = ''; $('wk').innerHTML = ''; $('wkX').innerHTML = ''; return; }
   const wkm = Object.fromEntries(ids.map(id => [id, weekMin(id)])), top = Math.max(...Object.values(wkm)), lead = Object.values(wkm).filter(v => v === top).length === 1;
   $('lanes').innerHTML = ids.map(id => `<div class="lane" style="--pc:${pColor(id)}"><div class="ph" style="margin:0"><div class="who2">${avatar(id)}<h3>${esc(L(id).name || '—')}${id === me ? ` <span class="muted small">${t('you')}</span>` : ''}</h3></div>${ids.length > 1 && top > 0 && lead && wkm[id] === top ? `<span class="lead">${t('leading')}</span>` : ''}</div>
-    <div class="ks"><div><b class="num">${(dayMin(id, today()) / 60).toFixed(1)} ${t('h')}</b><span class="muted small">${t('tToday')}</span></div><div><b class="num">${(wkm[id] / 60).toFixed(1)} ${t('h')}</b><span class="muted small">${t('tWeek')}</span></div><div><b class="num">${streak(id)}</b><span class="muted small">${t('tStreak')}</span></div><div><b class="num">${overall(id).toFixed(1)}%</b><span class="muted small">${t('tRoad', lessonsDone(id))}</span></div></div>
+    <div class="ks"><div><b class="num">${(dayMin(id, today()) / 60).toFixed(1)} ${t('h')}</b><span class="muted small">${t('tToday')}</span></div><div><b class="num">${(wkm[id] / 60).toFixed(1)} ${t('h')}</b><span class="muted small">${t('tWeek')}</span></div><div><b class="num">${streak(id)} 🔥</b><span class="muted small">${t('tStreak')}</span></div><div><b class="num">${overall(id).toFixed(1)}%</b><span class="muted small">${t('tRoad', lessonsDone(id))}</span></div></div>
     ${id !== me && me ? `<div class="cheer">${['c1','c2','c3','c4'].map(c => `<button data-cheer="${esc(id)}|${c}">${t(c)}</button>`).join('')}</div>` : ''}</div>`).join('');
   const wks = [7, 6, 5, 4, 3, 2, 1, 0], vals = wks.map(b => ids.map(id => weekMin(id, b) / 60)), mx = Math.max(1, ...vals.flat()) * 1.1;
   $('wk').innerHTML = vals.map(v => `<div class="g">${v.map((h, j) => `<i style="height:${h / mx * 100}%;background:${pColor(ids[j])}" title="${esc(L(ids[j]).name)}: ${h.toFixed(1)} ${t('h')}"></i>`).join('')}</div>`).join('');
   const n0 = new Date(), mon = addD(n0, -((n0.getDay() + 6) % 7));
   $('wkX').innerHTML = wks.map(b => `<span>${b ? fmtD(dstr(addD(mon, -7 * b))) : t('thisWk')}</span>`).join('');
   $('wkL').innerHTML = ids.map(id => `<span><i class="dot" style="background:${pColor(id)}"></i>${esc(L(id).name)}</span>`).join('');
-  const all = TIDS.filter(x => ids.some(id => tracksOf(id).includes(x)));
-  $('cmp').innerHTML = all.map(x => `<div class="r"><span style="font-weight:600;display:flex;gap:8px;align-items:center"><i class="dot" style="background:${T[x].color}"></i>${esc(tName(x))}</span><div class="bb">${ids.filter(id => tracksOf(id).includes(x)).map(id => { const p = trackPct(id, x); return `<div><div class="bar" style="margin:0"><i style="width:${Math.max(p, .5)}%;background:${pColor(id)}"></i></div><span class="num">${p.toFixed(0)}% ${esc((L(id).name || '').split(' ')[0].slice(0, 8))}</span></div>`; }).join('')}</div></div>`).join('');
+  const rowsC = []; const shared = TIDS.filter(x => ids.some(id => tracksOf(id).includes(x)));
+  for (const x of shared) rowsC.push([tName(x), tColor(x), ids.filter(id => tracksOf(id).includes(x)).map(id => [id, x])]);
+  for (const id of ids) for (const x of tracksOf(id)) if (!T[x]) rowsC.push([tName(x, id), tColor(x, id), [[id, x]]]);
+  $('cmp').innerHTML = rowsC.map(([n, c, ps]) => `<div class="r"><span style="font-weight:700;display:flex;gap:8px;align-items:center"><i class="dot" style="background:${c}"></i>${esc(n)}</span><div class="bb">${ps.map(([id, x]) => { const p = trackPct(id, x); return `<div><div class="bar" style="margin:0"><i style="width:${Math.max(p, .5)}%;background:${pColor(id)}"></i></div><span class="num">${p.toFixed(0)}% ${esc((L(id).name || '').split(' ')[0].slice(0, 9))}</span></div>`; }).join('')}</div></div>`).join('');
   const ev = [];
   for (const id of ids){
     for (const [d, x] of Object.entries(daysOf(id))){
-      for (const s of x.sessions || []) ev.push({at: s.at || dparse(d).getTime(), id, txt: t('e_study', Math.round(s.min), esc(tName(s.track))) + (s.note ? ` — “${esc(s.note)}”` : '')});
+      for (const s of x.sessions || []) ev.push({at: s.at || dparse(d).getTime(), id, txt: t('e_study', Math.round(s.min), esc(tName(s.track, id))) + (s.note ? ` — “${esc(s.note)}”` : '')});
       if (x.j && x.j.wins) ev.push({at: x.j.at || dparse(d).getTime() + 72e6, id, txt: t('e_journal', esc(x.j.wins))});
     }
     for (const x of tracksOf(id)){ const byDay = {}; for (const d of Object.values(doneMap(id, x))) byDay[d] = (byDay[d] || 0) + 1;
-      for (const [d, n] of Object.entries(byDay)) ev.push({at: dparse(d).getTime() + 7e7, day: true, id, txt: t('e_done', n, esc(tName(x)))}); }
+      for (const [d, n] of Object.entries(byDay)) ev.push({at: dparse(d).getTime() + 7e7, day: true, id, txt: t('e_done', n, esc(tName(x, id)), t(n === 1 ? 'item1' : 'itemN'))}); }
   }
-  for (const c of S.cheers) if (S.learners[c.from]) ev.push({at: c.at, id: c.from, txt: t('e_cheer', esc(L(c.to).name || '—'), esc(I[lang][c.msg] ? t(c.msg) : c.msg))});
+  for (const c of S.cheers) if (S.learners[c.from]) { const msg = esc(I[lang][c.msg] ? t(c.msg) : c.msg); ev.push({at: c.at, id: c.from, mine: c.to === me, txt: c.to === me ? t('e_cheerMe', msg) : t('e_cheer', esc(L(c.to).name || '—'), msg)}); }
   ev.sort((a, b) => b.at - a.at);
-  $('feed').innerHTML = ev.slice(0, 30).map(e => `<li>${avatar(e.id)}<div><b>${esc(L(e.id).name || '—')}</b> ${e.txt}<div class="muted small">${e.day ? new Date(e.at).toLocaleDateString(loc(), {day: 'numeric', month: 'short'}) : new Date(e.at).toLocaleString(loc(), {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})}</div></div></li>`).join('') || `<li class="muted">${t('feedEmpty')}</li>`;
+  $('feed').innerHTML = ev.slice(0, 40).map(e => `<li class="${e.mine ? 'me2' : ''}">${avatar(e.id)}<div><b>${esc(L(e.id).name || '—')}</b> ${e.txt}<div class="muted small">${e.day ? new Date(e.at).toLocaleDateString(loc(), {day: 'numeric', month: 'short'}) : new Date(e.at).toLocaleString(loc(), {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})}</div></div></li>`).join('') || `<li class="muted">${t('feedEmpty')}</li>`;
+  if (me) ls.set('seen.' + me, Date.now());
 }
 
-/* ---------- render: goals ---------- */
+/* ---------- goals ---------- */
 function renderGoals(force){
-  if (!$('nTracks').innerHTML) $('nTracks').innerHTML = TIDS.map(x => `<label class="les" style="border:0;padding:4px 0"><input type="checkbox" value="${x}" checked><i class="dot" style="background:${T[x].color}"></i>${esc(tName(x))}</label>`).join('');
-  $('nAv').innerHTML = newPhoto ? `<img class="av" src="${newPhoto}" alt="">` : `<span class="av" style="background:var(--line);color:var(--ink2)">+</span>`;
+  if (!$('nTracks').innerHTML) $('nTracks').innerHTML = TIDS.map(x => `<label class="les" style="border:0;padding:4px 0"><input type="checkbox" value="${x}" checked><i class="dot" style="background:${tColor(x)}"></i>${esc(tName(x))}</label>`).join('');
+  $('nAv').innerHTML = newPhoto ? `<img class="av" src="${newPhoto}" alt="">` : `<span class="av" style="background:var(--soft);color:var(--ink3)">+</span>`;
   const has = !!(me && S.learners[me]);
-  $('newP').classList.toggle('hidden', has); $('invP').classList.toggle('hidden', !has); $('gF').closest('.panel').classList.toggle('hidden', !has); $('real').closest('.panel').classList.toggle('hidden', !has);
+  $('newP').classList.toggle('hidden', has); $('invP').classList.toggle('hidden', !has); $('gP').classList.toggle('hidden', !has); $('realP').classList.toggle('hidden', !has);
   $('linkBox').value = location.origin + location.pathname; $('whoEmail').textContent = authU?.email || '';
   if (!has){ if (!$('nName').value && authU?.name) $('nName').value = authU.name; return; }
   const l = L(me);
   $('gAv').innerHTML = avatar(me);
-  if (force || $('gF').dataset.lid !== me){
-    $('gF').dataset.lid = me; $('gName').value = l.name || ''; $('gDaily').value = l.goal || 180; $('gWeek').value = l.weekly || 18; $('gMult').value = l.mult || 2; $('gMultV').textContent = l.mult || 2;
-    $('gTracks').innerHTML = TIDS.map(x => `<div class="tg"><label><input type="checkbox" name="gt" value="${x}" ${tracksOf(me).includes(x) ? 'checked' : ''}><i class="dot" style="background:${T[x].color}"></i>${esc(tName(x))}</label>
+  const all = [...new Set([...TIDS, ...Object.keys(CT[me] || {})])];
+  if (force || $('gF').dataset.lid !== me + all.length){
+    $('gF').dataset.lid = me + all.length; $('gName').value = l.name || ''; $('gDaily').value = l.goal || 180; $('gWeek').value = l.weekly || 18; $('gMult').value = l.mult || 2; $('gMultV').textContent = l.mult || 2;
+    $('gTracks').innerHTML = all.map(x => `<div class="tg"><label><input type="checkbox" name="gt" value="${x}" ${tracksOf(me).includes(x) ? 'checked' : ''}><i class="dot" style="background:${tColor(x)}"></i>${esc(tName(x))}</label>
       <input type="date" name="gd" data-t2="${x}" value="${target(me, x)}" aria-label="${esc(tName(x))}"><select class="f" name="gw" data-t2="${x}" aria-label="${esc(tName(x))}">${[['10','pLow'],['20','pNormal'],['35','pHigh'],['50','pTop']].map(([v, n]) => `<option value="${v}" ${String((l.weights || {})[x] ?? 20) === v ? 'selected' : ''}>${t(n)}</option>`).join('')}</select>
       <span class="muted small">${t('hLeft', remainingH(me, x).toFixed(0), need(me, x).toFixed(0))}</span></div>`).join('');
   }
   const ts = tracksOf(me), nd = ts.reduce((a, x) => a + need(me, x), 0), pc = ts.reduce((a, x) => a + pace(me, x), 0), g = l.goal || 180;
-  $('real').innerHTML = `<div class="kpis r3" style="margin:0">${[[`${nd.toFixed(0)} ${t('min')}`, t('neededAll')], [`${g} ${t('min')}`, g >= nd ? t('goalOk') : t('goalLow')], [`${pc.toFixed(0)} ${t('min')}`, t('actual', Math.round(pc / Math.max(nd, 1) * 100))]].map(([b, s]) => `<div class="kpi" style="background:var(--bg);border-color:var(--line)"><b class="num" style="color:var(--ink);font-size:24px">${b}</b><span style="color:var(--ink2)">${s}</span></div>`).join('')}</div>`;
+  $('real').innerHTML = `<div class="kpis r3" style="margin:0">${[[`${nd.toFixed(0)} ${t('min')}`, t('neededAll'), 'var(--blue)'], [`${g} ${t('min')}`, g >= nd ? t('goalOk') : t('goalLow'), g >= nd ? 'var(--good)' : 'var(--warn)'], [`${pc.toFixed(0)} ${t('min')}`, t('actual', Math.round(pc / Math.max(nd, 1) * 100)), 'var(--acc)']].map(([b, s, c], i) => `<div class="kpi" style="--c:${c};--i:${i}"><b class="num" style="font-size:26px">${b}</b><span>${s}</span></div>`).join('')}</div>`;
 }
 
-function render(){
+let lastView = null;
+function render(force){
   if (render._q) return; render._q = requestAnimationFrame(() => { render._q = 0;
     renderHeader();
     const gate = be && !authU, onboard = authU && S.ready && !S.learners[me];
     const v = gate ? 'signin' : onboard ? 'goals' : view;
+    const main = document.querySelector('main');
+    if (v !== lastView || force === true){ main.classList.remove('anim'); void main.offsetWidth; main.classList.add('anim'); clearTimeout(render._a); render._a = setTimeout(() => main.classList.remove('anim'), 1400); lastView = v; }
     $('v-signin').classList.toggle('hidden', v !== 'signin');
     for (const [k] of VIEWS) $('v-' + k).classList.toggle('hidden', k !== v);
-    $('nav').classList.toggle('hidden', gate || onboard); $('tabbar').classList.toggle('hidden', gate || onboard);
+    $('nav').classList.toggle('hidden', !!(gate || onboard)); $('tabbar').classList.toggle('hidden', !!(gate || onboard));
     document.querySelector('.hello').classList.toggle('hidden', !!gate);
     if (gate) { $('gateMsg').textContent = denied ? t('notAllowed', authU?.email || '') : ''; return; }
-    ({today: renderToday, curriculum: renderCurr, log: renderLog, team: renderTeam, goals: renderGoals})[v]();
+    ({today: renderToday, curriculum: renderCurr, courses: renderCourses, jobs: renderJobs, log: renderLog, team: renderTeam, goals: renderGoals})[v]();
   });
 }
 
@@ -613,37 +839,73 @@ function render(){
 function route(){ const h = location.hash.slice(1); view = VIEWS.some(v => v[0] === h) ? h : 'today'; render(); }
 addEventListener('hashchange', route);
 $('langBtn').addEventListener('click', () => { lang = lang === 'ar' ? 'en' : 'ar'; ls.set('lang', lang); applyLang(); });
+$('bellBtn').addEventListener('click', () => { location.hash = 'team'; setTimeout(() => $('actP').scrollIntoView({behavior: 'smooth'}), 200); });
+$('notifBtn').addEventListener('click', async () => { try { const p = await Notification.requestPermission(); if (p === 'granted') toast(t('notifOn')); render(); } catch {} });
 $('gSignIn').addEventListener('click', () => be && be.signIn().catch(() => { $('gateMsg').textContent = t('signInFail'); }));
 $('signOut').addEventListener('click', () => be && be.signOut());
 $('copyLink').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('linkBox').value); toast(t('copied')); } catch { $('linkBox').select(); } });
 let deferredInstall = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; $('installBtn').classList.remove('hidden'); });
 $('installBtn').addEventListener('click', async () => { if (!deferredInstall) return toast(t('iosHint')); deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; $('installBtn').classList.add('hidden'); });
-if (/iphone|ipad/i.test(navigator.userAgent) && !navigator.standalone) { $('installBtn').classList.remove('hidden'); }
+if (/iphone|ipad/i.test(navigator.userAgent) && !navigator.standalone) $('installBtn').classList.remove('hidden');
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-done],[data-sec],[data-top],[data-tt],[data-all],[data-del],[data-cheer]'); if (!b) return;
+  const b = e.target.closest('[data-done],[data-sec],[data-top],[data-tt],[data-all],[data-del],[data-cheer],[data-addt],[data-rm],[data-ed],[data-cp],[data-rr],[data-jt],[data-sv],[data-ap]'); if (!b) return;
   const d = b.dataset;
-  if (d.done){ const [x, i] = d.done.split(':'); setDone(x, [+i], true); toast(t('t_done')); }
+  if (d.done){ const [x, k] = d.done.split(':'); setDone(x, [k], true); confetti(b); toast(t('t_done')); }
   else if (d.sec){ openSec.has(d.sec) ? openSec.delete(d.sec) : openSec.add(d.sec); renderCurr(); }
   else if (d.top){ openTop.has(d.top) ? openTop.delete(d.top) : openTop.add(d.top); renderCurr(); }
   else if (d.tt){ curT = d.tt; renderCurr(); }
-  else if (d.all){ const [x, ix] = d.all.split(':'); setDone(x, ix.split(',').map(Number), true); toast(t('t_topic')); }
+  else if (d.all){ const [x, ks] = d.all.split(':'); setDone(x, ks.split(','), true); confetti(b); toast(t('t_topic')); }
   else if (d.del){ const dd = $('lDate').value || today(); saveDay(dd, {sessions: ((daysOf(me)[dd] || {}).sessions || []).filter(s => s.id !== d.del)}); toast(t('t_del')); }
-  else if (d.cheer){ const [to, msg] = d.cheer.split('|'); const c = {from: me, to, msg, at: Date.now()}; S.cheers.push(c); render(); if (db) db.collection('cheers').add(c).catch(() => toast(t('t_fail'))); toast(t('t_sent')); }
+  else if (d.cheer){ const [to, msg] = d.cheer.split('|'); const c = {from: me, to, msg, at: Date.now()}; S.cheers.push(c); confetti(b); render(); if (db) db.collection('cheers').add(c).catch(err => { console.warn(err); toast(t('t_fail')); }); toast(t('t_sent')); }
+  else if (d.addt){ const tracks = [...new Set([...tracksOf(me), d.addt])]; saveLearner(me, {tracks}); confetti(b); }
+  else if (d.rm){ saveLearner(me, {tracks: tracksOf(me).filter(x => x !== d.rm)}); }
+  else if (d.ed){ openEditor(d.ed); }
+  else if (d.cp){ copyTrack(d.cp); }
+  else if (d.rr){ edRows.splice(+d.rr, 1); renderEditor(); }
+  else if (d.jt){ jTrack = d.jt; renderJobs(); }
+  else if (d.sv){ const saved = Object.assign({}, L(me).saved || {}); if (saved[d.sv]) delete saved[d.sv]; else { const j = (JOBS?.jobs || []).find(x => x.id === d.sv); if (j) saved[d.sv] = {title: j.title, company: j.company || '', url: j.url, location: j.location || '', track: j.track || '', at: today()}; } saveLearner(me, {saved}); }
+  else if (d.ap){ const saved = Object.assign({}, L(me).saved || {}); if (saved[d.ap]) { saved[d.ap] = Object.assign({}, saved[d.ap], {applied: !saved[d.ap].applied}); if (saved[d.ap].applied) confetti(b); saveLearner(me, {saved}); } }
 });
 document.addEventListener('change', async e => {
   const x = e.target;
-  if (x.dataset.l){ const [tid, i] = x.dataset.l.split(':'); setDone(tid, [+i], x.checked); }
-  if (x.dataset.hab !== undefined){ const hb = habitsOf(me), have = new Set((daysOf(me)[today()] || {}).habits || []), h = hb[+x.dataset.hab]; x.checked ? have.add(h) : have.delete(h); saveDay(today(), {habits: [...have]}); }
+  if (x.dataset.l){ const [tid, k] = x.dataset.l.split(':'); setDone(tid, [k], x.checked); if (x.checked) confetti(x); }
+  if (x.dataset.hab !== undefined){ const hb = habitsOf(me), have = new Set((daysOf(me)[today()] || {}).habits || []), h = hb[+x.dataset.hab]; x.checked ? have.add(h) : have.delete(h); saveDay(today(), {habits: [...have]}); if (x.checked && have.size === hb.length) confetti(x); }
   if (x.id === 'lDate') renderLog();
   if (x.id === 'gMult') $('gMultV').textContent = x.value;
+  if (x.id === 'jWhere'){ jWhere = x.value; renderJobs(); }
+  if (x.dataset.f && edRows){ const i = +x.closest('tr').dataset.r, f = x.dataset.f; edRows[i][f] = f === 'min' || f === 'kind' ? +x.value || (f === 'min' ? 1 : 0) : x.value; }
   if ((x.id === 'gPhoto' || x.id === 'nPhoto') && x.files[0]){
     try { const p = await readPhoto(x.files[0]); if (x.id === 'gPhoto'){ saveLearner(me, {photo: p}); toast(t('t_photo')); } else { newPhoto = p; renderGoals(); } } catch { toast(t('t_badPhoto')); }
     x.value = '';
   }
+  if ((x.id === 'xlFile' || x.id === 'edXl') && x.files[0]){
+    try { const rows = await readSheet(x.files[0]);
+      if (x.id === 'xlFile'){ imp = rows; if (!$('ncName').value) $('ncName').value = x.files[0].name.replace(/\.(xlsx|xls|csv)$/i, '').replace(/[_-]+/g, ' ').slice(0, 60); renderCourses(); }
+      else { edRows.push(...rows); renderEditor(); toast(t('imported', rows.length, new Set(rows.map(r => r.sec)).size)); }
+    } catch (err) { console.warn(err); toast(t('impNone')); }
+    x.value = '';
+  }
 });
-$('gPhotoDel').addEventListener('click', () => { if (me) saveLearner(me, {photo: undefined}); });
+const drop = $('drop');
+['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', async e => { const f = e.dataTransfer.files[0]; if (!f) return; try { imp = await readSheet(f); if (!$('ncName').value) $('ncName').value = f.name.replace(/\.(xlsx|xls|csv)$/i, '').replace(/[_-]+/g, ' ').slice(0, 60); renderCourses(); } catch { toast(t('impNone')); } });
+$('tplBtn').addEventListener('click', async () => { try { const X = await loadXLSX(); const ws = X.utils.aoa_to_sheet([['Section','Topic','Lesson','Minutes','Type'],['Phase 1 — Basics','Topic 1 — Intro','What is Power BI?',12,'lesson'],['','','Install Power BI Desktop',8,'lesson'],['','Topic 2 — Data','Import Excel data',20,'lab'],['Phase 2 — Project','Capstone','Sales dashboard',180,'project']]); ws['!cols'] = [{wch: 24}, {wch: 24}, {wch: 40}, {wch: 10}, {wch: 10}]; const wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, 'Course'); X.writeFile(wb, 'course-template.xlsx'); } catch { toast(t('t_fail')); } });
+$('ncSave').addEventListener('click', () => { const name = $('ncName').value.trim(); if (!name) { $('ncName').focus(); return toast(t('needName')); }
+  const nid = 'c' + Date.now().toString(36) + rid().slice(0, 3);
+  saveTrack(nid, {name, color: ncColor, s: rowsToS(imp && imp.length ? imp : [{sec: name, top: name, title: lang === 'ar' ? 'أول درس' : 'First lesson', min: 30, kind: 0}])});
+  saveLearner(me, {tracks: [...tracksOf(me), nid]}); confetti($('ncSave')); toast(t('courseMade')); imp = null; $('ncName').value = ''; openEditor(nid); });
+$('edAdd').addEventListener('click', () => { const lst = edRows[edRows.length - 1] || {sec: 'Section 1', top: 'Topic 1'}; edRows.push({sec: lst.sec, top: lst.top, title: '', min: 30, kind: 0}); renderEditor(); const ins = $('edTable').querySelectorAll('input[data-f=title]'); ins[ins.length - 1]?.focus(); });
+$('edClose').addEventListener('click', () => { edId = null; edRows = null; renderCourses(); });
+$('edName').addEventListener('input', () => { $('edT').textContent = $('edName').value; });
+$('edSave').addEventListener('click', () => { if (!edId) return; let sec = '', top = ''; const rows = edRows.filter(r => String(r.title || '').trim()).map(r => { sec = String(r.sec || '').trim() || sec || 'Section'; top = String(r.top || '').trim() || top || 'Topic'; return {sec, top, title: String(r.title).trim(), min: +r.min || 1, kind: +r.kind || 0, id: r.id}; });
+  const old = CT[me][edId]; saveTrack(edId, {name: $('edName').value.trim() || old.name, color: edColor, s: rowsToS(rows), created: old.created}); edRows = sToRows(CT[me][edId]); toast(t('courseSaved')); confetti($('edSave')); renderCourses(); });
+$('edDel').addEventListener('click', () => { if (Date.now() - delArm > 4000){ delArm = Date.now(); return toast(t('confirmDel')); }
+  const id = edId; delete CT[me][id]; edId = null; edRows = null; saveLearner(me, {tracks: tracksOf(me).filter(x => x !== id)});
+  if (db) { write(`learners/${me}/tracks/${id}`, () => db.doc(`learners/${me}/tracks/${id}`).delete()); write(`learners/${me}/done/${id}`, () => db.doc(`learners/${me}/done/${id}`).delete()); } toast(t('courseDel')); render(); });
 $('search').addEventListener('input', e => { q = e.target.value; renderCurr(); });
+$('jq').addEventListener('input', e => { jq = e.target.value; renderJobs(); });
 $('logF').addEventListener('submit', e => { e.preventDefault(); if (!me || !$('lTrack').value) return toast(t('t_noProfile'));
   addSession($('lDate').value || today(), $('lTrack').value, +$('lMin').value || 0, $('lFocus').value, $('lNote').value.trim()); $('lNote').value = ''; toast(t('t_saved')); });
 for (const id of ['jWins','jBlock','jTom']) $(id).addEventListener('input', () => $(id).dataset.dirty = 1);
@@ -655,13 +917,13 @@ $('gF').addEventListener('submit', e => { e.preventDefault();
   document.querySelectorAll('[name=gw]').forEach(x => weights[x.dataset.t2] = +x.value);
   saveLearner(me, {name: $('gName').value.trim() || '—', goal: +$('gDaily').value || 180, weekly: +$('gWeek').value || 18, mult: +$('gMult').value || 2, tracks, targets, weights});
   renderGoals(true); toast(t('t_goals')); });
-$('nF').addEventListener('submit', async e => { e.preventDefault(); const name = $('nName').value.trim(); if (!name) return;
-  const tracks = [...$('nTracks').querySelectorAll('input:checked')].map(x => x.value);
-  if (!authU) return; const id = authU.uid, targets = {};
+$('gPhotoDel').addEventListener('click', () => { if (me) saveLearner(me, {photo: undefined}); });
+$('nF').addEventListener('submit', e => { e.preventDefault(); const name = $('nName').value.trim(); if (!name || !authU) return;
+  const tracks = [...$('nTracks').querySelectorAll('input:checked')].map(x => x.value), targets = {};
   for (const x of TIDS) targets[x] = dstr(addD(new Date(), DEF_T[x] || 180));
-  me = id; made.add(id);
-  saveLearner(id, {name, tracks, goal: 180, weekly: 18, mult: 2, targets, weights: {}, habits: I[lang].hab, created: Date.now(), photo: newPhoto || undefined});
-  newPhoto = null; $('nName').value = ''; toast(t('t_welcome', name)); location.hash = 'today'; });
+  me = authU.uid; made.add(me);
+  saveLearner(me, {name, tracks, goal: 180, weekly: 18, mult: 2, targets, weights: {}, habits: I[lang].hab, created: Date.now(), photo: newPhoto || undefined});
+  newPhoto = null; $('nName').value = ''; toast(t('t_welcome', name)); confetti(); location.hash = 'today'; });
 
 /* ---------- focus timer ---------- */
 function tick(){
@@ -684,6 +946,12 @@ lang = ls.get('lang') || ((navigator.language || '').startsWith('ar') ? 'ar' : '
 $('lDate').value = today(); $('lDate').max = today();
 applyLang(); route(); tick();
 let unsub = [];
+const cheerSeen = new Set();
+function notifyCheer(c){
+  const msg = I[lang][c.msg] ? t(c.msg) : c.msg, from = L(c.from).name || '—';
+  toast(t('t_cheerIn', from, msg)); $('bellBtn').classList.remove('ring'); void $('bellBtn').offsetWidth; $('bellBtn').classList.add('ring');
+  try { if ('Notification' in window && Notification.permission === 'granted' && document.hidden) new Notification(t('brand'), {body: t('t_cheerIn', from, msg), icon: 'icons/icon-192.png'}); } catch {}
+}
 function startData(){
   unsub.forEach(u => u()); unsub = []; S.learners = {}; S.done = {}; S.days = {}; S.cheers = []; S.ready = false; denied = false;
   const to = setTimeout(() => { $('sync').textContent = t('stillConn'); }, 10000);
@@ -692,14 +960,22 @@ function startData(){
     if (subs[lid]) return; subs[lid] = 1;
     unsub.push(db.collection(`learners/${lid}/done`).onSnapshot(s => { const o = {}; for (const d of s.docs) o[d.id] = Object.assign({}, (d.data() || {}).items); S.done[lid] = o; render(); }, e => console.warn(e)));
     unsub.push(db.collection(`learners/${lid}/days`).onSnapshot(s => { const o = {}; for (const d of s.docs) o[d.id] = d.data(); S.days[lid] = o; render(); }, e => console.warn(e)));
+    unsub.push(db.collection(`learners/${lid}/tracks`).onSnapshot(s => { const o = {}; for (const d of s.docs) { const v = d.data(); if (v && v.s) o[d.id] = flatten(JSON.parse(JSON.stringify(v)), true); } CT[lid] = o; render(); }, e => console.warn(e)));
   };
   unsub.push(db.collection('learners').onSnapshot(s => {
-    clearTimeout(to); $('sync').textContent = s.metadata.fromCache ? t('syncing') : t('synced');
+    clearTimeout(to); $('sync').textContent = s.metadata.fromCache ? t('syncing') : (S.cheersErr ? '⚠ ' : '') + t('synced');
     const o = {}; for (const d of s.docs) { o[d.id] = d.data(); follow(d.id); }
     for (const id of made) if (!o[id] && S.learners[id]) o[id] = S.learners[id];
     S.learners = o; if (!s.metadata.fromCache) S.ready = true; render();
   }, e => { clearTimeout(to); if (e && /permission/i.test(e.code || '')) { denied = true; be.signOut(true); } $('sync').textContent = t('noConn'); S.ready = true; render(); }));
-  unsub.push(db.collection('cheers').orderBy('at', 'desc').limit(60).onSnapshot(s => { S.cheers = s.docs.map(d => d.data()); render(); }, () => {}));
+  // all cheers, newest kept client-side (no server ordering needed)
+  let firstCheers = true;
+  unsub.push(db.collection('cheers').onSnapshot(s => {
+    const list = s.docs.map(d => d.data()).filter(c => c && c.from && c.to && c.at).sort((a, b) => b.at - a.at).slice(0, 200);
+    if (!firstCheers) for (const c of list) if (c.to === me && !cheerSeen.has(c.at + c.from)) notifyCheer(c);
+    for (const c of list) cheerSeen.add(c.at + c.from);
+    firstCheers = false; S.cheersErr = false; S.cheers = list; render();
+  }, e => { console.warn('cheers', e); S.cheersErr = true; $('sync').textContent = '⚠ ' + (e?.code || 'cheers'); }));
 }
 function connect(b){
   be = b; db = b.db;
