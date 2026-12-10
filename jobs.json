@@ -1,21 +1,33 @@
 {
-"updated": "2026-12-10T12:23:32Z",
+"updated": "2026-12-10T12:24:40Z",
 "sources": {
 "jobicy": 29,
-"remotive": 6,
-"arbeitnow": 121
+"remotive": 1,
+"arbeitnow": 81
 },
 "jobs": [
 {
-"id": "69a44bbc22866e",
-"title": "Ausbildung zum Fachinformatiker für Systemintegration (m/w/d)",
-"company": "think about IT GmbH",
-"location": "Krefeld",
+"id": "0985f23e31f807",
+"title": "Fachinformatiker für Systemintegration (m/w/d) KI-gestützte Healthcare-Lösungen",
+"company": "DOCMAiTE",
+"location": "Oldenburg",
 "remote": false,
-"url": "https://www.arbeitnow.com/jobs/companies/think-about-it-gmbh/ausbildung-zum-fachinformatiker-fur-systemintegration-krefeld-24938",
-"posted": "2026-12-10T11:00:46Z",
+"url": "https://www.arbeitnow.com/jobs/companies/docmaite/fachinformatiker-fur-systemintegration-ki-gestutzte-healthcare-losungen-oldenburg-58967",
+"posted": "2026-12-10T11:47:30Z",
 "source": "Arbeitnow",
-"track": "net",
+"track": "ai",
+"first": "2026-12-10"
+},
+{
+"id": "33e6b75ad72040",
+"title": "Product Manager KI für Steuerkanzleien (all genders) - 100% Homeoffice",
+"company": "fino data services GmbH",
+"location": "Berlin",
+"remote": true,
+"url": "https://www.arbeitnow.com/jobs/companies/fino-data-services-gmbh/product-manager-ki-fur-steuerkanzleien-all-genders-100-homeoffice-berlin-342800",
+"posted": "2026-12-10T11:00:47Z",
+"source": "Arbeitnow",
+"track": "ai",
 "first": "2026-12-10"
 },
 {
@@ -27,7 +39,7 @@
 "url": "https://www.arbeitnow.com/jobs/companies/zukunft-klimasozial-zks-ggmbh/datenanalystin-fur-verteilungsanalysen-und-haushaltspolitik-berlin-312393",
 "posted": "2026-12-10T11:00:45Z",
 "source": "Arbeitnow",
-"track": "ai",
+"track": "da",
 "first": "2026-12-10"
 },
 {
@@ -55,42 +67,6 @@
 "first": "2026-12-10"
 },
 {
-"id": "6cbd6e93e5c6ea",
-"title": "Automatiker / Elektroniker / Elektrotechniker",
-"company": "Jarusel Consulting GmbH",
-"location": "St. Gallen",
-"remote": false,
-"url": "https://www.arbeitnow.ch/jobs/companies/jarusel-consulting-gmbh/automatiker-elektroniker-elektrotechniker-st-gallen-271857",
-"posted": "2026-12-10T10:30:58Z",
-"source": "Arbeitnow",
-"track": "ai",
-"first": "2026-12-10"
-},
-{
-"id": "1889429989e099",
-"title": "SPS-Softwareentwickler (m/w/d) Rockwell Automation",
-"company": "cigus GmbH",
-"location": "Crailsheim",
-"remote": false,
-"url": "https://www.arbeitnow.com/jobs/companies/cigus-gmbh/sps-softwareentwickler-rockwell-automation-crailsheim-146863",
-"posted": "2026-12-10T10:20:10Z",
-"source": "Arbeitnow",
-"track": "ai",
-"first": "2026-12-10"
-},
-{
-"id": "c459c4250af687",
-"title": "AI Architect",
-"company": "Coopers Group AG",
-"location": "Zürich",
-"remote": false,
-"url": "https://www.arbeitnow.ch/jobs/companies/coopers-group-ag/ai-architect-zurich-415824",
-"posted": "2026-12-10T10:00:51Z",
-"source": "Arbeitnow",
-"track": "ai",
-"first": "2026-12-10"
-},
-{
 "id": "42b4068854f212",
 "title": "Senior Data Analyst - Product Analytics (m/f/d)",
 "company": "autoscout24",
@@ -103,36 +79,12 @@
 "first": "2026-12-10"
 },
 {
-"id": "acd62b6500fe10",
-"title": "Senior Data Analyst - Product Analytics (m/f/d)",
-"company": "autoscout24",
-"location": "Germany",
-"remote": false,
-"url": "https://www.arbeitnow.com/jobs/companies/autoscout24/senior-data-analyst-product-analytics-297968",
-"posted": "2026-12-10T09:55:20Z",
-"source": "Arbeitnow",
-"track": "da",
-"first": "2026-12-10"
-},
-{
 "id": "634eb748902089",
 "title": "Senior IT-Systemintegrator No-Code / Low-Code (m/w/d) – (Zapier, Make.com, n8n, AirTable etc.)",
 "company": "Cordes Consulting GmbH",
 "location": "Hamburg, Hamburg, Deutschland",
 "remote": false,
 "url": "https://www.arbeitnow.com/jobs/companies/cordes-consulting-gmbh/senior-it-systemintegrator-no-code-low-code-zapier-makecom-n8n-airtable-etc-hamburg-414088",
-"posted": "2026-12-10T09:31:36Z",
-"source": "Arbeitnow",
-"track": "ai",
-"first": "2026-12-10"
-},
-{
-"id": "6ee77f685785be",
-"title": "Senior IT-Systemintegrator No-Code / Low-Code (m/w/d) – (Zapier, Make.com, n8n, AirTable etc.)",
-"company": "Cordes Consulting GmbH",
-"location": "Hamburg, Hamburg, Deutschland",
-"remote": false,
-"url": "https://www.arbeitnow.com/jobs/companies/cordes-consulting-gmbh/senior-it-systemintegrator-no-code-low-code-zapier-makecom-n8n-airtable-etc-hamburg-487859",
 "posted": "2026-12-10T09:31:36Z",
 "source": "Arbeitnow",
 "track": "ai",
@@ -163,18 +115,6 @@
 "first": "2026-12-10"
 },
 {
-"id": "c316a83263ae06",
-"title": "Consultant mit Sparkassen Background (m/w/d)",
-"company": "ANGEHEUERT GmbH Personalberatung",
-"location": "Berlin",
-"remote": true,
-"url": "https://www.arbeitnow.com/jobs/companies/angeheuert-gmbh-personalberatung/consultant-mit-sparkassen-background-berlin-169983",
-"posted": "2026-12-10T09:30:56Z",
-"source": "Arbeitnow",
-"track": "de",
-"first": "2026-12-10"
-},
-{
 "id": "f2d16e5182041d",
 "title": "Senior Perception & Targeting Engineer — Computer Vision / Edge AI",
 "company": "Promethion Industries",
@@ -184,18 +124,6 @@
 "posted": "2026-12-10T09:00:53Z",
 "source": "Arbeitnow",
 "track": "ai",
-"first": "2026-12-10"
-},
-{
-"id": "9399fd046a595e",
-"title": "System Engineer (m/w/d)",
-"company": "group24 AG",
-"location": "Hamburg",
-"remote": false,
-"url": "https://www.arbeitnow.com/jobs/companies/group24-ag/system-engineer-hamburg-179855",
-"posted": "2026-12-10T08:00:46Z",
-"source": "Arbeitnow",
-"track": "net",
 "first": "2026-12-10"
 },
 {
@@ -267,18 +195,6 @@
 "url": "https://www.arbeitnow.nl/jobs/companies/tomtom/machine-learning-applied-scientist-adas-online-amsterdam-the-netherlands-298072",
 "posted": "2026-12-10T03:26:53Z",
 "source": "Arbeitnow",
-"track": "ai",
-"first": "2026-12-10"
-},
-{
-"id": "a8e18de78ac2eb",
-"title": "Staff Product Manager, Marketing Automation - CANADA",
-"company": "Luxury Presence",
-"location": "Remote · Canada",
-"remote": true,
-"url": "https://jobicy.com/jobs/159849-staff-product-manager-marketing-automation-canada",
-"posted": "2026-12-10T03:14:24Z",
-"source": "Jobicy",
 "track": "ai",
 "first": "2026-12-10"
 },
@@ -427,18 +343,6 @@
 "first": "2026-12-10"
 },
 {
-"id": "a1dc21a0ca9de9",
-"title": "Data Scientist, Revenue",
-"company": "Vinteden",
-"location": "Berlin",
-"remote": false,
-"url": "https://www.arbeitnow.com/jobs/companies/vinteden/data-scientist-revenue-berlin-459235",
-"posted": "2026-12-10T00:55:23Z",
-"source": "Arbeitnow",
-"track": "ai",
-"first": "2026-12-10"
-},
-{
 "id": "7dfc1ef779bf93",
 "title": "Senior Research Data Scientist",
 "company": "Roku",
@@ -484,18 +388,6 @@
 "posted": "2026-12-10T00:31:33Z",
 "source": "Arbeitnow",
 "track": "de",
-"first": "2026-12-10"
-},
-{
-"id": "7d0ee7eadcc8c9",
-"title": "Biomechanics & AI Scientist",
-"company": "Kinaxion AG",
-"location": "Zürich",
-"remote": false,
-"url": "https://www.arbeitnow.ch/jobs/companies/kinaxion-ag/biomechanics-ai-scientist-zurich-245183",
-"posted": "2026-12-09T23:00:42Z",
-"source": "Arbeitnow",
-"track": "ai",
 "first": "2026-12-10"
 },
 {
@@ -547,18 +439,6 @@
 "first": "2026-12-10"
 },
 {
-"id": "b9df3d3c95c0dc",
-"title": "Systems & IT Engineer DevOps (w/m/d) 100%",
-"company": "Papers AG",
-"location": "Zug",
-"remote": false,
-"url": "https://www.arbeitnow.ch/jobs/companies/papers-ag/systems-it-engineer-100-zug-481346",
-"posted": "2026-12-09T21:17:37Z",
-"source": "Arbeitnow",
-"track": "net",
-"first": "2026-12-10"
-},
-{
 "id": "2cc70c7396a3b6",
 "title": "Senior Data Scientist – Multimodal Clinical Data & Modeling (m/f/d)",
 "company": "AIPTO TechBio",
@@ -571,18 +451,6 @@
 "first": "2026-12-10"
 },
 {
-"id": "1f8db28dabca26",
-"title": "Engineer, Audio Data & Evaluation",
-"company": "ai-coustics",
-"location": "Berlin",
-"remote": false,
-"url": "https://www.arbeitnow.com/jobs/companies/ai-coustics/engineer-audio-data-evaluation-berlin-166720",
-"posted": "2026-12-09T20:17:32Z",
-"source": "Arbeitnow",
-"track": "de",
-"first": "2026-12-10"
-},
-{
 "id": "303f2a55f3fc55",
 "title": "AI/ML Engineer - Product Info & Content (f/m/d)",
 "company": "Decathlontechnology",
@@ -592,6 +460,18 @@
 "posted": "2026-12-09T18:55:30Z",
 "source": "Arbeitnow",
 "track": "ai",
+"first": "2026-12-10"
+},
+{
+"id": "4cfc5e7a722ab8",
+"title": "Network Architect",
+"company": "Firmus",
+"location": "Sydney, Australia",
+"remote": false,
+"url": "https://www.arbeitnow.co.uk/jobs/companies/firmus/network-architect-sydney-australia-161558",
+"posted": "2026-12-09T18:55:27Z",
+"source": "Arbeitnow",
+"track": "net",
 "first": "2026-12-10"
 },
 {
@@ -643,18 +523,6 @@
 "first": "2026-12-10"
 },
 {
-"id": "8bc8fe52a22a93",
-"title": "Senior Engineer, Audio World Simulation",
-"company": "ai-coustics",
-"location": "Berlin",
-"remote": false,
-"url": "https://www.arbeitnow.com/jobs/companies/ai-coustics/senior-engineer-audio-world-simulation-berlin-230675",
-"posted": "2026-12-09T17:30:48Z",
-"source": "Arbeitnow",
-"track": "ai",
-"first": "2026-12-10"
-},
-{
 "id": "e9a97f743b4601",
 "title": "IT-Administrator:in / Programmierer:in",
 "company": "KUHN GmbH",
@@ -676,66 +544,6 @@
 "posted": "2026-12-09T16:20:09Z",
 "source": "Arbeitnow",
 "track": "de",
-"first": "2026-12-10"
-},
-{
-"id": "75338fe1d5287f",
-"title": "IT-Systemelektroniker (m/w/d)",
-"company": "think about IT GmbH",
-"location": "Bochum",
-"remote": false,
-"url": "https://www.arbeitnow.com/jobs/companies/think-about-it-gmbh/it-systemelektroniker-bochum-359972",
-"posted": "2026-12-09T16:00:59Z",
-"source": "Arbeitnow",
-"track": "net",
-"first": "2026-12-10"
-},
-{
-"id": "fb391f51ac9688",
-"title": "IT-System Engineer (m/w/d)",
-"company": "think about IT GmbH",
-"location": "Bochum",
-"remote": false,
-"url": "https://www.arbeitnow.com/jobs/companies/think-about-it-gmbh/it-system-engineer-bochum-199879",
-"posted": "2026-12-09T16:00:58Z",
-"source": "Arbeitnow",
-"track": "net",
-"first": "2026-12-10"
-},
-{
-"id": "f224d7101a2486",
-"title": "Senior IT Administrator (m/w/d)",
-"company": "think about IT GmbH",
-"location": "Bochum",
-"remote": false,
-"url": "https://www.arbeitnow.com/jobs/companies/think-about-it-gmbh/senior-it-administrator-bochum-97412",
-"posted": "2026-12-09T16:00:58Z",
-"source": "Arbeitnow",
-"track": "net",
-"first": "2026-12-10"
-},
-{
-"id": "c6fe9348ad6181",
-"title": "Senior Microsoft AI & Copilot Engineer (m/w/d)",
-"company": "think about IT GmbH",
-"location": "Nuremberg",
-"remote": false,
-"url": "https://www.arbeitnow.com/jobs/companies/think-about-it-gmbh/senior-microsoft-ai-copilot-engineer-nuremberg-311607",
-"posted": "2026-12-09T16:00:58Z",
-"source": "Arbeitnow",
-"track": "ai",
-"first": "2026-12-10"
-},
-{
-"id": "fee4ccf312fb6a",
-"title": "Senior Azure Cloud Platform Architect (m/w/d)",
-"company": "think about IT GmbH",
-"location": "Nuremberg",
-"remote": false,
-"url": "https://www.arbeitnow.com/jobs/companies/think-about-it-gmbh/senior-azure-cloud-platform-architect-nuremberg-229432",
-"posted": "2026-12-09T16:00:58Z",
-"source": "Arbeitnow",
-"track": "net",
 "first": "2026-12-10"
 },
 {
@@ -823,30 +631,6 @@
 "first": "2026-12-10"
 },
 {
-"id": "233ad3a7ad131c",
-"title": "Finance AI & Automation Analyst",
-"company": "bunq",
-"location": "Amsterdam, Noord-Holland, Netherlands",
-"remote": false,
-"url": "https://www.arbeitnow.nl/jobs/companies/bunq/finance-ai-automation-analyst-amsterdam-389536",
-"posted": "2026-12-09T15:31:26Z",
-"source": "Arbeitnow",
-"track": "ai",
-"first": "2026-12-10"
-},
-{
-"id": "65f51bbaedbe81",
-"title": "Data Engineering Manager",
-"company": "All Your BI",
-"location": "Remote job",
-"remote": true,
-"url": "https://www.arbeitnow.nl/jobs/companies/all-your-bi/remote-data-engineering-manager-rotterdam-130261",
-"posted": "2026-12-09T15:31:26Z",
-"source": "Arbeitnow",
-"track": "de",
-"first": "2026-12-10"
-},
-{
 "id": "34f6caaf9b90d4",
 "title": "Full-Stack AI Developer (m/w/d)",
 "company": "SCAILE TECHNOLOGIES GmbH",
@@ -854,78 +638,6 @@
 "remote": false,
 "url": "https://www.arbeitnow.com/jobs/companies/scaile-technologies-gmbh/full-stack-ai-developer-munich-66170",
 "posted": "2026-12-09T15:30:59Z",
-"source": "Arbeitnow",
-"track": "ai",
-"first": "2026-12-10"
-},
-{
-"id": "7300be1b03af37",
-"title": "Stage – Ingénieur vision par ordinateur et imagerie médicale (H/F)",
-"company": "Quantificare - Quartier Latin",
-"location": "Biot",
-"remote": false,
-"url": "https://www.arbeitnow.fr/jobs/companies/quantificare-quartier-latin/stage-ingenieur-vision-par-ordinateur-et-imagerie-medicale-h-f-biot-497531",
-"posted": "2026-12-09T14:30:58Z",
-"source": "Arbeitnow",
-"track": "ai",
-"first": "2026-12-10"
-},
-{
-"id": "0ad76443cd29ff",
-"title": "AI System Integrator (m/w/d)",
-"company": "Cyrus Digital GmbH",
-"location": "Munich",
-"remote": false,
-"url": "https://www.arbeitnow.com/jobs/companies/cyrus-digital-gmbh/ai-system-integrator-munich-51912",
-"posted": "2026-12-09T14:30:58Z",
-"source": "Arbeitnow",
-"track": "ai",
-"first": "2026-12-10"
-},
-{
-"id": "c51e4a900b4e99",
-"title": "AI Entwickler (m/w/d)",
-"company": "Cyrus Digital GmbH",
-"location": "Munich",
-"remote": false,
-"url": "https://www.arbeitnow.com/jobs/companies/cyrus-digital-gmbh/ai-entwickler-munich-380287",
-"posted": "2026-12-09T14:30:57Z",
-"source": "Arbeitnow",
-"track": "ai",
-"first": "2026-12-10"
-},
-{
-"id": "f884fbd80a4a85",
-"title": "AI Operations Manager (m/w/d)",
-"company": "Cyrus Digital GmbH",
-"location": "Munich",
-"remote": false,
-"url": "https://www.arbeitnow.com/jobs/companies/cyrus-digital-gmbh/ai-operations-manager-munich-152250",
-"posted": "2026-12-09T14:30:57Z",
-"source": "Arbeitnow",
-"track": "ai",
-"first": "2026-12-10"
-},
-{
-"id": "7c896a593d4ab6",
-"title": "AI Manager (m/w/d)",
-"company": "Cyrus Digital GmbH",
-"location": "Munich",
-"remote": false,
-"url": "https://www.arbeitnow.com/jobs/companies/cyrus-digital-gmbh/ai-manager-munich-267335",
-"posted": "2026-12-09T14:30:57Z",
-"source": "Arbeitnow",
-"track": "ai",
-"first": "2026-12-10"
-},
-{
-"id": "97f78e82b0de08",
-"title": "AI Software Engineer (m/w/d)",
-"company": "Cyrus Digital GmbH",
-"location": "Munich",
-"remote": false,
-"url": "https://www.arbeitnow.com/jobs/companies/cyrus-digital-gmbh/ai-software-engineer-munich-192565",
-"posted": "2026-12-09T14:30:57Z",
 "source": "Arbeitnow",
 "track": "ai",
 "first": "2026-12-10"
@@ -973,18 +685,6 @@
 "location": "Bern, Berne, Switzerland",
 "remote": false,
 "url": "https://www.arbeitnow.ch/jobs/companies/swisspeak-partners-gmbh/senior-infrastructure-engineer-bern-255146",
-"posted": "2026-12-09T12:51:43Z",
-"source": "Arbeitnow",
-"track": "net",
-"first": "2026-12-10"
-},
-{
-"id": "d6c6a1576b4b49",
-"title": "Senior Network Engineer",
-"company": "SwissPeak Partners GmbH",
-"location": "Luzern, Luzern, Switzerland",
-"remote": false,
-"url": "https://www.arbeitnow.ch/jobs/companies/swisspeak-partners-gmbh/senior-network-engineer-luzern-227965",
 "posted": "2026-12-09T12:51:43Z",
 "source": "Arbeitnow",
 "track": "net",
@@ -1075,6 +775,18 @@
 "first": "2026-12-10"
 },
 {
+"id": "cb2e6d5c6f2979",
+"title": "BI Frontend Developer",
+"company": "Lingaro",
+"location": "Remote · Mexico",
+"remote": true,
+"url": "https://jobicy.com/jobs/168199-bi-frontend-developer",
+"posted": "2026-12-09T11:26:47Z",
+"source": "Jobicy",
+"track": "da",
+"first": "2026-12-10"
+},
+{
 "id": "f95d910aa3ef12",
 "title": "DevOps Engineer Java/Kafka",
 "company": "Coopers Group AG",
@@ -1087,145 +799,25 @@
 "first": "2026-12-10"
 },
 {
-"id": "e1dc9245aa23a4",
-"title": "Teamleiter Engineering 100 %",
-"company": "UPGREAT AG",
-"location": "Fehraltorf",
+"id": "02d4ff3c4dfd32",
+"title": "IT-Systemadministrator (mIwId)",
+"company": "LeySelect GmbH",
+"location": "Frankfurt am Main",
 "remote": false,
-"url": "https://www.arbeitnow.ch/jobs/companies/upgreat-ag/teamleiter-engineering-100-fehraltorf-48922",
-"posted": "2026-12-09T11:01:53Z",
+"url": "https://www.arbeitnow.com/jobs/companies/leyselect-gmbh/it-systemadministrator-miwid-frankfurt-am-main-44908",
+"posted": "2026-12-09T10:31:31Z",
 "source": "Arbeitnow",
 "track": "net",
 "first": "2026-12-10"
 },
 {
-"id": "12ac4d4d995a00",
-"title": "Netzwerktechniker L1 (m/w/d) Onsite",
-"company": "ganss personal GmbH",
-"location": "Germersheim",
-"remote": false,
-"url": "https://www.arbeitnow.com/jobs/companies/ganss-personal-gmbh/netzwerktechniker-l1-onsite-germersheim-28024",
-"posted": "2026-12-09T10:31:32Z",
-"source": "Arbeitnow",
-"track": "net",
-"first": "2026-12-10"
-},
-{
-"id": "d79d55d0bee739",
-"title": "Netzwerktechniker L1 (m/w/d) Onsite",
-"company": "ganss personal GmbH",
+"id": "b8b7a926c378a8",
+"title": "SEO & GEO Manager (m/w/d) I AI Search & KI-Sichtbarkeit - 100 % remote",
+"company": "Leadeffect GmbH",
 "location": "Hamburg",
-"remote": false,
-"url": "https://www.arbeitnow.com/jobs/companies/ganss-personal-gmbh/netzwerktechniker-l1-onsite-hamburg-219081",
-"posted": "2026-12-09T10:31:32Z",
-"source": "Arbeitnow",
-"track": "net",
-"first": "2026-12-10"
-},
-{
-"id": "a30b2b5f8b4361",
-"title": "Netzwerktechniker L1 (m/w/d) Onsite",
-"company": "ganss personal GmbH",
-"location": "Düsseldorf",
-"remote": false,
-"url": "https://www.arbeitnow.com/jobs/companies/ganss-personal-gmbh/netzwerktechniker-l1-onsite-dusseldorf-139184",
-"posted": "2026-12-09T10:31:32Z",
-"source": "Arbeitnow",
-"track": "net",
-"first": "2026-12-10"
-},
-{
-"id": "119d216aba1ea1",
-"title": "Netzwerktechniker L1 (m/w/d) Onsite",
-"company": "ganss personal GmbH",
-"location": "Berlin",
-"remote": false,
-"url": "https://www.arbeitnow.com/jobs/companies/ganss-personal-gmbh/netzwerktechniker-l1-onsite-berlin-335432",
-"posted": "2026-12-09T10:31:31Z",
-"source": "Arbeitnow",
-"track": "net",
-"first": "2026-12-10"
-},
-{
-"id": "862fb7ced5c055",
-"title": "Netzwerktechniker L1 (m/w/d) Onsite",
-"company": "ganss personal GmbH",
-"location": "Rastatt",
-"remote": false,
-"url": "https://www.arbeitnow.com/jobs/companies/ganss-personal-gmbh/netzwerktechniker-l1-onsite-rastatt-413302",
-"posted": "2026-12-09T10:31:31Z",
-"source": "Arbeitnow",
-"track": "net",
-"first": "2026-12-10"
-},
-{
-"id": "99a507b6ba0374",
-"title": "Netzwerktechniker L1 (m/w/d) Onsite",
-"company": "ganss personal GmbH",
-"location": "Bremen",
-"remote": false,
-"url": "https://www.arbeitnow.com/jobs/companies/ganss-personal-gmbh/netzwerktechniker-l1-onsite-bremen-356361",
-"posted": "2026-12-09T10:31:31Z",
-"source": "Arbeitnow",
-"track": "net",
-"first": "2026-12-10"
-},
-{
-"id": "9cbb2a806c99d0",
-"title": "Forward Deployed Engineer (AI, Machine Vision) – Senior",
-"company": "Enao Vision GmbH",
-"location": "Berlin",
-"remote": false,
-"url": "https://www.arbeitnow.com/jobs/companies/enao-vision-gmbh/forward-deployed-engineer-ai-machine-vision-senior-berlin-187919",
-"posted": "2026-12-09T10:31:31Z",
-"source": "Arbeitnow",
-"track": "ai",
-"first": "2026-12-10"
-},
-{
-"id": "406941c190b935",
-"title": "Netzwerktechniker L1 (m/w/d) Onsite",
-"company": "ganss personal GmbH",
-"location": "Sindelfingen",
-"remote": false,
-"url": "https://www.arbeitnow.com/jobs/companies/ganss-personal-gmbh/netzwerktechniker-l1-onsite-sindelfingen-398727",
-"posted": "2026-12-09T10:31:31Z",
-"source": "Arbeitnow",
-"track": "net",
-"first": "2026-12-10"
-},
-{
-"id": "68a4def670d7d2",
-"title": "Netzwerktechniker L1 (m/w/d) Onsite",
-"company": "ganss personal GmbH",
-"location": "Esslingen",
-"remote": false,
-"url": "https://www.arbeitnow.com/jobs/companies/ganss-personal-gmbh/netzwerktechniker-l1-onsite-esslingen-8127",
-"posted": "2026-12-09T10:31:30Z",
-"source": "Arbeitnow",
-"track": "net",
-"first": "2026-12-10"
-},
-{
-"id": "ea00c9b71f5f69",
-"title": "Netzwerktechniker L1 (m/w/d) Onsite",
-"company": "ganss personal GmbH",
-"location": "Stuttgart",
-"remote": false,
-"url": "https://www.arbeitnow.com/jobs/companies/ganss-personal-gmbh/netzwerktechniker-l1-onsite-stuttgart-151214",
-"posted": "2026-12-09T10:31:30Z",
-"source": "Arbeitnow",
-"track": "net",
-"first": "2026-12-10"
-},
-{
-"id": "a19d776ba90ec3",
-"title": "Senior IT Systems Engineer (m/w/d) – Microsoft 365, Endpoint Security & Automation",
-"company": "Raya Diagnostics GmbH",
-"location": "Berlin",
 "remote": true,
-"url": "https://www.arbeitnow.com/jobs/companies/raya-diagnostics-gmbh/senior-it-systems-engineer-microsoft-365-endpoint-security-automation-berlin-264361",
-"posted": "2026-12-09T10:31:30Z",
+"url": "https://www.arbeitnow.com/jobs/companies/leadeffect-gmbh/seo-geo-manager-i-ai-search-ki-sichtbarkeit-100-remote-hamburg-391236",
+"posted": "2026-12-09T10:01:25Z",
 "source": "Arbeitnow",
 "track": "ai",
 "first": "2026-12-10"
@@ -1267,13 +859,13 @@
 "first": "2026-12-10"
 },
 {
-"id": "7a206e80ae7ff7",
-"title": "Internship: Lab automation for test and measurement",
-"company": "Swiss Photonic Integration Center (Swiss PIC)",
-"location": "Villigen",
+"id": "d4e90e286c5a14",
+"title": "Technischer Senior Projektleiter für KI & Automatisierung (m/w/d)",
+"company": "sandan AI",
+"location": "Berlin",
 "remote": false,
-"url": "https://www.arbeitnow.ch/jobs/companies/swiss-photonic-integration-center-swiss-pic/internship-lab-automation-for-test-and-measurement-villigen-465626",
-"posted": "2026-12-09T09:01:08Z",
+"url": "https://www.arbeitnow.com/jobs/companies/sandan-ai/technischer-senior-projektleiter-fur-ki-automatisierung-berlin-248597",
+"posted": "2026-12-09T09:31:08Z",
 "source": "Arbeitnow",
 "track": "ai",
 "first": "2026-12-10"
@@ -1471,18 +1063,6 @@
 "first": "2026-12-10"
 },
 {
-"id": "7ca43d33c211ad",
-"title": "Afstudeeropdracht HBO – Digitale Bouwplaats & AI",
-"company": "RECO",
-"location": "Koudekerk aan den Rijn",
-"remote": false,
-"url": "https://www.arbeitnow.nl/jobs/companies/reco/afstudeeropdracht-hbo-digitale-bouwplaats-ai-koudekerk-aan-den-rijn-397779",
-"posted": "2026-12-08T13:00:54Z",
-"source": "Arbeitnow",
-"track": "ai",
-"first": "2026-12-10"
-},
-{
 "id": "fbb80555a66f1c",
 "title": "Data Engineer",
 "company": "Univé",
@@ -1495,36 +1075,12 @@
 "first": "2026-12-10"
 },
 {
-"id": "6ed8dcac0f790e",
-"title": "Data Engineer",
-"company": "Univé",
-"location": "Heerenveen, Friesland, Nederland",
-"remote": false,
-"url": "https://www.arbeitnow.nl/jobs/companies/unive/data-engineer-heerenveen-390888",
-"posted": "2026-12-08T12:31:47Z",
-"source": "Arbeitnow",
-"track": "de",
-"first": "2026-12-10"
-},
-{
 "id": "d79991a0f636c3",
 "title": "Staff AI Engineer",
 "company": "Visium",
 "location": "Zürich, Switzerland",
 "remote": false,
 "url": "https://www.arbeitnow.ch/jobs/companies/visium/staff-ai-engineer-zurich-297988",
-"posted": "2026-12-08T12:20:04Z",
-"source": "Arbeitnow",
-"track": "ai",
-"first": "2026-12-10"
-},
-{
-"id": "c7a45cf908b5af",
-"title": "Staff AI Engineer",
-"company": "Visium",
-"location": "Lausanne, Switzerland",
-"remote": false,
-"url": "https://www.arbeitnow.ch/jobs/companies/visium/staff-ai-engineer-lausanne-452486",
 "posted": "2026-12-08T12:20:04Z",
 "source": "Arbeitnow",
 "track": "ai",
@@ -1555,18 +1111,6 @@
 "first": "2026-12-10"
 },
 {
-"id": "0c20c4894030c4",
-"title": "Afstuderen Artificial Intelligence: Ontwikkel de AI-generator voor Account Business Reviews",
-"company": "Voortman Steel Machinery",
-"location": "Rijssen, Overijssel, Nederland",
-"remote": false,
-"url": "https://www.arbeitnow.nl/jobs/companies/voortman-steel-machinery/afstuderen-artificial-intelligence-ontwikkel-de-ai-generator-voor-account-business-reviews-rijssen-214681",
-"posted": "2026-12-08T09:31:14Z",
-"source": "Arbeitnow",
-"track": "ai",
-"first": "2026-12-10"
-},
-{
 "id": "4a812fc1e39db0",
 "title": "Senior Data Engineer - GCP Cloud & Data Platform",
 "company": "Wypoon",
@@ -1585,18 +1129,6 @@
 "location": "Amsterdam",
 "remote": false,
 "url": "https://www.arbeitnow.nl/jobs/companies/wypoon/machine-learning-engineer-cloud-mlops-genai-relocation-provided-amsterdam-126520",
-"posted": "2026-12-08T03:08:41Z",
-"source": "Arbeitnow",
-"track": "ai",
-"first": "2026-12-10"
-},
-{
-"id": "acc92d1344ec21",
-"title": "AI Security Engineer – Azure & GCP (Relocation Provided)",
-"company": "Wypoon",
-"location": "Amsterdam",
-"remote": false,
-"url": "https://www.arbeitnow.nl/jobs/companies/wypoon/ai-security-engineer-azure-gcp-relocation-provided-amsterdam-132029",
 "posted": "2026-12-08T03:08:41Z",
 "source": "Arbeitnow",
 "track": "ai",
@@ -1675,30 +1207,6 @@
 "first": "2026-12-10"
 },
 {
-"id": "66df6fedb4413b",
-"title": "Data Engineer (Zurich or Lausanne, Switzerland)",
-"company": "Unit8",
-"location": "Zürich, Switzerland",
-"remote": false,
-"url": "https://www.arbeitnow.ch/jobs/companies/unit8/data-engineer-zurich-or-lausanne-switzerland-zurich-417999",
-"posted": "2026-12-08T00:20:18Z",
-"source": "Arbeitnow",
-"track": "de",
-"first": "2026-12-10"
-},
-{
-"id": "d40356344b893c",
-"title": "C005618 Integration Security Engineer (NS) - FRI 18 Dec",
-"company": "Emw",
-"location": "The Hague, Netherlands",
-"remote": false,
-"url": "https://www.arbeitnow.nl/jobs/companies/emw/c005618-integration-security-engineer-ns-fri-18-dec-the-hague-415394",
-"posted": "2026-12-07T22:20:12Z",
-"source": "Arbeitnow",
-"track": "net",
-"first": "2026-12-10"
-},
-{
 "id": "b173d4168eb7f3",
 "title": "Senior IT Architekt (m/w/d) - GenAI & Agentic AI (Ref.Nr.: 48496)",
 "company": "Wavestone Germany AG",
@@ -1708,42 +1216,6 @@
 "posted": "2026-12-07T16:30:44Z",
 "source": "Arbeitnow",
 "track": "ai",
-"first": "2026-12-10"
-},
-{
-"id": "f1e041a07793a8",
-"title": "System Owner Applikationsbetrieb",
-"company": "Coopers Group AG",
-"location": "Zürich",
-"remote": false,
-"url": "https://www.arbeitnow.ch/jobs/companies/coopers-group-ag/system-owner-applikationsbetrieb-zurich-2532",
-"posted": "2026-12-07T14:31:06Z",
-"source": "Arbeitnow",
-"track": "net",
-"first": "2026-12-10"
-},
-{
-"id": "001d2a115950c3",
-"title": "Senior DevOps Engineer (m/w/d) - Java / Kotlin / Grafana (Ref.Nr.: 48490)",
-"company": "Wavestone Germany AG",
-"location": "Zürich",
-"remote": false,
-"url": "https://www.arbeitnow.ch/jobs/companies/wavestone-germany-ag/senior-devops-engineer-java-kotlin-grafana-refnr-48490-zurich-172189",
-"posted": "2026-12-07T10:00:50Z",
-"source": "Arbeitnow",
-"track": "net",
-"first": "2026-12-10"
-},
-{
-"id": "626a4d76de01e8",
-"title": "Expert IBM MQ Engineer / DevOps Engineer (m/w/d) (Ref.Nr.: 48489)",
-"company": "Wavestone Germany AG",
-"location": "Zürich",
-"remote": false,
-"url": "https://www.arbeitnow.ch/jobs/companies/wavestone-germany-ag/expert-ibm-mq-engineer-devops-engineer-refnr-48489-zurich-30036",
-"posted": "2026-12-07T10:00:50Z",
-"source": "Arbeitnow",
-"track": "net",
 "first": "2026-12-10"
 },
 {
@@ -1759,102 +1231,6 @@
 "first": "2026-12-10"
 },
 {
-"id": "429398004a94f3",
-"title": "AI Applied Engineer",
-"company": "Artefactlinkedin",
-"location": "Lausanne, Vaud",
-"remote": false,
-"url": "https://www.arbeitnow.ch/jobs/companies/artefactlinkedin/ai-applied-engineer-lausanne-vaud-16173",
-"posted": "2026-12-07T09:55:15Z",
-"source": "Arbeitnow",
-"track": "ai",
-"first": "2026-12-10"
-},
-{
-"id": "bdb7935502c4c3",
-"title": "Expert DevOps Engineer – IBM MQ",
-"company": "PROSTAFF Schweiz GmbH",
-"location": "Zürich",
-"remote": false,
-"url": "https://www.arbeitnow.ch/jobs/companies/prostaff-schweiz-gmbh/expert-devops-engineer-ibm-mq-zurich-225905",
-"posted": "2026-12-07T08:30:56Z",
-"source": "Arbeitnow",
-"track": "net",
-"first": "2026-12-10"
-},
-{
-"id": "168a561a12671f",
-"title": "AI Applied Engineer",
-"company": "Artefact",
-"location": "Lausanne, Vaud",
-"remote": false,
-"url": "https://www.arbeitnow.ch/jobs/companies/artefact/ai-applied-engineer-lausanne-vaud-277902",
-"posted": "2026-12-07T06:55:34Z",
-"source": "Arbeitnow",
-"track": "ai",
-"first": "2026-12-10"
-},
-{
-"id": "dadcdcb739ae0b",
-"title": "Auswandern leicht gemacht-Deutschsprachiger Customer Support Agent für Tech Firm",
-"company": "Next Job Abroad",
-"location": "Zürich, Switzerland",
-"remote": false,
-"url": "https://www.arbeitnow.ch/jobs/companies/next-job-abroad/auswandern-leicht-gemacht-deutschsprachiger-customer-support-agent-fur-tech-firm-zurich-62689",
-"posted": "2026-12-07T06:20:20Z",
-"source": "Arbeitnow",
-"track": "net",
-"first": "2026-12-10"
-},
-{
-"id": "82525b8ad4346f",
-"title": "Tier III Service Desk Engineer",
-"company": "Unio Digital",
-"location": "Remote · Worldwide",
-"remote": true,
-"url": "https://remotive.com/remote-jobs/information-technology/tier-iii-service-desk-engineer-2091045",
-"posted": "2026-12-07T01:10:52Z",
-"source": "Remotive",
-"track": "net",
-"first": "2026-12-10"
-},
-{
-"id": "0c0fd1bf11fd0b",
-"title": "Full-Stack Developer",
-"company": "Fluence International, Inc.",
-"location": "Remote · Worldwide",
-"remote": true,
-"url": "https://remotive.com/remote-jobs/software-development/full-stack-developer-2091165",
-"posted": "2026-11-29T18:56:57Z",
-"source": "Remotive",
-"track": "ai",
-"first": "2026-12-10"
-},
-{
-"id": "8ad4b2f5579098",
-"title": "Content Reviewer - United States",
-"company": "TELUS Digital",
-"location": "Remote · USA",
-"remote": true,
-"url": "https://remotive.com/remote-jobs/all-others/content-reviewer-united-states-2091177",
-"posted": "2026-11-19T14:58:42Z",
-"source": "Remotive",
-"track": "ai",
-"first": "2026-12-10"
-},
-{
-"id": "61180b2a226048",
-"title": "Tech Lead Full-Stack Rails Engineer",
-"company": "Mitre Media",
-"location": "Remote · USA, Canada, USA timezones",
-"remote": true,
-"url": "https://remotive.com/remote-jobs/software-development/tech-lead-full-stack-rails-engineer-2069746",
-"posted": "2026-11-14T20:33:53Z",
-"source": "Remotive",
-"track": "ai",
-"first": "2026-12-10"
-},
-{
 "id": "376f93406775a1",
 "title": "Senior Data Engineer",
 "company": "Lemon.io",
@@ -1862,18 +1238,6 @@
 "remote": true,
 "url": "https://remotive.com/remote-jobs/data/senior-data-engineer-2091137",
 "posted": "2026-11-11T18:39:59Z",
-"source": "Remotive",
-"track": "de",
-"first": "2026-12-10"
-},
-{
-"id": "f852fb8da82ae3",
-"title": "Senior React Full-stack Developer",
-"company": "Lemon.io",
-"location": "Remote · LATAM, Europe, USA, Canada, APAC",
-"remote": true,
-"url": "https://remotive.com/remote-jobs/software-development/senior-react-full-stack-developer-2091136",
-"posted": "2026-11-10T14:25:05Z",
 "source": "Remotive",
 "track": "de",
 "first": "2026-12-10"
