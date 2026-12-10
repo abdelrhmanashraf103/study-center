@@ -1,11 +1,36 @@
 {
-"updated": "2026-12-10T12:24:40Z",
+"updated": "2026-12-10T12:39:34Z",
 "sources": {
+"jsearch": 2,
 "jobicy": 29,
 "remotive": 1,
-"arbeitnow": 81
+"arbeitnow": 82
 },
 "jobs": [
+{
+"id": "d872a2b05b37e9",
+"title": "Senior Data Analyst",
+"company": "Money Fellows",
+"location": "محافظة القاهرة‬, EG",
+"remote": false,
+"url": "https://eg.linkedin.com/jobs/view/senior-data-analyst-at-money-fellows-4500098435",
+"posted": "2026-12-10T12:38:56Z",
+"source": "LinkedIn",
+"track": "da",
+"first": "2026-12-10"
+},
+{
+"id": "083f8314bd8717",
+"title": "Senior Product Analyst - Analytics & Insights",
+"company": "Lucidya",
+"location": "محافظة القاهرة‬, EG",
+"remote": false,
+"url": "https://dailyvacancies.com/job/senior-product-analyst---analytics-insights-egypt-bkz2",
+"posted": "2026-12-10T12:38:56Z",
+"source": "DailyVacancies.com",
+"track": "da",
+"first": "2026-12-10"
+},
 {
 "id": "0985f23e31f807",
 "title": "Fachinformatiker für Systemintegration (m/w/d) KI-gestützte Healthcare-Lösungen",
@@ -13,6 +38,18 @@
 "location": "Oldenburg",
 "remote": false,
 "url": "https://www.arbeitnow.com/jobs/companies/docmaite/fachinformatiker-fur-systemintegration-ki-gestutzte-healthcare-losungen-oldenburg-58967",
+"posted": "2026-12-10T11:47:30Z",
+"source": "Arbeitnow",
+"track": "ai",
+"first": "2026-12-10"
+},
+{
+"id": "9cbb2a806c99d0",
+"title": "Automation Engineer (Manufacturing) – Senior",
+"company": "Enao Vision GmbH",
+"location": "Berlin",
+"remote": false,
+"url": "https://www.arbeitnow.com/jobs/companies/enao-vision-gmbh/forward-deployed-engineer-ai-machine-vision-senior-berlin-187919",
 "posted": "2026-12-10T11:47:30Z",
 "source": "Arbeitnow",
 "track": "ai",
