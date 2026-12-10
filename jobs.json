@@ -1,12 +1,1398 @@
 {
-"updated": "2026-12-10T12:41:20Z",
+"updated": "2026-12-10T18:39:11Z",
 "sources": {
-"jsearch": 15,
-"jobicy": 29,
+"jsearch": 2,
+"jobicy": 30,
 "remotive": 1,
 "arbeitnow": 82
 },
+"demand": {
+"all": {
+"da": {
+"n": 18,
+"top": [
+[
+"SQL",
+10,
+56
+],
+[
+"Communication",
+9,
+50
+],
+[
+"Data visualization",
+8,
+44
+],
+[
+"Statistics",
+8,
+44
+],
+[
+"English",
+7,
+39
+],
+[
+"German",
+6,
+33
+],
+[
+"A/B testing",
+6,
+33
+],
+[
+"LLMs",
+6,
+33
+],
+[
+"Python",
+5,
+28
+],
+[
+"Tableau",
+5,
+28
+],
+[
+"REST APIs",
+5,
+28
+],
+[
+"Snowflake",
+5,
+28
+],
+[
+"Power BI",
+4,
+22
+],
+[
+"Excel",
+4,
+22
+],
+[
+"Google Analytics",
+4,
+22
+],
+[
+"dbt",
+4,
+22
+],
+[
+"Agile / Scrum",
+4,
+22
+],
+[
+"R",
+3,
+17
+],
+[
+"Looker",
+3,
+17
+],
+[
+"Data warehousing",
+3,
+17
+],
+[
+"Machine Learning",
+3,
+17
+],
+[
+"Data modeling",
+3,
+17
+],
+[
+"Databricks",
+3,
+17
+],
+[
+"AWS",
+2,
+11
+],
+[
+"NLP",
+2,
+11
+]
+]
+},
+"de": {
+"n": 22,
+"top": [
+[
+"Python",
+18,
+82
+],
+[
+"SQL",
+17,
+77
+],
+[
+"Communication",
+14,
+64
+],
+[
+"REST APIs",
+13,
+59
+],
+[
+"English",
+13,
+59
+],
+[
+"ETL",
+12,
+55
+],
+[
+"Data warehousing",
+12,
+55
+],
+[
+"Spark",
+11,
+50
+],
+[
+"Azure",
+11,
+50
+],
+[
+"CI/CD",
+10,
+45
+],
+[
+"Machine Learning",
+10,
+45
+],
+[
+"Airflow",
+9,
+41
+],
+[
+"Git",
+9,
+41
+],
+[
+"Databricks",
+9,
+41
+],
+[
+"Data modeling",
+8,
+36
+],
+[
+"AWS",
+8,
+36
+],
+[
+"GCP",
+8,
+36
+],
+[
+"Terraform",
+6,
+27
+],
+[
+"Agile / Scrum",
+6,
+27
+],
+[
+"Snowflake",
+6,
+27
+],
+[
+"German",
+6,
+27
+],
+[
+"dbt",
+5,
+23
+],
+[
+"Kafka",
+5,
+23
+],
+[
+"LLMs",
+5,
+23
+],
+[
+"Scala",
+5,
+23
+]
+]
+},
+"ai": {
+"n": 51,
+"top": [
+[
+"Python",
+35,
+69
+],
+[
+"Machine Learning",
+35,
+69
+],
+[
+"LLMs",
+30,
+59
+],
+[
+"REST APIs",
+26,
+51
+],
+[
+"English",
+21,
+41
+],
+[
+"Communication",
+17,
+33
+],
+[
+"SQL",
+16,
+31
+],
+[
+"Statistics",
+15,
+29
+],
+[
+"PyTorch",
+14,
+27
+],
+[
+"Deep Learning",
+13,
+25
+],
+[
+"Docker",
+11,
+22
+],
+[
+"German",
+11,
+22
+],
+[
+"RAG",
+9,
+18
+],
+[
+"Kubernetes",
+9,
+18
+],
+[
+"JavaScript",
+9,
+18
+],
+[
+"A/B testing",
+9,
+18
+],
+[
+"Azure",
+8,
+16
+],
+[
+"AWS",
+8,
+16
+],
+[
+"MLOps",
+8,
+16
+],
+[
+"Cisco",
+8,
+16
+],
+[
+"NLP",
+7,
+14
+],
+[
+"CI/CD",
+7,
+14
+],
+[
+"ETL",
+7,
+14
+],
+[
+"Data visualization",
+7,
+14
+],
+[
+"Routing & switching",
+6,
+12
+]
+]
+},
+"net": {
+"n": 10,
+"top": [
+[
+"English",
+6,
+60
+],
+[
+"German",
+5,
+50
+],
+[
+"Firewalls",
+5,
+50
+],
+[
+"Routing & switching",
+4,
+40
+],
+[
+"Linux",
+4,
+40
+],
+[
+"Windows Server",
+4,
+40
+],
+[
+"Cisco",
+3,
+30
+],
+[
+"Ansible",
+3,
+30
+],
+[
+"Docker",
+3,
+30
+],
+[
+"VPN",
+3,
+30
+],
+[
+"Fortinet",
+3,
+30
+],
+[
+"Terraform",
+2,
+20
+],
+[
+"CCNA",
+2,
+20
+],
+[
+"CI/CD",
+2,
+20
+],
+[
+"VMware",
+2,
+20
+],
+[
+"Azure",
+2,
+20
+],
+[
+"AWS",
+2,
+20
+],
+[
+"Kubernetes",
+2,
+20
+],
+[
+"Python",
+2,
+20
+],
+[
+"TCP/IP",
+2,
+20
+],
+[
+"BGP / OSPF",
+2,
+20
+],
+[
+"VLANs",
+2,
+20
+],
+[
+"Git",
+1,
+10
+],
+[
+"VoIP",
+1,
+10
+],
+[
+"Palo Alto",
+1,
+10
+]
+]
+}
+},
+"eg": {
+"da": {
+"n": 0,
+"top": []
+},
+"de": {
+"n": 0,
+"top": []
+},
+"ai": {
+"n": 2,
+"top": [
+[
+"Machine Learning",
+2,
+100
+],
+[
+"LLMs",
+2,
+100
+],
+[
+"Python",
+1,
+50
+],
+[
+"Azure",
+1,
+50
+],
+[
+"AWS",
+1,
+50
+],
+[
+"LangChain",
+1,
+50
+],
+[
+"RAG",
+1,
+50
+],
+[
+"Routing & switching",
+1,
+50
+],
+[
+"Communication",
+1,
+50
+],
+[
+"NLP",
+1,
+50
+],
+[
+"MLOps",
+1,
+50
+],
+[
+"REST APIs",
+1,
+50
+],
+[
+"VoIP",
+1,
+50
+],
+[
+"English",
+1,
+50
+]
+]
+},
+"net": {
+"n": 0,
+"top": []
+}
+}
+},
+"skills": {
+"SQL": [
+"\\bsql\\b|t-sql|pl/sql|mysql|postgres|sql server",
+"da de"
+],
+"Excel": [
+"\\bexcel\\b|spreadsheets?|vlookup|xlookup|pivot tables?",
+"da"
+],
+"Power BI": [
+"power ?bi",
+"da de"
+],
+"DAX": [
+"\\bdax\\b",
+"da"
+],
+"Power Query": [
+"power ?query",
+"da"
+],
+"Tableau": [
+"tableau",
+"da"
+],
+"Looker": [
+"looker",
+"da"
+],
+"Python": [
+"\\bpython\\b",
+"da de ai"
+],
+"R": [
+"\\bR\\b(?! ?&)|rstudio",
+"da"
+],
+"Pandas": [
+"pandas",
+"da de ai"
+],
+"Statistics": [
+"statistic|hypothesis test|regression",
+"da ai"
+],
+"A/B testing": [
+"a/b test|ab test|experimentation",
+"da"
+],
+"Data visualization": [
+"data visuali[sz]ation|dashboards?",
+"da"
+],
+"Data modeling": [
+"data model(l)?ing|star schema|dimensional model",
+"da de"
+],
+"Google Analytics": [
+"google analytics|\\bga4\\b",
+"da"
+],
+"ETL": [
+"\\betl\\b|\\belt\\b|data pipelines?",
+"de da"
+],
+"Spark": [
+"\\bspark\\b|pyspark",
+"de"
+],
+"Airflow": [
+"airflow",
+"de"
+],
+"dbt": [
+"\\bdbt\\b",
+"de"
+],
+"Kafka": [
+"kafka",
+"de"
+],
+"Databricks": [
+"databricks",
+"de"
+],
+"Snowflake": [
+"snowflake",
+"de"
+],
+"BigQuery": [
+"bigquery",
+"de"
+],
+"Microsoft Fabric": [
+"microsoft fabric|\\bfabric\\b",
+"de"
+],
+"Azure Data Factory": [
+"data factory|\\badf\\b",
+"de"
+],
+"Azure": [
+"\\bazure\\b",
+"de ai net"
+],
+"AWS": [
+"\\baws\\b|amazon web services|redshift|\\bs3\\b|glue",
+"de ai net"
+],
+"GCP": [
+"\\bgcp\\b|google cloud",
+"de ai"
+],
+"Docker": [
+"docker|containers?",
+"de ai"
+],
+"Kubernetes": [
+"kubernetes|\\bk8s\\b",
+"de ai"
+],
+"Terraform": [
+"terraform",
+"de net"
+],
+"Git": [
+"\\bgit\\b|github|gitlab",
+"de ai"
+],
+"CI/CD": [
+"ci/cd|continuous integration|github actions|jenkins",
+"de ai"
+],
+"NoSQL": [
+"nosql|mongodb|cassandra|dynamodb",
+"de"
+],
+"Data warehousing": [
+"data warehous|\\bdwh\\b|lakehouse|data lake",
+"de da"
+],
+"Scala": [
+"\\bscala\\b",
+"de"
+],
+"Machine Learning": [
+"machine learning|\\bml\\b",
+"ai"
+],
+"Deep Learning": [
+"deep learning|neural network",
+"ai"
+],
+"PyTorch": [
+"pytorch",
+"ai"
+],
+"TensorFlow": [
+"tensorflow|keras",
+"ai"
+],
+"scikit-learn": [
+"scikit|sklearn",
+"ai"
+],
+"LLMs": [
+"\\bllms?\\b|large language model|gpt|openai|claude|gemini",
+"ai"
+],
+"LangChain": [
+"langchain|llamaindex",
+"ai"
+],
+"RAG": [
+"\\brag\\b|retrieval.augmented|vector (db|database|store)",
+"ai"
+],
+"Prompt engineering": [
+"prompt engineering|prompting",
+"ai"
+],
+"NLP": [
+"\\bnlp\\b|natural language",
+"ai"
+],
+"Computer Vision": [
+"computer vision|opencv",
+"ai"
+],
+"MLOps": [
+"mlops|model deployment",
+"ai"
+],
+"n8n": [
+"\\bn8n\\b",
+"ai"
+],
+"Zapier / Make": [
+"zapier|make\\.com|integromat",
+"ai"
+],
+"Power Automate": [
+"power automate",
+"ai"
+],
+"RPA (UiPath)": [
+"\\brpa\\b|uipath|automation anywhere|blue prism",
+"ai"
+],
+"REST APIs": [
+"\\bapis?\\b|rest(ful)?|webhooks?",
+"ai de"
+],
+"JavaScript": [
+"javascript|typescript|node\\.?js",
+"ai"
+],
+"CCNA": [
+"ccna",
+"net"
+],
+"CCNP": [
+"ccnp",
+"net"
+],
+"Cisco": [
+"cisco",
+"net"
+],
+"Routing & switching": [
+"routing|switching|routers?|switches",
+"net"
+],
+"TCP/IP": [
+"tcp/ip|tcp|subnet",
+"net"
+],
+"BGP / OSPF": [
+"\\bbgp\\b|ospf|eigrp",
+"net"
+],
+"VLANs": [
+"vlan",
+"net"
+],
+"Firewalls": [
+"firewall",
+"net"
+],
+"Fortinet": [
+"fortinet|fortigate",
+"net"
+],
+"Palo Alto": [
+"palo alto",
+"net"
+],
+"VPN": [
+"\\bvpn\\b|ipsec",
+"net"
+],
+"SD-WAN": [
+"sd-?wan",
+"net"
+],
+"MPLS": [
+"mpls",
+"net"
+],
+"Wireshark": [
+"wireshark|packet capture",
+"net"
+],
+"Linux": [
+"\\blinux\\b|bash|unix",
+"net de ai"
+],
+"Windows Server": [
+"windows server|active directory|\\bdns\\b|\\bdhcp\\b",
+"net"
+],
+"VMware": [
+"vmware|virtuali[sz]ation|hyper-v",
+"net"
+],
+"VoIP": [
+"voip|\\bsip\\b|unified communications",
+"net"
+],
+"Network security": [
+"network security|\\bids\\b|\\bips\\b|siem",
+"net"
+],
+"Ansible": [
+"ansible|network automation",
+"net"
+],
+"Agile / Scrum": [
+"agile|scrum|kanban",
+"da de ai net"
+],
+"English": [
+"english|fluent",
+"da de ai net"
+],
+"German": [
+"german|deutsch",
+"da de ai net"
+],
+"Communication": [
+"communication skills|stakeholder",
+"da de ai net"
+]
+},
 "jobs": [
+{
+"id": "b8c459e8bcc3d2",
+"title": "Senior AI Engineer / Senior Machine Learning Engineer",
+"company": "Arrow Electronics",
+"location": "مصر     •  عبر Arrow Electronics",
+"remote": false,
+"url": "https://careers.arrow.com/jp/ja/job/R230140/Senior-AI-Engineer-Senior-Machine-Learning-Engineer",
+"posted": "2026-12-10T18:38:46Z",
+"source": "Arrow Electronics",
+"track": "ai",
+"sk": [
+"Python",
+"Azure",
+"AWS",
+"Machine Learning",
+"LLMs",
+"LangChain",
+"RAG",
+"Routing & switching",
+"Communication"
+],
+"first": "2026-12-10"
+},
+{
+"id": "262417c3a328e5",
+"title": "Voice /Conversational AI Engineer",
+"company": "Accelon Health",
+"location": "محافظة القاهرة‬, EG",
+"remote": false,
+"url": "https://bebee.com/eg/jobs/voice-conversational-ai-engineer-accelon-health-cairo--t7xk-1015660422",
+"posted": "2026-12-10T18:38:46Z",
+"source": "BeBee",
+"track": "ai",
+"sk": [
+"Machine Learning",
+"LLMs",
+"NLP",
+"MLOps",
+"REST APIs",
+"VoIP",
+"English"
+],
+"first": "2026-12-10"
+},
+{
+"id": "139e8aeb05c5ba",
+"title": "System Engineer Netzwerk Test und Analyse (m/w/d)",
+"company": "SPECTRUM AG",
+"location": "Munich",
+"remote": false,
+"url": "https://www.arbeitnow.com/jobs/companies/spectrum-ag/system-engineer-netzwerk-test-und-analyse-munich-370290",
+"posted": "2026-12-10T16:31:01Z",
+"source": "Arbeitnow",
+"track": "net",
+"sk": [
+"Terraform",
+"CCNA",
+"Cisco",
+"Routing & switching",
+"Ansible",
+"English",
+"German"
+],
+"first": "2026-12-10"
+},
+{
+"id": "2a4c44dcb0741d",
+"title": "Senior System Administrator (m/w/d)",
+"company": "Start To Finish Consulting GmbH",
+"location": "Würzburg",
+"remote": false,
+"url": "https://www.arbeitnow.com/jobs/companies/start-to-finish-consulting-gmbh/senior-system-administrator-wurzburg-408976",
+"posted": "2026-12-10T16:00:46Z",
+"source": "Arbeitnow",
+"track": "net",
+"sk": [
+"Docker",
+"Git",
+"CI/CD",
+"Firewalls",
+"VPN",
+"Linux",
+"VMware",
+"English",
+"German"
+],
+"first": "2026-12-10"
+},
+{
+"id": "b23df23e23a1ec",
+"title": "Data Engineer",
+"company": "ocadogroup",
+"location": "Hatfield",
+"remote": false,
+"url": "https://www.arbeitnow.co.uk/jobs/companies/ocadogroup/data-engineer-hatfield-46237",
+"posted": "2026-12-10T15:55:28Z",
+"source": "Arbeitnow",
+"track": "de",
+"sk": [
+"SQL",
+"Python",
+"Data modeling",
+"ETL",
+"Airflow",
+"dbt",
+"BigQuery",
+"Terraform",
+"Git",
+"CI/CD",
+"Data warehousing",
+"Machine Learning",
+"REST APIs",
+"Agile / Scrum",
+"Communication"
+],
+"first": "2026-12-10"
+},
+{
+"id": "bbae3199ade0f0",
+"title": "3D Computer Vision Research Engineer - World Map",
+"company": "Niantic Spatial",
+"location": "London",
+"remote": false,
+"url": "https://www.arbeitnow.co.uk/jobs/companies/niantic-spatial/3d-computer-vision-research-engineer-world-map-london-49349",
+"posted": "2026-12-10T15:40:20Z",
+"source": "Arbeitnow",
+"track": "ai",
+"sk": [
+"Python",
+"Machine Learning",
+"Deep Learning",
+"PyTorch",
+"Computer Vision"
+],
+"first": "2026-12-10"
+},
+{
+"id": "6ae041b5752074",
+"title": "AI Engineer",
+"company": "Vega",
+"location": "London",
+"remote": false,
+"url": "https://www.arbeitnow.co.uk/jobs/companies/vega/ai-engineer-london-423396",
+"posted": "2026-12-10T15:40:20Z",
+"source": "Arbeitnow",
+"track": "ai",
+"sk": [
+"SQL",
+"Kafka",
+"AWS",
+"Docker",
+"Kubernetes",
+"Git",
+"CI/CD",
+"LLMs",
+"REST APIs",
+"JavaScript",
+"English"
+],
+"first": "2026-12-10"
+},
+{
+"id": "09dde51f30960c",
+"title": "Principal AI Engineer (x/f/m)",
+"company": "Doctolib",
+"location": "Paris",
+"remote": false,
+"url": "https://www.arbeitnow.fr/jobs/companies/doctolib/principal-ai-engineer-levallois-perret-298262",
+"posted": "2026-12-10T15:40:18Z",
+"source": "Arbeitnow",
+"track": "ai",
+"sk": [
+"Python",
+"Machine Learning",
+"LLMs",
+"RAG",
+"JavaScript",
+"English",
+"Communication"
+],
+"first": "2026-12-10"
+},
+{
+"id": "7621fca5d15435",
+"title": "Principal AI Engineer",
+"company": "Rematiq Gmbh",
+"location": "Berlin",
+"remote": false,
+"url": "https://www.arbeitnow.com/jobs/companies/rematiq-gmbh/principal-ai-engineer-berlin-23144",
+"posted": "2026-12-10T15:40:16Z",
+"source": "Arbeitnow",
+"track": "ai",
+"sk": [
+"SQL",
+"Azure",
+"LLMs",
+"REST APIs",
+"JavaScript",
+"Network security",
+"English",
+"German"
+],
+"first": "2026-12-10"
+},
+{
+"id": "ea0b60d95e06a2",
+"title": "Datenanalyst:in für Verteilungsanalysen und Haushaltspolitik (m/w/d)",
+"company": "Zukunft KlimaSozial ZKS gGmbH",
+"location": "Berlin",
+"remote": false,
+"url": "https://www.arbeitnow.com/jobs/companies/zukunft-klimasozial-zks-ggmbh/datenanalystin-fur-verteilungsanalysen-und-haushaltspolitik-berlin-312393",
+"posted": "2026-12-10T15:17:27Z",
+"source": "Arbeitnow",
+"track": "da",
+"sk": [
+"R",
+"English",
+"German"
+],
+"first": "2026-12-10"
+},
+{
+"id": "986a21d1d3725c",
+"title": "Senior Data Engineer (m/w/d) – Schwerpunkt Databricks",
+"company": "Windhoff Group",
+"location": "Berlin",
+"remote": true,
+"url": "https://www.arbeitnow.com/jobs/companies/windhoff-group/senior-data-engineer-schwerpunkt-databricks-berlin-185913",
+"posted": "2026-12-10T15:01:01Z",
+"source": "Arbeitnow",
+"track": "de",
+"sk": [
+"SQL",
+"Python",
+"Data modeling",
+"ETL",
+"Spark",
+"Kafka",
+"Databricks",
+"Snowflake",
+"Azure",
+"AWS",
+"GCP",
+"Data warehousing",
+"English",
+"German"
+],
+"first": "2026-12-10"
+},
+{
+"id": "17cfc88cc3686b",
+"title": "Data Analyst (m/f/x)",
+"company": "Work In Progress Textilhandels GmbH",
+"location": "Weil am Rhein",
+"remote": false,
+"url": "https://www.arbeitnow.com/jobs/companies/work-in-progress-textilhandels-gmbh/data-analyst-weil-am-rhein-472015",
+"posted": "2026-12-10T14:31:21Z",
+"source": "Arbeitnow",
+"track": "da",
+"sk": [
+"SQL",
+"Power BI",
+"Python",
+"Data visualization",
+"English",
+"German"
+],
+"first": "2026-12-10"
+},
+{
+"id": "31fc08e708b2d0",
+"title": "Senior SEO Manager (Schwerpunkt GEO, KI & Tooling) (m/w/d)",
+"company": "Sumax",
+"location": "Dortmund",
+"remote": false,
+"url": "https://www.arbeitnow.com/jobs/companies/sumax/senior-seo-manager-schwerpunkt-geo-ki-tooling-dortmund-177599",
+"posted": "2026-12-10T14:31:21Z",
+"source": "Arbeitnow",
+"track": "ai",
+"sk": [
+"Python",
+"LLMs",
+"REST APIs",
+"English",
+"German"
+],
+"first": "2026-12-10"
+},
+{
+"id": "a94e6ae9fb8301",
+"title": "Werkstudent:in / Praktikant:in: Analytics Engineering & BI – Supply Chain (m/w/d)",
+"company": "1KOMMA5˚",
+"location": "Berlin",
+"remote": false,
+"url": "https://www.arbeitnow.com/jobs/companies/1komma50/werkstudentin-praktikantin-analytics-engineering-bi-supply-chain-berlin-332961",
+"posted": "2026-12-10T14:31:21Z",
+"source": "Arbeitnow",
+"track": "de",
+"sk": [
+"SQL",
+"Looker",
+"Data visualization",
+"BigQuery",
+"GCP",
+"Data warehousing",
+"English",
+"German"
+],
+"first": "2026-12-10"
+},
+{
+"id": "b292db68939467",
+"title": "IT-Systemadministrator / IT-Allrounder (m/w/d) in Teilzeit",
+"company": "Einrichtungshaus Mathes",
+"location": "Aachen",
+"remote": false,
+"url": "https://www.arbeitnow.com/jobs/companies/einrichtungshaus-mathes/it-systemadministrator-it-allrounder-in-teilzeit-aachen-54442",
+"posted": "2026-12-10T14:31:20Z",
+"source": "Arbeitnow",
+"track": "net",
+"sk": [
+"German"
+],
+"first": "2026-12-10"
+},
+{
+"id": "45e8644b032daa",
+"title": "Senior Netzwerkingenieur mit stellvertretender Teamleitung (m/w/d), 80–100% MW",
+"company": "Excellent Go4",
+"location": "Lucerne",
+"remote": false,
+"url": "https://www.arbeitnow.ch/jobs/companies/excellent-go4/senior-netzwerkingenieur-mit-stellvertretender-teamleitung-80-100-mw-lucerne-169194",
+"posted": "2026-12-10T13:31:13Z",
+"source": "Arbeitnow",
+"track": "net",
+"sk": [
+"VoIP"
+],
+"first": "2026-12-10"
+},
+{
+"id": "941a68acb4c6b2",
+"title": "Staff Machine Learning Engineer, LLM Inference Optimization",
+"company": "Nebius",
+"location": "Berlin",
+"remote": false,
+"url": "https://www.arbeitnow.com/jobs/companies/nebius/staff-machine-learning-engineer-llm-inference-optimization-berlin-186645",
+"posted": "2026-12-10T12:55:21Z",
+"source": "Arbeitnow",
+"track": "ai",
+"sk": [
+"Python",
+"Machine Learning",
+"PyTorch",
+"LLMs",
+"REST APIs",
+"English",
+"German",
+"Communication"
+],
+"first": "2026-12-10"
+},
+{
+"id": "95680b285d5c79",
+"title": "Senior Machine Learning Engineer, LLM Inference Optimization",
+"company": "Nebius",
+"location": "Berlin",
+"remote": false,
+"url": "https://www.arbeitnow.com/jobs/companies/nebius/senior-machine-learning-engineer-llm-inference-optimization-berlin-22611",
+"posted": "2026-12-10T12:55:21Z",
+"source": "Arbeitnow",
+"track": "ai",
+"sk": [
+"Python",
+"Statistics",
+"Machine Learning",
+"PyTorch",
+"LLMs",
+"REST APIs",
+"Routing & switching",
+"English",
+"German"
+],
+"first": "2026-12-10"
+},
+{
+"id": "957023d1eb0f66",
+"title": "Senior Software Engineer (Data Platform, C++)",
+"company": "Nebius",
+"location": "Amsterdam",
+"remote": false,
+"url": "https://www.arbeitnow.nl/jobs/companies/nebius/senior-software-engineer-data-platform-c-amsterdam-225384",
+"posted": "2026-12-10T12:55:21Z",
+"source": "Arbeitnow",
+"track": "de",
+"sk": [
+"SQL",
+"Python",
+"ETL",
+"Spark",
+"Airflow",
+"Kafka",
+"AWS",
+"Kubernetes",
+"NoSQL",
+"Machine Learning",
+"LLMs",
+"REST APIs",
+"English",
+"Communication"
+],
+"first": "2026-12-10"
+},
+{
+"id": "04a0e70ece2e62",
+"title": "Senior Software Engineer, Data Platform",
+"company": "zetaglobal",
+"location": "Berlin",
+"remote": false,
+"url": "https://www.arbeitnow.com/jobs/companies/zetaglobal/senior-software-engineer-data-platform-berlin-468232",
+"posted": "2026-12-10T12:55:19Z",
+"source": "Arbeitnow",
+"track": "de",
+"sk": [
+"SQL",
+"Python",
+"Spark",
+"Airflow",
+"AWS",
+"Kubernetes",
+"Terraform",
+"Data warehousing",
+"Scala",
+"Machine Learning",
+"REST APIs",
+"Cisco",
+"German",
+"Communication"
+],
+"first": "2026-12-10"
+},
+{
+"id": "1fd07cf151b1c8",
+"title": "Staff Product Manager, Generative AI Platform",
+"company": "Deliveroo",
+"location": "London",
+"remote": false,
+"url": "https://www.arbeitnow.co.uk/jobs/companies/deliveroo/staff-product-manager-generative-ai-platform-london-206971",
+"posted": "2026-12-10T12:55:19Z",
+"source": "Arbeitnow",
+"track": "ai",
+"sk": [
+"Machine Learning",
+"LLMs",
+"Routing & switching",
+"Communication"
+],
+"first": "2026-12-10"
+},
 {
 "id": "8be91e7c70729c",
 "title": "Senior Cisco VOIP Engineer- CCNA Collection",
@@ -20,18 +1406,6 @@
 "first": "2026-12-10"
 },
 {
-"id": "baec91818e5531",
-"title": "Senior Python Test Automation Engineer – Network Protocols (Non-Embedded).",
-"company": "EgyBell_Facility_Management_Solutions",
-"location": "محافظة القاهرة‬, EG",
-"remote": false,
-"url": "https://egypt.tanqeeb.com/jobs-in-egypt/all/jobs/021500007.html",
-"posted": "2026-12-10T12:41:09Z",
-"source": "Egypt.tanqeeb.com",
-"track": "ai",
-"first": "2026-12-10"
-},
-{
 "id": "9f7eb6a787a332",
 "title": "Senior NOC Engineer",
 "company": "recruitix",
@@ -41,30 +1415,6 @@
 "posted": "2026-12-10T12:41:09Z",
 "source": "BeBee",
 "track": "net",
-"first": "2026-12-10"
-},
-{
-"id": "e4fcdb72229dee",
-"title": "Senior AI Engineer / Senior Machine Learning Engineer",
-"company": "Arrow Electronics",
-"location": "مصر     •  عبر Arrow Electronics",
-"remote": false,
-"url": "https://careers.arrow.com/jp/ja/job/R230140/Senior-AI-Engineer-Senior-Machine-Learning-Engineer",
-"posted": "2026-12-10T12:40:56Z",
-"source": "Arrow Electronics",
-"track": "ai",
-"first": "2026-12-10"
-},
-{
-"id": "e4dc59589eea2d",
-"title": "Voice /Conversational AI Engineer",
-"company": "Accelon Health",
-"location": "محافظة القاهرة‬, EG",
-"remote": false,
-"url": "https://bebee.com/eg/jobs/voice-conversational-ai-engineer-accelon-health-cairo--t7xk-1015660422",
-"posted": "2026-12-10T12:40:56Z",
-"source": "BeBee",
-"track": "ai",
 "first": "2026-12-10"
 },
 {
@@ -176,6 +1526,43 @@
 "first": "2026-12-10"
 },
 {
+"id": "ea26f9f46df854",
+"title": "Data Scientist - iwocaPay",
+"company": "iwoca",
+"location": "London",
+"remote": false,
+"url": "https://www.arbeitnow.co.uk/jobs/companies/iwoca/data-scientist-iwocapay-london-450616",
+"posted": "2026-12-10T12:40:19Z",
+"source": "Arbeitnow",
+"track": "ai",
+"sk": [
+"Python",
+"Statistics",
+"ETL",
+"Machine Learning",
+"Deep Learning",
+"LLMs",
+"English"
+],
+"first": "2026-12-10"
+},
+{
+"id": "13530c9961057d",
+"title": "Senior Director Infrastructure Engineering",
+"company": "Volta",
+"location": "United Kingdom - Remote",
+"remote": false,
+"url": "https://www.arbeitnow.co.uk/jobs/companies/volta/senior-director-infrastructure-engineering-london-256864",
+"posted": "2026-12-10T12:40:18Z",
+"source": "Arbeitnow",
+"track": "net",
+"sk": [
+"Palo Alto",
+"Communication"
+],
+"first": "2026-12-10"
+},
+{
 "id": "d872a2b05b37e9",
 "title": "Senior Data Analyst",
 "company": "Money Fellows",
@@ -197,6 +1584,37 @@
 "posted": "2026-12-10T12:38:56Z",
 "source": "DailyVacancies.com",
 "track": "da",
+"first": "2026-12-10"
+},
+{
+"id": "6109705fdc8c93",
+"title": "Senior Data Engineering Consultant",
+"company": "Conflux",
+"location": "Utrecht, Utrecht, Nederland",
+"remote": false,
+"url": "https://www.arbeitnow.nl/jobs/companies/conflux/senior-data-engineering-consultant-utrecht-36825",
+"posted": "2026-12-10T12:31:21Z",
+"source": "Arbeitnow",
+"track": "de",
+"sk": [
+"Python",
+"ETL",
+"Spark",
+"Airflow",
+"dbt",
+"Kafka",
+"Databricks",
+"Snowflake",
+"BigQuery",
+"Azure",
+"AWS",
+"GCP",
+"Kubernetes",
+"Terraform",
+"Data warehousing",
+"Machine Learning",
+"RAG"
+],
 "first": "2026-12-10"
 },
 {
@@ -224,6 +1642,69 @@
 "first": "2026-12-10"
 },
 {
+"id": "7b337c6a723905",
+"title": "Operations Analyst",
+"company": "QuinStreet",
+"location": "Remote · USA",
+"remote": true,
+"url": "https://jobicy.com/jobs/168326-operations-analyst-4",
+"posted": "2026-12-10T11:45:26Z",
+"source": "Jobicy",
+"track": "da",
+"sk": [
+"SQL",
+"Excel",
+"Tableau",
+"Statistics",
+"REST APIs",
+"Communication"
+],
+"first": "2026-12-10"
+},
+{
+"id": "e4759d27514cca",
+"title": "Associate, Regulatory Reporting & Data Specialist",
+"company": "Upstart",
+"location": "Remote · Canada,  USA",
+"remote": true,
+"url": "https://jobicy.com/jobs/168325-associate-regulatory-reporting-data-specialist",
+"posted": "2026-12-10T11:45:22Z",
+"source": "Jobicy",
+"track": "da",
+"sk": [
+"A/B testing",
+"Spark"
+],
+"first": "2026-12-10"
+},
+{
+"id": "e71357ea3d54df",
+"title": "Staff Analytics Engineer",
+"company": "Pleo",
+"location": "Remote · Denmark,  Portugal,  Spain,  UK",
+"remote": true,
+"url": "https://jobicy.com/jobs/168324-staff-analytics-engineer-4",
+"posted": "2026-12-10T11:45:19Z",
+"source": "Jobicy",
+"track": "de",
+"sk": [
+"SQL",
+"Python",
+"Data modeling",
+"Airflow",
+"dbt",
+"BigQuery",
+"GCP",
+"Git",
+"LLMs",
+"MLOps",
+"REST APIs",
+"English",
+"Communication"
+],
+"first": "2026-12-10"
+},
+{
 "id": "33e6b75ad72040",
 "title": "Product Manager KI für Steuerkanzleien (all genders) - 100% Homeoffice",
 "company": "fino data services GmbH",
@@ -233,18 +1714,10 @@
 "posted": "2026-12-10T11:00:47Z",
 "source": "Arbeitnow",
 "track": "ai",
-"first": "2026-12-10"
-},
-{
-"id": "ea0b60d95e06a2",
-"title": "Datenanalyst:in für Verteilungsanalysen und Haushaltspolitik",
-"company": "Zukunft KlimaSozial ZKS gGmbH",
-"location": "Berlin",
-"remote": false,
-"url": "https://www.arbeitnow.com/jobs/companies/zukunft-klimasozial-zks-ggmbh/datenanalystin-fur-verteilungsanalysen-und-haushaltspolitik-berlin-312393",
-"posted": "2026-12-10T11:00:45Z",
-"source": "Arbeitnow",
-"track": "da",
+"sk": [
+"English",
+"German"
+],
 "first": "2026-12-10"
 },
 {
@@ -257,6 +1730,19 @@
 "posted": "2026-12-10T10:30:59Z",
 "source": "Arbeitnow",
 "track": "net",
+"sk": [
+"Azure",
+"AWS",
+"Docker",
+"Kubernetes",
+"CI/CD",
+"REST APIs",
+"Firewalls",
+"Linux",
+"Windows Server",
+"VMware",
+"Ansible"
+],
 "first": "2026-12-10"
 },
 {
@@ -269,6 +1755,29 @@
 "posted": "2026-12-10T10:30:58Z",
 "source": "Arbeitnow",
 "track": "da",
+"sk": [],
+"first": "2026-12-10"
+},
+{
+"id": "4f2cca8002ceea",
+"title": "Sr. Data Scientist, Business Analytics",
+"company": "Thumbtack",
+"location": "Remote · USA",
+"remote": true,
+"url": "https://jobicy.com/jobs/168300-sr-data-scientist-business-analytics",
+"posted": "2026-12-10T10:10:56Z",
+"source": "Jobicy",
+"track": "ai",
+"sk": [
+"SQL",
+"Python",
+"R",
+"Statistics",
+"Data visualization",
+"REST APIs",
+"Cisco",
+"Communication"
+],
 "first": "2026-12-10"
 },
 {
@@ -281,6 +1790,19 @@
 "posted": "2026-12-10T09:55:20Z",
 "source": "Arbeitnow",
 "track": "da",
+"sk": [
+"SQL",
+"Tableau",
+"Python",
+"Statistics",
+"A/B testing",
+"Data visualization",
+"Google Analytics",
+"dbt",
+"English",
+"German",
+"Communication"
+],
 "first": "2026-12-10"
 },
 {
@@ -293,6 +1815,12 @@
 "posted": "2026-12-10T09:31:36Z",
 "source": "Arbeitnow",
 "track": "ai",
+"sk": [
+"n8n",
+"Zapier / Make",
+"REST APIs",
+"German"
+],
 "first": "2026-12-10"
 },
 {
@@ -305,6 +1833,12 @@
 "posted": "2026-12-10T09:31:36Z",
 "source": "Arbeitnow",
 "track": "ai",
+"sk": [
+"n8n",
+"Zapier / Make",
+"REST APIs",
+"German"
+],
 "first": "2026-12-10"
 },
 {
@@ -317,6 +1851,23 @@
 "posted": "2026-12-10T09:31:35Z",
 "source": "Arbeitnow",
 "track": "ai",
+"sk": [
+"SQL",
+"Python",
+"Data visualization",
+"Data modeling",
+"Spark",
+"Docker",
+"Kubernetes",
+"Data warehousing",
+"Machine Learning",
+"LLMs",
+"RAG",
+"REST APIs",
+"Agile / Scrum",
+"English",
+"German"
+],
 "first": "2026-12-10"
 },
 {
@@ -329,6 +1880,14 @@
 "posted": "2026-12-10T09:00:53Z",
 "source": "Arbeitnow",
 "track": "ai",
+"sk": [
+"Python",
+"Machine Learning",
+"Deep Learning",
+"PyTorch",
+"Computer Vision",
+"German"
+],
 "first": "2026-12-10"
 },
 {
@@ -341,6 +1900,14 @@
 "posted": "2026-12-10T06:40:17Z",
 "source": "Arbeitnow",
 "track": "ai",
+"sk": [
+"Python",
+"Statistics",
+"Docker",
+"Kubernetes",
+"Machine Learning",
+"PyTorch"
+],
 "first": "2026-12-10"
 },
 {
@@ -353,6 +1920,18 @@
 "posted": "2026-12-10T06:40:14Z",
 "source": "Arbeitnow",
 "track": "da",
+"sk": [
+"SQL",
+"Looker",
+"Statistics",
+"A/B testing",
+"Data visualization",
+"Google Analytics",
+"Data warehousing",
+"REST APIs",
+"German",
+"Communication"
+],
 "first": "2026-12-10"
 },
 {
@@ -365,6 +1944,20 @@
 "posted": "2026-12-10T04:53:57Z",
 "source": "Jobicy",
 "track": "ai",
+"sk": [
+"Python",
+"Data visualization",
+"Snowflake",
+"Kubernetes",
+"Machine Learning",
+"LLMs",
+"Prompt engineering",
+"NLP",
+"JavaScript",
+"Cisco",
+"Network security",
+"Communication"
+],
 "first": "2026-12-10"
 },
 {
@@ -377,6 +1970,18 @@
 "posted": "2026-12-10T04:53:44Z",
 "source": "Jobicy",
 "track": "ai",
+"sk": [
+"Python",
+"Data visualization",
+"Snowflake",
+"Docker",
+"Kubernetes",
+"Machine Learning",
+"LLMs",
+"NLP",
+"Cisco",
+"Network security"
+],
 "first": "2026-12-10"
 },
 {
@@ -389,6 +1994,27 @@
 "posted": "2026-12-10T03:55:21Z",
 "source": "Arbeitnow",
 "track": "de",
+"sk": [
+"SQL",
+"Python",
+"Data modeling",
+"ETL",
+"Spark",
+"Airflow",
+"Kafka",
+"Databricks",
+"Azure",
+"AWS",
+"GCP",
+"CI/CD",
+"Data warehousing",
+"Scala",
+"Machine Learning",
+"REST APIs",
+"Agile / Scrum",
+"English",
+"Communication"
+],
 "first": "2026-12-10"
 },
 {
@@ -401,6 +2027,15 @@
 "posted": "2026-12-10T03:26:53Z",
 "source": "Arbeitnow",
 "track": "ai",
+"sk": [
+"A/B testing",
+"Machine Learning",
+"Deep Learning",
+"PyTorch",
+"Computer Vision",
+"REST APIs",
+"English"
+],
 "first": "2026-12-10"
 },
 {
@@ -413,6 +2048,23 @@
 "posted": "2026-12-10T03:12:28Z",
 "source": "Jobicy",
 "track": "ai",
+"sk": [
+"Python",
+"Statistics",
+"A/B testing",
+"Airflow",
+"Azure",
+"AWS",
+"GCP",
+"Docker",
+"Kubernetes",
+"Machine Learning",
+"LLMs",
+"REST APIs",
+"JavaScript",
+"Routing & switching",
+"Communication"
+],
 "first": "2026-12-10"
 },
 {
@@ -425,6 +2077,16 @@
 "posted": "2026-12-10T03:12:02Z",
 "source": "Jobicy",
 "track": "ai",
+"sk": [
+"SQL",
+"Python",
+"R",
+"Statistics",
+"AWS",
+"GCP",
+"Machine Learning",
+"Communication"
+],
 "first": "2026-12-10"
 },
 {
@@ -437,6 +2099,18 @@
 "posted": "2026-12-10T03:11:57Z",
 "source": "Jobicy",
 "track": "ai",
+"sk": [
+"Python",
+"Machine Learning",
+"Deep Learning",
+"PyTorch",
+"LLMs",
+"RAG",
+"NLP",
+"Computer Vision",
+"REST APIs",
+"Communication"
+],
 "first": "2026-12-10"
 },
 {
@@ -449,6 +2123,19 @@
 "posted": "2026-12-10T03:11:25Z",
 "source": "Jobicy",
 "track": "da",
+"sk": [
+"SQL",
+"Tableau",
+"Looker",
+"Statistics",
+"A/B testing",
+"Data visualization",
+"Snowflake",
+"BigQuery",
+"AWS",
+"Data warehousing",
+"Machine Learning"
+],
 "first": "2026-12-10"
 },
 {
@@ -461,6 +2148,22 @@
 "posted": "2026-12-10T03:10:39Z",
 "source": "Jobicy",
 "track": "de",
+"sk": [
+"Data modeling",
+"ETL",
+"Snowflake",
+"AWS",
+"Docker",
+"Terraform",
+"CI/CD",
+"Data warehousing",
+"Machine Learning",
+"PyTorch",
+"TensorFlow",
+"REST APIs",
+"JavaScript",
+"Communication"
+],
 "first": "2026-12-10"
 },
 {
@@ -473,6 +2176,11 @@
 "posted": "2026-12-10T03:10:20Z",
 "source": "Jobicy",
 "track": "da",
+"sk": [
+"REST APIs",
+"Cisco",
+"Communication"
+],
 "first": "2026-12-10"
 },
 {
@@ -485,6 +2193,17 @@
 "posted": "2026-12-10T03:10:15Z",
 "source": "Jobicy",
 "track": "ai",
+"sk": [
+"Excel",
+"Python",
+"Statistics",
+"ETL",
+"Databricks",
+"Machine Learning",
+"LLMs",
+"REST APIs",
+"Cisco"
+],
 "first": "2026-12-10"
 },
 {
@@ -497,6 +2216,12 @@
 "posted": "2026-12-10T03:10:11Z",
 "source": "Jobicy",
 "track": "ai",
+"sk": [
+"Python",
+"A/B testing",
+"ETL",
+"Machine Learning"
+],
 "first": "2026-12-10"
 },
 {
@@ -509,6 +2234,20 @@
 "posted": "2026-12-10T03:09:47Z",
 "source": "Jobicy",
 "track": "ai",
+"sk": [
+"SQL",
+"Excel",
+"Python",
+"ETL",
+"Git",
+"LLMs",
+"n8n",
+"Zapier / Make",
+"REST APIs",
+"JavaScript",
+"Routing & switching",
+"English"
+],
 "first": "2026-12-10"
 },
 {
@@ -521,6 +2260,16 @@
 "posted": "2026-12-10T03:09:26Z",
 "source": "Jobicy",
 "track": "ai",
+"sk": [
+"A/B testing",
+"ETL",
+"AWS",
+"Machine Learning",
+"MLOps",
+"REST APIs",
+"Agile / Scrum",
+"Communication"
+],
 "first": "2026-12-10"
 },
 {
@@ -533,6 +2282,13 @@
 "posted": "2026-12-10T03:09:17Z",
 "source": "Jobicy",
 "track": "da",
+"sk": [
+"Excel",
+"Power BI",
+"LLMs",
+"Agile / Scrum",
+"English"
+],
 "first": "2026-12-10"
 },
 {
@@ -545,6 +2301,15 @@
 "posted": "2026-12-10T00:55:23Z",
 "source": "Arbeitnow",
 "track": "ai",
+"sk": [
+"SQL",
+"Python",
+"A/B testing",
+"BigQuery",
+"Machine Learning",
+"Routing & switching",
+"English"
+],
 "first": "2026-12-10"
 },
 {
@@ -557,6 +2322,19 @@
 "posted": "2026-12-10T00:55:23Z",
 "source": "Arbeitnow",
 "track": "ai",
+"sk": [
+"SQL",
+"Python",
+"R",
+"Statistics",
+"Spark",
+"Machine Learning",
+"Deep Learning",
+"PyTorch",
+"LLMs",
+"RAG",
+"NLP"
+],
 "first": "2026-12-10"
 },
 {
@@ -569,6 +2347,11 @@
 "posted": "2026-12-10T00:40:12Z",
 "source": "Arbeitnow",
 "track": "da",
+"sk": [
+"LLMs",
+"REST APIs",
+"English"
+],
 "first": "2026-12-10"
 },
 {
@@ -581,6 +2364,16 @@
 "posted": "2026-12-10T00:40:11Z",
 "source": "Arbeitnow",
 "track": "ai",
+"sk": [
+"Python",
+"Machine Learning",
+"LLMs",
+"REST APIs",
+"JavaScript",
+"Cisco",
+"English",
+"Communication"
+],
 "first": "2026-12-10"
 },
 {
@@ -593,6 +2386,19 @@
 "posted": "2026-12-10T00:31:33Z",
 "source": "Arbeitnow",
 "track": "de",
+"sk": [
+"SQL",
+"Python",
+"Data visualization",
+"Databricks",
+"Azure Data Factory",
+"Azure",
+"Git",
+"CI/CD",
+"Agile / Scrum",
+"English",
+"Communication"
+],
 "first": "2026-12-10"
 },
 {
@@ -617,6 +2423,15 @@
 "posted": "2026-12-09T21:51:35Z",
 "source": "Arbeitnow",
 "track": "de",
+"sk": [
+"SQL",
+"Python",
+"R",
+"Data visualization",
+"Git",
+"Data warehousing",
+"German"
+],
 "first": "2026-12-10"
 },
 {
@@ -629,6 +2444,24 @@
 "posted": "2026-12-09T21:51:35Z",
 "source": "Arbeitnow",
 "track": "net",
+"sk": [
+"Python",
+"Docker",
+"Kubernetes",
+"Terraform",
+"Cisco",
+"Routing & switching",
+"TCP/IP",
+"BGP / OSPF",
+"VLANs",
+"Firewalls",
+"Linux",
+"Windows Server",
+"Ansible",
+"Agile / Scrum",
+"English",
+"German"
+],
 "first": "2026-12-10"
 },
 {
@@ -641,6 +2474,12 @@
 "posted": "2026-12-09T21:40:15Z",
 "source": "Arbeitnow",
 "track": "ai",
+"sk": [
+"Machine Learning",
+"Deep Learning",
+"MLOps",
+"English"
+],
 "first": "2026-12-10"
 },
 {
@@ -653,6 +2492,15 @@
 "posted": "2026-12-09T20:30:48Z",
 "source": "Arbeitnow",
 "track": "ai",
+"sk": [
+"Python",
+"R",
+"Statistics",
+"ETL",
+"Deep Learning",
+"Agile / Scrum",
+"German"
+],
 "first": "2026-12-10"
 },
 {
@@ -665,6 +2513,26 @@
 "posted": "2026-12-09T18:55:30Z",
 "source": "Arbeitnow",
 "track": "ai",
+"sk": [
+"SQL",
+"Python",
+"Spark",
+"Airflow",
+"Databricks",
+"AWS",
+"GCP",
+"Docker",
+"Kubernetes",
+"Git",
+"CI/CD",
+"Machine Learning",
+"Deep Learning",
+"PyTorch",
+"TensorFlow",
+"LLMs",
+"LangChain",
+"MLOps"
+],
 "first": "2026-12-10"
 },
 {
@@ -689,6 +2557,15 @@
 "posted": "2026-12-09T18:55:24Z",
 "source": "Arbeitnow",
 "track": "ai",
+"sk": [
+"Excel",
+"Git",
+"CI/CD",
+"LLMs",
+"REST APIs",
+"English",
+"Communication"
+],
 "first": "2026-12-10"
 },
 {
@@ -701,6 +2578,16 @@
 "posted": "2026-12-09T18:55:23Z",
 "source": "Arbeitnow",
 "track": "ai",
+"sk": [
+"Azure",
+"Kubernetes",
+"Terraform",
+"CI/CD",
+"Cisco",
+"Palo Alto",
+"VMware",
+"Ansible"
+],
 "first": "2026-12-10"
 },
 {
@@ -713,6 +2600,16 @@
 "posted": "2026-12-09T18:55:23Z",
 "source": "Arbeitnow",
 "track": "ai",
+"sk": [
+"Azure",
+"Terraform",
+"REST APIs",
+"Cisco",
+"Firewalls",
+"Palo Alto",
+"Ansible",
+"English"
+],
 "first": "2026-12-10"
 },
 {
@@ -749,6 +2646,19 @@
 "posted": "2026-12-09T16:20:09Z",
 "source": "Arbeitnow",
 "track": "de",
+"sk": [
+"SQL",
+"Python",
+"Data modeling",
+"Databricks",
+"Azure Data Factory",
+"Azure",
+"Git",
+"CI/CD",
+"REST APIs",
+"English",
+"German"
+],
 "first": "2026-12-10"
 },
 {
@@ -833,6 +2743,9 @@
 "posted": "2026-12-09T15:31:29Z",
 "source": "Arbeitnow",
 "track": "ai",
+"sk": [
+"LLMs"
+],
 "first": "2026-12-10"
 },
 {
@@ -845,6 +2758,16 @@
 "posted": "2026-12-09T15:30:59Z",
 "source": "Arbeitnow",
 "track": "ai",
+"sk": [
+"SQL",
+"Python",
+"Docker",
+"NoSQL",
+"LLMs",
+"JavaScript",
+"English",
+"German"
+],
 "first": "2026-12-10"
 },
 {
@@ -869,6 +2792,21 @@
 "posted": "2026-12-09T12:51:43Z",
 "source": "Arbeitnow",
 "track": "net",
+"sk": [
+"Python",
+"CCNA",
+"CCNP",
+"Routing & switching",
+"TCP/IP",
+"VLANs",
+"Firewalls",
+"Fortinet",
+"VPN",
+"Linux",
+"Windows Server",
+"English",
+"German"
+],
 "first": "2026-12-10"
 },
 {
@@ -881,6 +2819,13 @@
 "posted": "2026-12-09T12:51:43Z",
 "source": "Arbeitnow",
 "track": "da",
+"sk": [
+"Excel",
+"Power BI",
+"Tableau",
+"English",
+"German"
+],
 "first": "2026-12-10"
 },
 {
@@ -893,6 +2838,11 @@
 "posted": "2026-12-09T12:51:43Z",
 "source": "Arbeitnow",
 "track": "net",
+"sk": [
+"Fortinet",
+"Windows Server",
+"English"
+],
 "first": "2026-12-10"
 },
 {
@@ -905,6 +2855,18 @@
 "posted": "2026-12-09T12:51:43Z",
 "source": "Arbeitnow",
 "track": "ai",
+"sk": [
+"SQL",
+"Python",
+"GCP",
+"Docker",
+"Git",
+"CI/CD",
+"Machine Learning",
+"LLMs",
+"REST APIs",
+"English"
+],
 "first": "2026-12-10"
 },
 {
@@ -929,6 +2891,16 @@
 "posted": "2026-12-09T12:07:39Z",
 "source": "Jobicy",
 "track": "da",
+"sk": [
+"SQL",
+"Data visualization",
+"Data modeling",
+"Airflow",
+"dbt",
+"Snowflake",
+"LLMs",
+"Communication"
+],
 "first": "2026-12-10"
 },
 {
@@ -941,6 +2913,27 @@
 "posted": "2026-12-09T11:27:08Z",
 "source": "Jobicy",
 "track": "ai",
+"sk": [
+"SQL",
+"Python",
+"Statistics",
+"A/B testing",
+"Databricks",
+"Azure",
+"GCP",
+"Machine Learning",
+"Deep Learning",
+"PyTorch",
+"LLMs",
+"LangChain",
+"RAG",
+"Prompt engineering",
+"NLP",
+"Computer Vision",
+"MLOps",
+"REST APIs",
+"Communication"
+],
 "first": "2026-12-10"
 },
 {
@@ -953,6 +2946,22 @@
 "posted": "2026-12-09T11:26:54Z",
 "source": "Jobicy",
 "track": "ai",
+"sk": [
+"SQL",
+"Python",
+"R",
+"Statistics",
+"Data visualization",
+"Databricks",
+"Azure",
+"GCP",
+"Scala",
+"Machine Learning",
+"Deep Learning",
+"MLOps",
+"REST APIs",
+"Communication"
+],
 "first": "2026-12-10"
 },
 {
@@ -965,6 +2974,25 @@
 "posted": "2026-12-09T11:26:51Z",
 "source": "Jobicy",
 "track": "de",
+"sk": [
+"SQL",
+"Power BI",
+"Tableau",
+"Looker",
+"Python",
+"Data modeling",
+"ETL",
+"Spark",
+"Airflow",
+"dbt",
+"Databricks",
+"Azure",
+"GCP",
+"Git",
+"NoSQL",
+"REST APIs",
+"Communication"
+],
 "first": "2026-12-10"
 },
 {
@@ -977,6 +3005,22 @@
 "posted": "2026-12-09T11:26:49Z",
 "source": "Jobicy",
 "track": "de",
+"sk": [
+"SQL",
+"Python",
+"R",
+"Data modeling",
+"ETL",
+"Spark",
+"Azure Data Factory",
+"Azure",
+"CI/CD",
+"NoSQL",
+"Data warehousing",
+"Scala",
+"Machine Learning",
+"Communication"
+],
 "first": "2026-12-10"
 },
 {
@@ -1001,6 +3045,17 @@
 "posted": "2026-12-09T11:01:53Z",
 "source": "Arbeitnow",
 "track": "de",
+"sk": [
+"Kafka",
+"AWS",
+"Kubernetes",
+"Terraform",
+"Git",
+"CI/CD",
+"Agile / Scrum",
+"German",
+"Communication"
+],
 "first": "2026-12-10"
 },
 {
@@ -1085,6 +3140,18 @@
 "posted": "2026-12-09T06:40:13Z",
 "source": "Arbeitnow",
 "track": "ai",
+"sk": [
+"SQL",
+"Python",
+"Statistics",
+"AWS",
+"Docker",
+"Machine Learning",
+"LLMs",
+"REST APIs",
+"JavaScript",
+"English"
+],
 "first": "2026-12-10"
 },
 {
@@ -1097,6 +3164,28 @@
 "posted": "2026-12-09T04:09:48Z",
 "source": "Jobicy",
 "track": "ai",
+"sk": [
+"SQL",
+"Python",
+"Pandas",
+"A/B testing",
+"ETL",
+"Spark",
+"Kafka",
+"AWS",
+"Terraform",
+"CI/CD",
+"NoSQL",
+"Data warehousing",
+"Machine Learning",
+"PyTorch",
+"TensorFlow",
+"scikit-learn",
+"LLMs",
+"RAG",
+"Prompt engineering",
+"MLOps"
+],
 "first": "2026-12-10"
 },
 {
@@ -1109,6 +3198,19 @@
 "posted": "2026-12-09T03:55:21Z",
 "source": "Arbeitnow",
 "track": "net",
+"sk": [
+"Azure",
+"AWS",
+"Cisco",
+"Routing & switching",
+"BGP / OSPF",
+"Firewalls",
+"Fortinet",
+"VPN",
+"SD-WAN",
+"Network security",
+"English"
+],
 "first": "2026-12-10"
 },
 {
@@ -1121,6 +3223,14 @@
 "posted": "2026-12-09T03:26:18Z",
 "source": "Jobicy",
 "track": "ai",
+"sk": [
+"Statistics",
+"A/B testing",
+"Machine Learning",
+"PyTorch",
+"REST APIs",
+"Communication"
+],
 "first": "2026-12-10"
 },
 {
@@ -1133,6 +3243,20 @@
 "posted": "2026-12-09T03:25:39Z",
 "source": "Jobicy",
 "track": "da",
+"sk": [
+"SQL",
+"Statistics",
+"Google Analytics",
+"dbt",
+"Databricks",
+"Snowflake",
+"Machine Learning",
+"LLMs",
+"NLP",
+"Routing & switching",
+"Agile / Scrum",
+"Communication"
+],
 "first": "2026-12-10"
 },
 {
@@ -1145,6 +3269,18 @@
 "posted": "2026-12-09T03:06:55Z",
 "source": "Arbeitnow",
 "track": "ai",
+"sk": [
+"Python",
+"Data visualization",
+"Snowflake",
+"Docker",
+"Kubernetes",
+"Machine Learning",
+"LLMs",
+"NLP",
+"Cisco",
+"Network security"
+],
 "first": "2026-12-10"
 },
 {
@@ -1157,6 +3293,14 @@
 "posted": "2026-12-09T00:55:21Z",
 "source": "Arbeitnow",
 "track": "ai",
+"sk": [
+"Python",
+"Pandas",
+"Statistics",
+"A/B testing",
+"Machine Learning",
+"Communication"
+],
 "first": "2026-12-10"
 },
 {
@@ -1169,6 +3313,14 @@
 "posted": "2026-12-09T00:51:32Z",
 "source": "Arbeitnow",
 "track": "de",
+"sk": [
+"Python",
+"Data visualization",
+"Machine Learning",
+"LLMs",
+"Prompt engineering",
+"REST APIs"
+],
 "first": "2026-12-10"
 },
 {
@@ -1181,6 +3333,16 @@
 "posted": "2026-12-09T00:51:30Z",
 "source": "Arbeitnow",
 "track": "ai",
+"sk": [
+"SQL",
+"Python",
+"dbt",
+"Snowflake",
+"Terraform",
+"LLMs",
+"Prompt engineering",
+"REST APIs"
+],
 "first": "2026-12-10"
 },
 {
@@ -1193,6 +3355,12 @@
 "posted": "2026-12-08T21:55:20Z",
 "source": "Arbeitnow",
 "track": "da",
+"sk": [
+"Agile / Scrum",
+"English",
+"German",
+"Communication"
+],
 "first": "2026-12-10"
 },
 {
@@ -1205,6 +3373,9 @@
 "posted": "2026-12-08T21:31:59Z",
 "source": "Arbeitnow",
 "track": "ai",
+"sk": [
+"RAG"
+],
 "first": "2026-12-10"
 },
 {
@@ -1217,6 +3388,20 @@
 "posted": "2026-12-08T18:58:21Z",
 "source": "Jobicy",
 "track": "de",
+"sk": [
+"SQL",
+"Python",
+"ETL",
+"Spark",
+"Databricks",
+"Azure",
+"Data warehousing",
+"LLMs",
+"REST APIs",
+"Agile / Scrum",
+"English",
+"Communication"
+],
 "first": "2026-12-10"
 },
 {
@@ -1229,6 +3414,19 @@
 "posted": "2026-12-08T18:58:01Z",
 "source": "Jobicy",
 "track": "de",
+"sk": [
+"SQL",
+"Python",
+"ETL",
+"Spark",
+"Databricks",
+"Azure",
+"Data warehousing",
+"REST APIs",
+"Agile / Scrum",
+"English",
+"Communication"
+],
 "first": "2026-12-10"
 },
 {
@@ -1241,6 +3439,20 @@
 "posted": "2026-12-08T18:57:01Z",
 "source": "Jobicy",
 "track": "da",
+"sk": [
+"Python",
+"A/B testing",
+"Data visualization",
+"Data modeling",
+"dbt",
+"Snowflake",
+"AWS",
+"Terraform",
+"LLMs",
+"n8n",
+"REST APIs",
+"Routing & switching"
+],
 "first": "2026-12-10"
 },
 {
@@ -1253,6 +3465,15 @@
 "posted": "2026-12-08T18:40:21Z",
 "source": "Arbeitnow",
 "track": "ai",
+"sk": [
+"Python",
+"Machine Learning",
+"Deep Learning",
+"PyTorch",
+"Computer Vision",
+"MLOps",
+"Communication"
+],
 "first": "2026-12-10"
 },
 {
@@ -1265,6 +3486,13 @@
 "posted": "2026-12-08T15:08:57Z",
 "source": "Arbeitnow",
 "track": "da",
+"sk": [
+"SQL",
+"Statistics",
+"A/B testing",
+"Snowflake",
+"Data warehousing"
+],
 "first": "2026-12-10"
 },
 {
@@ -1277,6 +3505,17 @@
 "posted": "2026-12-08T12:31:47Z",
 "source": "Arbeitnow",
 "track": "de",
+"sk": [
+"SQL",
+"Python",
+"dbt",
+"Snowflake",
+"Azure",
+"Git",
+"CI/CD",
+"REST APIs",
+"English"
+],
 "first": "2026-12-10"
 },
 {
@@ -1289,6 +3528,28 @@
 "posted": "2026-12-08T12:20:04Z",
 "source": "Arbeitnow",
 "track": "ai",
+"sk": [
+"Power BI",
+"Tableau",
+"Python",
+"Statistics",
+"Data visualization",
+"Databricks",
+"Snowflake",
+"Microsoft Fabric",
+"Azure",
+"Docker",
+"CI/CD",
+"Machine Learning",
+"Deep Learning",
+"PyTorch",
+"TensorFlow",
+"scikit-learn",
+"LLMs",
+"RAG",
+"REST APIs",
+"English"
+],
 "first": "2026-12-10"
 },
 {
@@ -1301,6 +3562,23 @@
 "posted": "2026-12-08T12:18:47Z",
 "source": "Jobicy",
 "track": "da",
+"sk": [
+"SQL",
+"Python",
+"R",
+"Statistics",
+"Data visualization",
+"Google Analytics",
+"Databricks",
+"Git",
+"CI/CD",
+"Machine Learning",
+"LLMs",
+"NLP",
+"MLOps",
+"Linux",
+"Communication"
+],
 "first": "2026-12-10"
 },
 {
@@ -1313,6 +3591,21 @@
 "posted": "2026-12-08T12:17:13Z",
 "source": "Jobicy",
 "track": "da",
+"sk": [
+"SQL",
+"Excel",
+"Power BI",
+"Tableau",
+"Looker",
+"Python",
+"R",
+"Statistics",
+"Data visualization",
+"Data modeling",
+"Databricks",
+"Agile / Scrum",
+"Communication"
+],
 "first": "2026-12-10"
 },
 {
@@ -1325,6 +3618,21 @@
 "posted": "2026-12-08T03:08:41Z",
 "source": "Arbeitnow",
 "track": "de",
+"sk": [
+"SQL",
+"ETL",
+"Spark",
+"Airflow",
+"GCP",
+"Docker",
+"Terraform",
+"Git",
+"CI/CD",
+"Data warehousing",
+"Scala",
+"English",
+"Communication"
+],
 "first": "2026-12-10"
 },
 {
@@ -1409,6 +3717,16 @@
 "posted": "2026-12-08T00:20:18Z",
 "source": "Arbeitnow",
 "track": "de",
+"sk": [
+"Python",
+"ETL",
+"Spark",
+"Databricks",
+"Snowflake",
+"CI/CD",
+"Machine Learning",
+"English"
+],
 "first": "2026-12-10"
 },
 {
@@ -1445,6 +3763,23 @@
 "posted": "2026-11-11T18:39:59Z",
 "source": "Remotive",
 "track": "de",
+"sk": [
+"SQL",
+"Python",
+"Airflow",
+"Snowflake",
+"Azure",
+"AWS",
+"GCP",
+"Scala",
+"Machine Learning",
+"LLMs",
+"MLOps",
+"REST APIs",
+"JavaScript",
+"English",
+"Communication"
+],
 "first": "2026-12-10"
 }
 ]
