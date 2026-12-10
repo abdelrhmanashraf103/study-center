@@ -19,9 +19,19 @@ service cloud.firestore {
             ] || invited());
     }
 
-    // The invite list — any member can add or remove colleagues
+    function owner() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && myEmail() in [
+             'abdelrhmanashraf103@gmail.com',
+             'yaraelgammal073@gmail.com'
+           ];
+    }
+
+    // The invite list — everyone reads it, only the two owners change it
     match /config/members {
-      allow read, write: if member();
+      allow read: if member();
+      allow write: if owner();
     }
 
     match /learners/{uid} {
