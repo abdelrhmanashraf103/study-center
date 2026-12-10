@@ -32,11 +32,13 @@ TRACKS = [  # matched against the job title, in this order — the first match w
 ]
 # industrial / trade jobs that share words like "automation" or "network"
 EXCLUDE = r"ausbildung|elektroniker|elektriker|elektrotechni|mechatroni|automatiker|\bsps\b|\bplc\b|schaltschrank|anlagen|maschinenbau|techniker|monteur|fahrer|pflege|verkäufer|lager"
-JSEARCH_QUERIES = [  # 4 calls/day ≈ 120/month, inside JSearch's free plan
-    ("data analyst OR power bi OR business intelligence jobs in Egypt", "eg"),
-    ("data engineer OR ETL developer OR analytics engineer jobs in Egypt", "eg"),
-    ("AI automation OR machine learning engineer OR RPA developer jobs in Egypt", "eg"),
-    ("network engineer OR NOC engineer OR network administrator jobs in Egypt", "eg"),
+JSEARCH_QUERIES = [  # 6 calls/day ≈ 180/month, inside JSearch's free 200
+    ("data analyst in Egypt", "eg"),
+    ("power bi business intelligence in Egypt", "eg"),
+    ("data engineer in Egypt", "eg"),
+    ("AI engineer machine learning in Egypt", "eg"),
+    ("RPA automation developer in Egypt", "eg"),
+    ("network engineer in Egypt", "eg"),
 ]
 JOBICY_TAGS = ["data analyst", "data engineer", "automation", "machine learning", "network engineer", "business intelligence"]
 
@@ -91,7 +93,7 @@ def from_jsearch(key: str):
     headers = {"X-RapidAPI-Key": key, "X-RapidAPI-Host": "jsearch.p.rapidapi.com"}
     path = None
     for q, country in JSEARCH_QUERIES:
-        params = urllib.parse.urlencode({"query": q, "num_pages": 1, "country": country, "date_posted": "3days"})
+        params = urllib.parse.urlencode({"query": q, "num_pages": 1, "country": country, "date_posted": "week"})
         data = None
         for cand in ([path] if path else ["search", "search-v2"]):
             try:
