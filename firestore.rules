@@ -63,6 +63,14 @@ service cloud.firestore {
         && request.resource.data.from == request.auth.uid
         && request.resource.data.text is string
         && request.resource.data.text.size() <= 2000;
+      // edit or "delete for everyone" (WhatsApp style) — only your own message, text and timestamps only
+      allow update: if member()
+        && resource.data.from == request.auth.uid
+        && request.resource.data.from == resource.data.from
+        && request.resource.data.at == resource.data.at
+        && request.resource.data.text is string
+        && request.resource.data.text.size() <= 2000
+        && request.time.toMillis() - resource.data.at < 48 * 3600 * 1000;
       allow delete: if member() && resource.data.from == request.auth.uid;
     }
   }
