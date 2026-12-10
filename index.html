@@ -25,7 +25,10 @@
 --h0:#e6ebf5;--h1:#bfd6fb;--h2:#7fb0f5;--h3:#2f7ae5;--h4:#163f99;
 --p0:#2563eb;--p1:#f2701e;--p2:#0d9f7f;--p3:#7c3aed;
 --sh:0 1px 2px rgba(16,24,40,.05),0 6px 20px rgba(37,99,235,.07);--shh:0 2px 4px rgba(16,24,40,.06),0 14px 34px rgba(37,99,235,.14);
---ft:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+--ft:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+--card:#fff;--hover:#f8faff;--band1:#e8f0ff;--band2:#f5f0ff;--band3:#fff1f6;--good-bg:#e3f6ea;--warn-bg:#fff3dc;--bad-bg:#fde8e8;--acc-bg:#fde7f2;--gold-bg:#fff7d6;--tab:rgba(255,255,255,.96)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a1020;--panel:#111a2e;--card:#142039;--line:#26355a;--soft:#1b2744;--hover:#1a2642;--ink:#eef2ff;--ink2:#bcc6df;--ink3:#8d99b6;--blue:#5b8def;--acc:#f0569b;--good:#3ccf6e;--warn:#f5b53d;--bad:#f27474;--h0:#1c2946;--h1:#1d4486;--h2:#2b62c4;--h3:#4f8cf0;--h4:#a9cbff;--band1:#0f1a38;--band2:#17133b;--band3:#2b0f2c;--good-bg:#123522;--warn-bg:#3b2c0d;--bad-bg:#3d1717;--acc-bg:#3d1430;--gold-bg:#3b310d;--tab:rgba(17,26,46,.96);--sh:0 1px 2px rgba(0,0,0,.45),0 6px 20px rgba(0,0,0,.35);--shh:0 2px 4px rgba(0,0,0,.45),0 14px 34px rgba(0,0,0,.55)}
+:root{transition:background-color .3s}
 :root[lang=ar]{--ft:"Cairo","Plus Jakarta Sans",system-ui,"Segoe UI",sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 var(--ft);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -50,26 +53,31 @@ button{cursor:pointer}
 <body>
 
 <style>
-.band{background:linear-gradient(135deg,#e8f0ff 0%,#f5f0ff 55%,#fff1f6 100%);border-bottom:1px solid var(--line);padding:14px 0 26px;padding-top:max(14px,env(safe-area-inset-top))}
+.band{background:linear-gradient(135deg,var(--band1) 0%,var(--band2) 55%,var(--band3) 100%);border-bottom:1px solid var(--line);padding:14px 0 26px;padding-top:max(14px,env(safe-area-inset-top))}
 .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;margin-inline-end:auto;color:var(--ink)}
 .nav{display:flex;gap:4px;flex-wrap:wrap}
-.nav a{color:var(--ink2);text-decoration:none;padding:9px 14px;border-radius:12px;font-weight:700;min-height:44px;display:flex;align-items:center;transition:background .2s,color .2s}
+.nav a{color:var(--ink2);text-decoration:none;padding:8px 11px;font-size:16px;border-radius:12px;font-weight:700;min-height:44px;display:flex;align-items:center;transition:background .2s,color .2s}
 .nav a:hover{background:rgba(37,99,235,.08);color:var(--blue)}
+.nav a .ndot,.tabbar a .ndot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-inline-start:4px;vertical-align:top}
 .nav a[aria-current=page]{background:var(--blue);color:#fff;box-shadow:0 6px 16px rgba(37,99,235,.3)}
 .who{display:flex;align-items:center;gap:8px}
-.chipbtn{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:9px 14px;min-height:44px;font-weight:700;box-shadow:var(--sh);transition:transform .15s}
+.chipbtn{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:9px 14px;min-height:44px;font-weight:700;box-shadow:var(--sh);transition:transform .15s}
 .chipbtn:hover{transform:translateY(-1px)}
 .bell{position:relative;width:44px;padding:0;display:flex;align-items:center;justify-content:center}
 .bell b{position:absolute;top:-6px;inset-inline-end:-6px;background:var(--acc);color:#fff;font-size:12px;min-width:20px;height:20px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 5px}
 .bell.ring svg{animation:wiggle .5s 3}
 .hello{margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
 .hello .me{display:flex;gap:16px;align-items:center}
-.hello .av{width:66px;height:66px;font-size:26px;border:3px solid #fff;box-shadow:var(--sh)}
+.hello .avwrap{position:relative;cursor:pointer;flex:none;border-radius:50%;transition:transform .25s}
+.hello .avwrap:hover{transform:scale(1.04)}
+.hello .avwrap input{display:none}
+.hello .avwrap .cam{position:absolute;bottom:4px;inset-inline-end:4px;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:var(--sh);border:3px solid var(--card)}
+.hello .av{width:132px;height:132px;font-size:52px;border:5px solid var(--card);box-shadow:0 0 0 3px var(--blue),var(--shh)}
 .hello h1{font-size:clamp(28px,4.2vw,44px)}
 .hello p{margin:6px 0 0;color:var(--ink2);font-weight:600}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
-.kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--sh);border-top:4px solid var(--c,var(--blue));animation:rise .5s both;animation-delay:calc(var(--i,0)*70ms)}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--sh);border-top:4px solid var(--c,var(--blue));animation:rise .5s both;animation-delay:calc(var(--i,0)*70ms)}
 .kpi b{display:block;font-size:clamp(26px,3.2vw,34px);font-weight:800;line-height:1.15;color:var(--ink)}
 .kpi b.pop{animation:pop .45s}
 .kpi span{color:var(--ink2);font-size:14px;font-weight:600}
@@ -78,12 +86,13 @@ button{cursor:pointer}
 @media(max-width:820px){
  .nav{display:none}
  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
- .tabbar{display:flex;position:fixed;inset:auto 0 0 0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
- .tabbar a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;color:var(--ink3);text-decoration:none;font-size:11px;font-weight:700;min-height:58px;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .tabbar{display:flex;overflow-x:auto;scrollbar-width:none;position:fixed;inset:auto 0 0 0;z-index:20;background:var(--tab);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+ .tabbar a{flex:1 0 64px;min-width:64px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;color:var(--ink3);text-decoration:none;font-size:11px;font-weight:700;min-height:58px;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .tabbar a[aria-current=page]{color:var(--blue)}
  body{padding-bottom:80px}
  html{scroll-padding-bottom:90px}
- .hello .av{width:54px;height:54px;font-size:22px}
+ .hello .av{width:96px;height:96px;font-size:38px}
+ .hello .avwrap .cam{width:28px;height:28px;font-size:13px}
 }
 </style>
 <header class="band">
@@ -91,10 +100,10 @@ button{cursor:pointer}
   <div class="top">
    <div class="brand"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2563eb"/><rect x="5" y="17" width="4" height="9" rx="1.5" fill="#bfd6fb"/><rect x="11" y="12" width="4" height="14" rx="1.5" fill="#fff"/><rect x="17" y="15" width="4" height="11" rx="1.5" fill="#bfd6fb"/><rect x="23" y="7" width="4" height="19" rx="1.5" fill="#f9a8d4"/></svg><span data-t="brand">Study Command Center</span></div>
    <nav class="nav" id="nav"></nav>
-   <div class="who"><button class="chipbtn bell hidden" id="bellBtn" aria-label="Notifications"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><b id="bellN" class="hidden"></b></button><span id="meChip"></span><button class="chipbtn" id="langBtn" lang="ar">عربي</button><button class="chipbtn hidden" id="installBtn" data-t="install">Install app</button></div>
+   <div class="who"><button class="chipbtn bell hidden" id="bellBtn" aria-label="Notifications"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><b id="bellN" class="hidden"></b></button><span id="meChip"></span><button class="chipbtn" id="themeBtn" aria-label="Dark mode" style="width:44px;padding:0">🌙</button><button class="chipbtn" id="langBtn" lang="ar">عربي</button><button class="chipbtn hidden" id="installBtn" data-t="install">Install app</button></div>
   </div>
   <div class="hello">
-   <div class="me"><span id="meAv"></span><div><h1 id="helloT">Loading…</h1><p id="helloS"></p></div></div>
+   <div class="me"><label class="avwrap hidden" id="meAvW" title="Change photo"><span id="meAv"></span><span class="cam">📷</span><input type="file" id="heroPhoto" accept="image/*"></label><div><h1 id="helloT">Loading…</h1><p id="helloS"></p></div></div>
    <div class="sync" id="sync"></div>
   </div>
   <div class="kpis" id="kpis"></div>
@@ -115,22 +124,22 @@ main.wrap{padding-top:24px;padding-bottom:44px}
 .btn{border:0;border-radius:12px;padding:10px 18px;min-height:46px;font-weight:800;background:var(--blue);color:#fff;box-shadow:0 6px 16px rgba(37,99,235,.25);transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(37,99,235,.32)}
 .btn:active{transform:translateY(0)}
-.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
 .btn.acc{background:var(--acc);box-shadow:0 6px 16px rgba(219,39,119,.28)}
 .btn.sm{min-height:38px;padding:6px 14px;font-size:15px}
-.btn.danger{background:#fff;color:var(--bad);border:1px solid #f3c4c4;box-shadow:none}
-input[type=text],input[type=number],input[type=date],input[type=search],select.f,textarea{width:100%;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;font-weight:600;min-height:46px;transition:border-color .15s}
+.btn.danger{background:var(--card);color:var(--bad);border:1px solid var(--bad-bg);box-shadow:none}
+input[type=text],input[type=number],input[type=date],input[type=search],select.f,textarea{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;font-weight:600;min-height:46px;transition:border-color .15s}
 input:focus,select.f:focus,textarea:focus{border-color:var(--blue);outline:none}
 textarea{min-height:80px;resize:vertical}
 label.l{display:block;font-size:14px;color:var(--ink2);font-weight:700;margin:10px 0 4px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1 1 150px}
 .empty{padding:26px;text-align:center;color:var(--ink2);font-weight:600}
-.toast{pointer-events:none;position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;font-weight:700;z-index:40;opacity:0;transition:opacity .25s,transform .25s;box-shadow:var(--shh)}
+.toast{pointer-events:none;position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:700;z-index:40;opacity:0;transition:opacity .25s,transform .25s;box-shadow:var(--shh)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .confetti{position:fixed;pointer-events:none;z-index:50;width:9px;height:14px;border-radius:2px;animation:boom .95s cubic-bezier(.2,.7,.3,1) forwards}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;min-height:42px;font-weight:700;display:inline-flex;gap:8px;align-items:center;transition:all .15s}
-.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;min-height:42px;font-weight:700;display:inline-flex;gap:8px;align-items:center;transition:all .15s}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 @media(max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}#v-today .grid>.col:last-child{order:-1}}
 </style>
 <main class="wrap">
@@ -139,7 +148,7 @@ label.l{display:block;font-size:14px;color:var(--ink2);font-weight:700;margin:10
 <style>
 .gate{max-width:580px;margin:30px auto;text-align:center;padding:38px 26px}
 .gate h2{font-size:30px;margin-bottom:10px}
-.gbtn{display:inline-flex;gap:12px;align-items:center;background:#fff;color:#1f1f1f;border:1.5px solid #c7ccd6;border-radius:14px;padding:12px 24px;font-weight:800;min-height:54px;margin-top:18px;box-shadow:var(--sh);transition:transform .15s}
+.gbtn{display:inline-flex;gap:12px;align-items:center;background:#ffffff;color:#1f1f1f;border:1.5px solid #c7ccd6;border-radius:14px;padding:12px 24px;font-weight:800;min-height:54px;margin-top:18px;box-shadow:var(--sh);transition:transform .15s}
 .gbtn:hover{transform:translateY(-2px)}
 </style>
 <section id="v-signin" class="view hidden"><div class="panel gate"><h2 data-t="signInT">Sign in</h2><p class="muted" data-t="signInS"></p>
@@ -164,7 +173,7 @@ label.l{display:block;font-size:14px;color:var(--ink2);font-weight:700;margin:10
 :root[dir=rtl] .bar>i{transform-origin:right center}
 .anim .bar>i{animation:grow 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:.15s}
 .st{font-size:13px;font-weight:800;padding:2px 9px;border-radius:999px;white-space:nowrap}
-.st.good{color:var(--good);background:#e3f6ea}.st.warn{color:var(--warn);background:#fff3dc}.st.bad{color:var(--bad);background:#fde8e8}.st.none{color:var(--ink3);background:var(--soft)}
+.st.good{color:var(--good);background:var(--good-bg)}.st.warn{color:var(--warn);background:var(--warn-bg)}.st.bad{color:var(--bad);background:var(--bad-bg)}.st.none{color:var(--ink3);background:var(--soft)}
 .next{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:8px;background:var(--soft);border-radius:12px;padding:8px 10px}
 .next .btn{flex:none}
 .next span{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -179,7 +188,7 @@ label.l{display:block;font-size:14px;color:var(--ink2);font-weight:700;margin:10
 .anim .cols .c{animation:growY .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d)*35ms)}
 .cols .c i{display:block;border-radius:4px 4px 0 0}
 .cols .goal{position:absolute;inset-inline:0;border-top:2px dashed var(--ink3);pointer-events:none}
-.cols .goal span{position:absolute;inset-inline-end:0;top:-20px;font-size:12px;font-weight:700;color:var(--ink2);background:#fff;padding:0 4px}
+.cols .goal span{position:absolute;inset-inline-end:0;top:-20px;font-size:12px;font-weight:700;color:var(--ink2);background:var(--card);padding:0 4px}
 .xl{display:flex;gap:6px;font-size:12px;font-weight:600;color:var(--ink3);margin-top:4px}.xl span{flex:1;text-align:center}
 .timer{display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 0}
 .timer .t{font-family:"Plus Jakarta Sans",sans-serif;font-size:clamp(50px,9vw,74px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1;direction:ltr}
@@ -214,7 +223,7 @@ label.l{display:block;font-size:14px;color:var(--ink2);font-weight:700;margin:10
 .topic{margin:0 0 10px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .topic>button{width:100%;display:flex;justify-content:space-between;gap:10px;background:var(--soft);border:0;padding:10px 12px;text-align:start;min-height:46px;font-weight:700}
 .les{display:flex;gap:10px;align-items:center;padding:8px 12px;border-top:1px solid var(--line);font-size:16px;font-weight:600;min-height:46px;cursor:pointer;transition:background .15s}
-.les:hover{background:#f8faff}
+.les:hover{background:var(--hover)}
 .les input{width:21px;height:21px;flex:none;accent-color:var(--blue)}
 .les .k{font-size:12px;font-weight:800;padding:2px 7px;border-radius:7px;background:var(--soft);color:var(--ink2);flex:none}
 .les.d span.tt{color:var(--ink3);text-decoration:line-through}
@@ -232,12 +241,12 @@ label.l{display:block;font-size:14px;color:var(--ink2);font-weight:700;margin:10
 
 <style>
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
-.ccard{border:1.5px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:8px;border-top:5px solid var(--c);background:#fff;transition:transform .2s,box-shadow .2s}
+.ccard{border:1.5px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:8px;border-top:5px solid var(--c);background:var(--card);transition:transform .2s,box-shadow .2s}
 .ccard:hover{transform:translateY(-3px);box-shadow:var(--shh)}
 .ccard h3{font-size:18px}
 .ccard .acts{display:flex;gap:6px;flex-wrap:wrap}
-.drop{border:2px dashed #b9c8ea;border-radius:16px;padding:22px;text-align:center;background:#f8faff;transition:background .2s,border-color .2s}
-.drop.over{background:#eaf1ff;border-color:var(--blue)}
+.drop{border:2px dashed var(--h2);border-radius:16px;padding:22px;text-align:center;background:var(--hover);transition:background .2s,border-color .2s}
+.drop.over{background:var(--soft);border-color:var(--blue)}
 .drop input{display:none}
 .prev{max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:10px}
 .prev table,.ed table{width:100%;border-collapse:collapse;font-size:15px}
@@ -281,10 +290,10 @@ label.l{display:block;font-size:14px;color:var(--ink2);font-weight:700;margin:10
 .job a:hover{color:var(--blue)}
 .job .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--ink2);font-weight:600;margin-top:4px}
 .tag{font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--ink2)}
-.tag.new{background:#fde7f2;color:var(--acc)}
+.tag.new{background:var(--acc-bg);color:var(--acc)}
 .star{background:none;border:1.5px solid var(--line);border-radius:12px;min-width:44px;min-height:44px;font-size:20px;transition:transform .15s}
 .star:hover{transform:scale(1.08)}
-.star[aria-pressed=true]{background:#fff7d6;border-color:#f5c542}
+.star[aria-pressed=true]{background:var(--gold-bg);border-color:#f5c542}
 </style>
 <section id="v-jobs" class="view hidden">
  <div class="panel">
@@ -292,6 +301,49 @@ label.l{display:block;font-size:14px;color:var(--ink2);font-weight:700;margin:10
   <div class="row" style="margin-bottom:12px"><input type="search" id="jq" data-tp="jobSearch" style="flex:2 1 220px"><select class="f" id="jWhere" style="flex:1 1 150px"></select></div>
   <div class="chips" id="jChips" style="margin-bottom:8px"></div>
   <div id="jobList"></div>
+ </div>
+</section>
+
+<style>
+.atsbox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.ring.big{width:170px;height:170px}
+.ring.big .c b{font-size:46px}
+.parts{display:grid;gap:9px}
+.parts .pr{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:10px;align-items:center;font-weight:700;font-size:15px}
+.parts .pr .bar{margin:4px 0 0}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.checks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;font-weight:600;background:var(--soft);border-radius:12px;padding:10px 12px}
+.checks li b.ok{color:var(--good)}.checks li b.no{color:var(--bad)}
+.todo{list-style:none;margin:0;padding:0;counter-reset:n}
+.todo li{counter-increment:n;display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.todo li:first-child{border-top:0}
+.todo li::before{content:counter(n);width:34px;height:34px;border-radius:50%;background:var(--acc-bg);color:var(--acc);font-weight:800;display:flex;align-items:center;justify-content:center}
+.todo .sk{font-weight:800;font-size:17px}
+.pct{font-weight:800;font-size:18px;color:var(--acc)}
+.skchip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-weight:700;font-size:14px;background:var(--good-bg);color:var(--good)}
+.mbadge{font-weight:800;font-size:13px;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--ink)}
+.mbadge.hi{background:var(--good-bg);color:var(--good)}.mbadge.mid{background:var(--warn-bg);color:var(--warn)}
+@media(max-width:520px){.atsbox{grid-template-columns:minmax(0,1fr);justify-items:center}}
+</style>
+<section id="v-career" class="view hidden">
+ <div class="grid">
+  <div class="col">
+   <div class="panel"><div class="ph"><h2 data-t="atsT"></h2><span class="muted small" id="cvMeta"></span></div>
+    <div class="atsbox"><div class="ring big"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--h0)" stroke-width="3.4"/><defs><linearGradient id="rg2" x1="0" x2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#db2777"/></linearGradient></defs><circle id="atsArc" cx="18" cy="18" r="15.9" fill="none" stroke="url(#rg2)" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="0 100"/></svg><div class="c"><b id="atsV">–</b><span class="muted small">/ 100</span></div></div>
+     <div class="parts" id="atsParts"></div></div>
+    <div class="drop" id="cvDrop" style="margin-top:16px"><b data-t="cvDropT"></b><p class="muted small" style="margin:6px 0 10px" data-t="cvDropS"></p>
+     <label class="btn sm" style="display:inline-flex;align-items:center"><span data-t="cvChoose"></span><input type="file" id="cvFile" accept=".pdf,.docx,.txt" style="display:none"></label>
+     <button class="btn ghost sm" id="cvPasteBtn" type="button" data-t="cvPaste"></button></div>
+    <div id="cvPasteBox" class="hidden" style="margin-top:10px"><textarea id="cvText" style="min-height:160px"></textarea><button class="btn sm" id="cvTextSave" style="margin-top:8px" data-t="cvAnalyze"></button></div>
+    <p class="muted small" style="margin:10px 0 0" id="cvPriv" data-t="cvPrivacy"></p>
+   </div>
+   <div class="panel"><h2 style="margin-bottom:10px" data-t="checksT"></h2><ul class="checks" id="checks"></ul></div>
+  </div>
+  <div class="col">
+   <div class="panel"><div class="ph"><h2 data-t="todoT"></h2><select class="f" id="repScope" style="width:auto;min-height:40px"></select></div><p class="muted small" id="repNote" style="margin:0 0 6px"></p><ol class="todo" id="todo"></ol></div>
+   <div class="panel"><h2 style="margin-bottom:10px" data-t="haveT"></h2><div class="chips" id="have"></div></div>
+   <div class="panel"><h2 data-t="matchT"></h2><div id="bestJobs"></div></div>
+  </div>
  </div>
 </section>
 
@@ -321,14 +373,14 @@ label.l{display:block;font-size:14px;color:var(--ink2);font-weight:700;margin:10
 
 <style>
 .lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
-.lane{border-radius:18px;padding:16px;border:1.5px solid var(--line);border-top:6px solid var(--pc);background:#fff}
+.lane{border-radius:18px;padding:16px;border:1.5px solid var(--line);border-top:6px solid var(--pc);background:var(--card)}
 .lane .who2{display:flex;gap:12px;align-items:center}
-.lane .av{width:54px;height:54px;font-size:22px}
+.lane .av{width:84px;height:84px;font-size:32px;box-shadow:0 0 0 3px var(--pc)}
 .lane h3{font-size:22px}
 .lane .ks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .lane .ks div{background:var(--soft);border-radius:12px;padding:10px}
 .lane .ks b{font-size:25px;font-weight:800;display:block;line-height:1.2}
-.lead{font-size:13px;font-weight:800;color:var(--acc);background:#fde7f2;padding:3px 10px;border-radius:999px}
+.lead{font-size:13px;font-weight:800;color:var(--acc);background:var(--acc-bg);padding:3px 10px;border-radius:999px}
 .cmp{display:grid;gap:12px}
 .cmp .r{display:grid;grid-template-columns:160px minmax(0,1fr);gap:12px;align-items:center}
 .cmp .bb{display:grid;gap:4px}
@@ -340,10 +392,10 @@ label.l{display:block;font-size:14px;color:var(--ink2);font-weight:700;margin:10
 .feed{list-style:none;margin:0;padding:0}
 .feed li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;padding:11px 0;border-top:1px solid var(--line);font-weight:600}
 .feed li:first-child{border-top:0}
-.feed li.me2{background:linear-gradient(90deg,#fff1f7,transparent);border-radius:10px}
+.feed li.me2{background:linear-gradient(90deg,var(--acc-bg),transparent);border-radius:10px}
 .cheer{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.cheer button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;min-height:42px;font-weight:700;transition:transform .15s,background .15s}
-.cheer button:hover{transform:translateY(-2px) scale(1.04);background:#fff7d6}
+.cheer button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;min-height:42px;font-weight:700;transition:transform .15s,background .15s}
+.cheer button:hover{transform:translateY(-2px) scale(1.04);background:var(--gold-bg)}
 @media(max-width:600px){.cmp .r{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="v-team" class="view hidden">
@@ -364,7 +416,7 @@ label.l{display:block;font-size:14px;color:var(--ink2);font-weight:700;margin:10
 .tg label{display:flex;gap:8px;align-items:center;font-weight:700;min-height:44px}
 .tg input[type=checkbox]{width:21px;height:21px;accent-color:var(--blue)}
 .photo{display:flex;gap:14px;align-items:center;margin-top:10px}
-.photo .av{width:74px;height:74px;font-size:28px}
+.photo .av{width:120px;height:120px;font-size:44px;box-shadow:0 0 0 3px var(--blue)}
 .photo input{display:none}
 .kpis.r3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:700px){.tg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
@@ -424,6 +476,11 @@ en: {brand:'Study Command Center',install:'Install app',whereAmI:'Where am I in 
  cSection:'Section',cTopic:'Topic',cLesson:'Lesson',cMin:'Min',cType:'Type',own:'your course',lessonsN:'{0} lessons · {1} h',inMine:'in my tracks',
  imported:'{0} lessons found in {1} sections',impNone:'No lessons found — check the columns.',needName:'Give the course a name',courseSaved:'Course saved',courseMade:'Course created',courseDel:'Course deleted',confirmDel:'Tap again to delete this course and its progress',xlLoading:'Reading file…',
  jobsT:'Jobs today',jobSearch:'Search title or company…',jAll:'All',jSaved:'★ Saved',wAll:'Anywhere',wEgypt:'Egypt',wRemote:'Remote',wGulf:'Gulf',wEurope:'Europe',jUpd:'updated {0} · {1} jobs',jNone:'No matching jobs.',jNoData:'No jobs yet. Run the "Daily jobs" workflow once on GitHub (Actions tab) — then it runs every morning.',jNew:'new',jApplied:'applied',markApplied:'Applied',
+ v_career:'Career',atsT:'My CV — ATS score',cvDropT:'Upload your CV',cvDropS:'PDF, Word (.docx) or text. It is read in your browser and compared with the jobs collected today.',cvChoose:'Choose CV',cvPaste:'Paste text instead',cvAnalyze:'Analyze',cvPrivacy:'Your CV text is saved privately to your account — only you can read it.',cvPrivLocal:'Saved on this device only. To keep it across devices, add the "private" block to your Firestore rules (see README).',cvNone:'No CV yet — upload it to get your score and today\'s skill plan.',cvReading:'Reading your CV…',cvFail:'Could not read that file — try .docx, or paste the text.',cvSaved:'CV analyzed',cvMeta:'{0} · {1} words · {2}',
+ pKeywords:'Keywords from today\'s jobs',pSections:'Sections',pContact:'Contact info',pImpact:'Numbers & impact',pFormat:'Length & format',
+ checksT:'What the ATS checks',chk_exp:'Has an Experience section',chk_edu:'Has an Education section',chk_skills:'Has a Skills section',chk_sum:'Has a short Summary / Profile at the top',chk_proj:'Lists Projects (portfolio, GitHub)',chk_cert:'Lists Certifications / Courses',chk_email:'Email address',chk_phone:'Phone number',chk_link:'LinkedIn or GitHub link',chk_len:'Length {0} words (best 350–900)',chk_num:'{0} measurable results (aim for 6+: %, numbers, time saved)',chk_verbs:'{0} strong action verbs (built, automated, reduced…)',chk_bul:'Uses bullet points',
+ todoT:'Skills to work on today',repNote:'From {0} jobs in your tracks · updated {1}',repEmpty:'No skill data yet — it appears after the next daily job run.',scAll:'All jobs',scEg:'Egypt only',inJobs:'in {0}% of jobs',addKw:'Know it? Add the word “{0}” to your CV.',learnIn:'Learn: {0}',
+ haveT:'Skills employers want that your CV already shows',haveNone:'None of today\'s top skills found yet.',matchT:'Best-matching jobs for your CV',matchNone:'Upload your CV to see your match with each job.',missing:'missing: {0}',repReady:'Your daily career report is ready: {0} skills to work on',
  hab:['English: 20 new words / Anki review','English: 15 min listening or speaking','German: 15 min (Nicos Weg / Anki)','1 SQL or Python practice problem','Check today\'s jobs & apply to one'],
  tn:{da:'Data Analysis',de:'Data Engineering',ai:'AI Automation',net:'Networking',en:'English',ger:'German'}},
 ar: {brand:'مركز متابعة المذاكرة',install:'تثبيت التطبيق',whereAmI:'أنا فين في كل مسار؟',consistency:'الالتزام',last20:'آخر 20 أسبوع',less:'أقل',goalMet:'حققت الهدف',focusBlock:'جلسة تركيز',start:'ابدأ',stopSave:'إيقاف وحفظ',cancel:'إلغاء',last14:'آخر 14 يوم',hoursPerDay:'ساعات يوميًا',todayPlan:'خطة النهارده',planNote:'الدقايق الباقية من هدفك، متوزعة حسب الأولوية وحسب تأخرك في كل مسار.',curTitle:'قائمة المنهج',search:'ابحث في الدروس…',logTitle:'تسجيل جلسة مذاكرة',date:'التاريخ',track:'المسار',minutes:'الدقائق',focus:'التركيز (1–5)',note:'اتعلمت أو عملت إيه؟',saveSession:'حفظ الجلسة',sessions:'الجلسات',habits:'العادات اليومية',editHabits:'تعديل قائمة العادات',saveList:'حفظ القائمة',journal:'اليوميات',jWins:'خلّصت إيه النهارده؟',jBlock:'إيه اللي عطّلني؟',jTom:'أول حاجة بكرة',saveJournal:'حفظ اليوميات',scoreboard:'لوحة الفريق',scoreNote:'كل اللي على اللوحة بيشوفوا تقدم بعض',weekly:'الساعات الأسبوعية',last8:'آخر 8 أسابيع',byTrack:'مسار بمسار',activity:'النشاط',myGoals:'أهدافي',changePhoto:'تغيير الصورة',removePhoto:'إزالة',photoNote:'بتتقص مربع وبتتصغر لـ 160 بكسل.',name:'الاسم',dailyGoal:'الهدف اليومي (دقيقة)',weeklyGoal:'الهدف الأسبوعي (ساعة)',mult:'وقت المذاكرة الحقيقي = مدة الفيديو ×',multNote:'بيتطبق على كورسات الفيديو: التطبيق والملاحظات بتاخد 2–3 أضعاف الفيديو. الألماني والإنجليزي والأتمتة وكورساتك الخاصة متحسبين بساعات مذاكرة فعلية.',myTracks:'مساراتي — تاريخ الهدف والأولوية',saveGoals:'حفظ الأهداف',realistic:'هل هدفي اليومي واقعي؟',addNote:'اختار اسمك وصورتك والمسارات اللي بتذاكرها.',addPhoto:'إضافة صورة',create:'إنشاء البروفايل',
@@ -449,6 +506,11 @@ ar: {brand:'مركز متابعة المذاكرة',install:'تثبيت التط
  cSection:'القسم',cTopic:'الموضوع',cLesson:'الدرس',cMin:'دقيقة',cType:'النوع',own:'كورسك',lessonsN:'{0} درس · {1} ساعة',inMine:'في مساراتي',
  imported:'لقيت {0} درس في {1} قسم',impNone:'مالقيتش دروس — راجع الأعمدة.',needName:'اكتب اسم الكورس',courseSaved:'الكورس اتحفظ',courseMade:'الكورس اتعمل',courseDel:'الكورس اتحذف',confirmDel:'دوس تاني عشان تحذف الكورس وتقدمه',xlLoading:'بقرا الملف…',
  jobsT:'وظائف النهارده',jobSearch:'ابحث بالمسمى أو الشركة…',jAll:'الكل',jSaved:'★ المحفوظة',wAll:'أي مكان',wEgypt:'مصر',wRemote:'عن بعد',wGulf:'الخليج',wEurope:'أوروبا',jUpd:'آخر تحديث {0} · {1} وظيفة',jNone:'مفيش وظائف مطابقة.',jNoData:'لسه مفيش وظائف. شغّل workflow اسمه "Daily jobs" مرة من GitHub (تبويب Actions) — وبعدها هيشتغل لوحده كل يوم الصبح.',jNew:'جديدة',jApplied:'قدّمت',markApplied:'قدّمت',
+ v_career:'المسار المهني',atsT:'السي في — تقييم ATS',cvDropT:'ارفع السي في بتاعك',cvDropS:'PDF أو Word (.docx) أو نص. بيتقرا جوه المتصفح وبيتقارن بوظائف النهارده.',cvChoose:'اختار السي في',cvPaste:'الصق النص بدل كده',cvAnalyze:'حلّل',cvPrivacy:'نص السي في بيتحفظ في حسابك بشكل خاص — إنت بس اللي تقدر تشوفه.',cvPrivLocal:'متحفظ على الجهاز ده بس. عشان يتحفظ على كل أجهزتك، ضيف جزء "private" في قواعد Firestore (شوف README).',cvNone:'لسه مارفعتش السي في — ارفعه عشان تاخد تقييمك وخطة مهارات النهارده.',cvReading:'بقرا السي في…',cvFail:'مقدرتش أقرا الملف — جرّب .docx أو الصق النص.',cvSaved:'السي في اتحلل',cvMeta:'{0} · {1} كلمة · {2}',
+ pKeywords:'كلمات وظائف النهارده',pSections:'الأقسام',pContact:'بيانات التواصل',pImpact:'أرقام وإنجازات',pFormat:'الطول والتنسيق',
+ checksT:'نظام ATS بيدور على إيه',chk_exp:'فيه قسم الخبرة (Experience)',chk_edu:'فيه قسم التعليم (Education)',chk_skills:'فيه قسم المهارات (Skills)',chk_sum:'فيه نبذة قصيرة (Summary) في الأول',chk_proj:'فيه مشاريع (Projects / GitHub)',chk_cert:'فيه شهادات أو كورسات',chk_email:'إيميل',chk_phone:'رقم موبايل',chk_link:'لينك LinkedIn أو GitHub',chk_len:'الطول {0} كلمة (الأفضل 350–900)',chk_num:'{0} نتايج بأرقام (الهدف 6+: نسب، أرقام، وقت اتوفر)',chk_verbs:'{0} أفعال إنجاز قوية (built, automated, reduced…)',chk_bul:'فيه نقاط (bullet points)',
+ todoT:'مهارات تشتغل عليها النهارده',repNote:'من {0} وظيفة في مساراتك · آخر تحديث {1}',repEmpty:'لسه مفيش بيانات مهارات — هتظهر بعد تشغيل الوظائف اليومي الجاي.',scAll:'كل الوظائف',scEg:'مصر بس',inJobs:'مطلوبة في {0}% من الوظائف',addKw:'لو بتعرفها، ضيف كلمة “{0}” في السي في.',learnIn:'اتعلمها: {0}',
+ haveT:'مهارات مطلوبة موجودة في السي في بتاعك',haveNone:'لسه مفيش مهارات من الأكثر طلبًا ظاهرة في السي في.',matchT:'أنسب وظائف للسي في بتاعك',matchNone:'ارفع السي في عشان تشوف نسبة تطابقك مع كل وظيفة.',missing:'ناقص: {0}',repReady:'تقرير المسار المهني اليومي جاهز: {0} مهارات تشتغل عليها',
  hab:['إنجليزي: 20 كلمة جديدة / مراجعة Anki','إنجليزي: 15 دقيقة استماع أو كلام','ألماني: 15 دقيقة (Nicos Weg / Anki)','مسألة SQL أو Python واحدة','شوف وظائف النهارده وقدّم على واحدة'],
  tn:{da:'تحليل البيانات',de:'هندسة البيانات',ai:'أتمتة الذكاء الاصطناعي',net:'الشبكات',en:'الإنجليزية',ger:'الألمانية'}}
 };
@@ -468,7 +530,7 @@ for (const tr of CUR.tracks) { flatten(tr, false); T[tr.id] = tr; TIDS.push(tr.i
 const CT = {}; // CT[lid][tid] = custom track
 const trk = (lid, tid) => T[tid] || (CT[lid] || {})[tid];
 const PALETTE = ['#2563eb','#f2701e','#0d9f7f','#d4a106','#db2777','#7c3aed','#0891b2','#65a30d','#dc2626','#475569'];
-const VIEWS = [['today','M3 12h4l3-8 4 16 3-8h4'],['curriculum','M4 5h16M4 12h16M4 19h10'],['courses','M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5'],['jobs','M3 7h18v13H3zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'],['log','M12 5v14M5 12h14'],['team','M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 3-5 6-5s6 2 6 5m2-5c3 0 6 2 6 5'],['goals','M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0-5a4 4 0 1 0 0-8 4 4 0 0 0 0 8z']];
+const VIEWS = [['today','M3 12h4l3-8 4 16 3-8h4'],['curriculum','M4 5h16M4 12h16M4 19h10'],['courses','M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5'],['jobs','M3 7h18v13H3zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'],['career','M9 12l2 2 4-4M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7z'],['log','M12 5v14M5 12h14'],['team','M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 3-5 6-5s6 2 6 5m2-5c3 0 6 2 6 5'],['goals','M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0-5a4 4 0 1 0 0-8 4 4 0 0 0 0 8z']];
 
 const S = {learners: {}, done: {}, days: {}, cheers: [], ready: false, cheersErr: false};
 const made = new Set(); let db = null, be = null, authU = null, denied = false, me = null, view = 'today', curT = null, openSec = new Set(), openTop = new Set(), q = '', newPhoto = null, JOBS = null, jTrack = 'all', jWhere = 'all', jq = '', edId = null, edRows = null, imp = null, ncColor = PALETTE[5], edColor = null, delArm = 0;
@@ -496,13 +558,13 @@ function write(path, fn){
 }
 const order = () => Object.keys(S.learners).sort((a, b) => (S.learners[a].created || 0) - (S.learners[b].created || 0));
 const pColor = lid => ['var(--p0)','var(--p1)','var(--p2)','var(--p3)'][Math.max(order().indexOf(lid), 0) % 4];
-const okPhoto = p => typeof p === 'string' && p.length < 60000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p);
+const okPhoto = p => typeof p === 'string' && p.length < 250000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p);
 const okColor = c => /^#[0-9a-f]{6}$/i.test(c || '') ? c : '#475569';
 function avatar(lid, cls = 'av', photo){ const l = S.learners[lid] || {}; const p = photo !== undefined ? photo : l.photo;
   return okPhoto(p) ? `<img class="${cls}" src="${p}" alt="">` : `<span class="${cls}" style="background:${pColor(lid)}">${esc((l.name || '?').trim()[0]?.toUpperCase() || '?')}</span>`; }
 function readPhoto(file){ return new Promise((res, rej) => { const img = new Image(); const url = URL.createObjectURL(file);
-  img.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 160; const s = Math.min(img.width, img.height);
-    c.getContext('2d').drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 160, 160); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', .82)); };
+  img.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 400; const s = Math.min(img.width, img.height);
+    c.getContext('2d').drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 400, 400); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', .86)); };
   img.onerror = () => { URL.revokeObjectURL(url); rej(); }; img.src = url; }); }
 
 /* ---------- metrics ---------- */
@@ -572,20 +634,21 @@ function applyLang(){
 }
 const lastK = {};
 function renderHeader(){
-  $('nav').innerHTML = VIEWS.map(([k]) => `<a href="#${k}" ${k === view ? 'aria-current="page"' : ''}>${t('v_' + k)}</a>`).join('');
+  const repNew = !!(me && CV && JOBS?.updated && ls.get('rep.' + me) !== JOBS.updated);
+  $('nav').innerHTML = VIEWS.map(([k]) => `<a href="#${k}" ${k === view ? 'aria-current="page"' : ''}>${t('v_' + k)}${k === 'career' && repNew ? '<i class="ndot"></i>' : ''}</a>`).join('');
   $('tabbar').innerHTML = VIEWS.map(([k, p]) => `<a href="#${k}" ${k === view ? 'aria-current="page"' : ''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>${t('v_' + k)}</a>`).join('');
   const has = !!(me && S.learners[me]);
   $('meChip').innerHTML = has ? avatar(me) : ''; $('bellBtn').classList.toggle('hidden', !has);
   const unread = has ? S.cheers.filter(c => c.to === me && c.at > (ls.get('seen.' + me) || 0)).length : 0;
   $('bellN').textContent = unread; $('bellN').classList.toggle('hidden', !unread);
   if (!has){
-    $('meAv').innerHTML = '';
+    $('meAv').innerHTML = ''; $('meAvW').classList.add('hidden');
     $('helloT').textContent = S.ready ? t('welcome') : t('loading');
     $('helloS').textContent = S.ready ? t('addNote') : t('connecting');
     $('kpis').innerHTML = ''; return;
   }
   const hr = new Date().getHours();
-  $('meAv').innerHTML = avatar(me);
+  $('meAv').innerHTML = avatar(me); $('meAvW').classList.remove('hidden');
   $('helloT').textContent = `${t(hr < 12 ? 'morning' : hr < 18 ? 'afternoon' : 'evening')}, ${L(me).name || ''}`;
   $('helloS').textContent = `${new Date().toLocaleDateString(loc(), {weekday: 'long', day: 'numeric', month: 'long'})} · ${t('roadmapDone', overall(me).toFixed(1))}`;
   const tm = dayMin(me, today()), g = L(me).goal || 180, wk = weekMin(me) / 60, wg = L(me).weekly || 18, st = streak(me);
@@ -732,21 +795,21 @@ function copyTrack(tid){
 
 /* ---------- jobs ---------- */
 const WHERE = {egypt: /egypt|cairo|giza|alexandria|مصر|القاهرة/i, remote: /remote|anywhere|worldwide|عن بعد/i, gulf: /saudi|riyadh|jeddah|uae|dubai|abu dhabi|qatar|doha|kuwait|bahrain|oman/i, europe: /germany|berlin|munich|europe|emea|netherlands|uk|london|france|spain|poland|ireland/i};
-async function loadJobs(){ try { const r = await fetch('jobs.json?t=' + Date.now(), {cache: 'no-store'}); JOBS = r.ok ? await r.json() : {jobs: []}; } catch { JOBS = {jobs: []}; } if (view === 'jobs') render(); }
+async function loadJobs(){ try { const r = await fetch('jobs.json?t=' + Date.now(), {cache: 'no-store'}); JOBS = r.ok ? await r.json() : {jobs: []}; } catch { JOBS = {jobs: []}; } render(); dailyReport(); }
 function renderJobs(){
   if (!JOBS) { $('jobList').innerHTML = `<div class="empty">${t('loading')}</div>`; loadJobs(); return; }
   const saved = L(me).saved || {}, list = JOBS.jobs || [];
   $('jobsUpd').textContent = JOBS.updated ? t('jUpd', new Date(JOBS.updated).toLocaleString(loc(), {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}), list.length) : '';
   const cnt = k => list.filter(j => j.track === k).length;
   $('jChips').innerHTML = [['all', t('jAll') + ` · ${list.length}`], ...['da','de','ai','net'].map(k => [k, `${tName(k)} · ${cnt(k)}`]), ['saved', t('jSaved') + ` · ${Object.keys(saved).length}`]].map(([k, n]) => `<button class="chip" data-jt="${k}" aria-pressed="${k === jTrack}">${k in T ? `<i class="dot" style="background:${tColor(k)}"></i>` : ''}${esc(n)}</button>`).join('');
-  const qq = jq.trim().toLowerCase(), td = today();
+  const qq = jq.trim().toLowerCase(), td = today(), AJ = analyze();
   let rows = jTrack === 'saved' ? Object.entries(saved).map(([id, s]) => Object.assign({id}, s)) : list.filter(j => jTrack === 'all' || j.track === jTrack);
   if (jWhere !== 'all') rows = rows.filter(j => WHERE[jWhere].test((j.location || '') + ' ' + (j.remote ? 'remote' : '')));
   if (qq) rows = rows.filter(j => ((j.title || '') + ' ' + (j.company || '')).toLowerCase().includes(qq));
   rows.sort((a, b) => String(b.posted || b.at || '').localeCompare(String(a.posted || a.at || '')));
   $('jobList').innerHTML = !list.length && jTrack !== 'saved' ? `<div class="empty">${t('jNoData')}</div>` : rows.slice(0, 150).map(j => { const sv = saved[j.id]; const url = /^https:\/\//.test(j.url || '') ? j.url : '#';
-    return `<div class="job"><div><a href="${esc(url)}" target="_blank" rel="noopener">${esc(j.title)}</a><div class="meta"><b>${esc(j.company || '')}</b>${j.location ? `<span>· ${esc(j.location)}</span>` : ''}${j.track && T[j.track] ? `<span class="tag" style="background:${tColor(j.track)}22;color:var(--ink)">${esc(tName(j.track))}</span>` : ''}${j.source ? `<span class="tag">${esc(j.source)}</span>` : ''}${j.first === td || (j.posted || '').slice(0, 10) === td ? `<span class="tag new">${t('jNew')}</span>` : ''}${sv?.applied ? `<span class="tag" style="background:#e3f6ea;color:var(--good)">✓ ${t('jApplied')}</span>` : ''}</div></div>
-    <div class="row" style="flex-wrap:nowrap;gap:6px">${sv ? `<button class="btn ghost sm" data-ap="${esc(j.id)}">${sv.applied ? '↺' : t('markApplied')}</button>` : ''}<button class="star" data-sv="${esc(j.id)}" aria-pressed="${!!sv}" aria-label="save">${sv ? '★' : '☆'}</button></div></div>`; }).join('') || `<div class="empty">${t('jNone')}</div>`;
+    return `<div class="job"><div><a href="${esc(url)}" target="_blank" rel="noopener">${esc(j.title)}</a><div class="meta"><b>${esc(j.company || '')}</b>${j.location ? `<span>· ${esc(j.location)}</span>` : ''}${j.track && T[j.track] ? `<span class="tag" style="background:${tColor(j.track)}22;color:var(--ink)">${esc(tName(j.track))}</span>` : ''}${j.source ? `<span class="tag">${esc(j.source)}</span>` : ''}${j.first === td || (j.posted || '').slice(0, 10) === td ? `<span class="tag new">${t('jNew')}</span>` : ''}${sv?.applied ? `<span class="tag" style="background:var(--good-bg);color:var(--good)">✓ ${t('jApplied')}</span>` : ''}</div></div>
+    <div class="row" style="flex-wrap:nowrap;gap:6px">${(() => { const m = jobMatch(j, AJ); return m ? `<span class="mbadge ${m.pct >= 70 ? 'hi' : m.pct >= 40 ? 'mid' : ''}" title="CV match">${m.pct}%</span>` : ''; })()}${sv ? `<button class="btn ghost sm" data-ap="${esc(j.id)}">${sv.applied ? '↺' : t('markApplied')}</button>` : ''}<button class="star" data-sv="${esc(j.id)}" aria-pressed="${!!sv}" aria-label="save">${sv ? '★' : '☆'}</button></div></div>`; }).join('') || `<div class="empty">${t('jNone')}</div>`;
 }
 
 /* ---------- log ---------- */
@@ -818,6 +881,96 @@ function renderGoals(force){
   $('real').innerHTML = `<div class="kpis r3" style="margin:0">${[[`${nd.toFixed(0)} ${t('min')}`, t('neededAll'), 'var(--blue)'], [`${g} ${t('min')}`, g >= nd ? t('goalOk') : t('goalLow'), g >= nd ? 'var(--good)' : 'var(--warn)'], [`${pc.toFixed(0)} ${t('min')}`, t('actual', Math.round(pc / Math.max(nd, 1) * 100)), 'var(--acc)']].map(([b, s, c], i) => `<div class="kpi" style="--c:${c};--i:${i}"><b class="num" style="font-size:26px">${b}</b><span>${s}</span></div>`).join('')}</div>`;
 }
 
+/* ---------- career: CV + ATS + daily skills plan ---------- */
+let CV = null, cvLocal = false, repScope = 'all', cvUnsub = null;
+const loadScript = src => new Promise((res, rej) => { if (document.querySelector(`script[src="${src}"]`)) return res(); const sc = document.createElement('script'); sc.src = src; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+async function cvFromFile(file){
+  const name = file.name.toLowerCase();
+  if (name.endsWith('.pdf')){
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({data: await file.arrayBuffer()}).promise; let out = '';
+    for (let i = 1; i <= Math.min(pdf.numPages, 8); i++){ const c = await (await pdf.getPage(i)).getTextContent(); let lastY = null;
+      for (const it of c.items){ const y = it.transform ? Math.round(it.transform[5]) : null; if (lastY !== null && y !== lastY) out += '\n'; out += it.str + (it.hasEOL ? '\n' : ' '); lastY = y; } out += '\n'; }
+    return out;
+  }
+  if (name.endsWith('.docx')){ await loadScript('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js'); return (await mammoth.extractRawText({arrayBuffer: await file.arrayBuffer()})).value; }
+  return await file.text();
+}
+async function saveCV(text, fname){
+  text = String(text || '').replace(/\u0000/g, '').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, 60000);
+  if (text.split(/\s+/).length < 30) { toast(t('cvFail')); return; }
+  CV = {text, name: fname || 'CV', at: Date.now()}; ls.set('cv.' + me, CV); render();
+  if (db){ try { await db.doc(`private/${me}/cv/main`).set(CV); cvLocal = false; } catch (e) { console.warn(e); cvLocal = true; } }
+  toast(t('cvSaved')); confetti($('atsV')); render();
+}
+function watchCV(){
+  if (cvUnsub) { cvUnsub(); cvUnsub = null; } CV = ls.get('cv.' + me); cvLocal = !!CV;
+  if (!db || !me) return;
+  cvUnsub = db.doc(`private/${me}/cv/main`).onSnapshot(sn => { if (sn.exists){ const d = sn.data(); if (!CV || (d.at || 0) >= (CV.at || 0)) { CV = d; ls.set('cv.' + me, d); } cvLocal = false; render(); } }, e => { console.warn('cv', e); cvLocal = true; render(); });
+}
+const CVR = {exp: /(^|\n)\s*(work\s+)?(experience|employment|work history|professional experience|الخبرات?|الخبرة العملية)\b/i, edu: /(^|\n)\s*(education|academic|qualifications?|التعليم|المؤهلات?)\b/i, skills: /(^|\n)\s*((technical\s+)?skills|competencies|tech stack|المهارات)\b/i, sum: /(^|\n)\s*(summary|profile|about me|objective|نبذة|الملخص|الهدف)\b/i, proj: /(^|\n)\s*(projects?|portfolio|المشاريع|مشاريع)\b/i, cert: /(^|\n)\s*(certifications?|certificates?|licenses|courses|training|الشهادات|الدورات)\b/i};
+const VERBS = /\b(built|developed|designed|created|automated|implemented|improved|reduced|increased|optimi[sz]ed|led|managed|analy[sz]ed|delivered|launched|migrated|deployed|streamlined|configured|maintained|trained|achieved|saved|cut|grew)\b/gi;
+function tracksForJobs(){ const ts = tracksOf(me).filter(x => ['da','de','ai','net'].includes(x)); return ts.length ? ts : ['da','de','ai','net']; }
+function analyze(){
+  if (!CV || !JOBS || !JOBS.skills) return null;
+  const txt = CV.text, low = txt.toLowerCase(), words = (txt.match(/\S+/g) || []).length;
+  const cat = {}; for (const [k, v] of Object.entries(JOBS.skills)) { try { cat[k] = new RegExp(v[0], 'i'); } catch {} }
+  const has = new Set(Object.keys(cat).filter(k => cat[k].test(txt)));
+  const dem = (JOBS.demand || {})[repScope] || {}; const agg = {}; let n = 0;
+  for (const tid of tracksForJobs()){ const d = dem[tid]; if (!d || !d.n) continue; n += d.n; for (const [k, c] of d.top) agg[k] = (agg[k] || 0) + c; }
+  const top = Object.entries(agg).map(([k, c]) => [k, Math.round(c / Math.max(n, 1) * 100)]).filter(x => x[1] >= 3).sort((a, b) => b[1] - a[1]).slice(0, 20);
+  const tw = top.reduce((a, x) => a + x[1], 0) || 1, kw = top.reduce((a, x) => a + (has.has(x[0]) ? x[1] : 0), 0) / tw;
+  const sec = Object.fromEntries(Object.entries(CVR).map(([k, re]) => [k, re.test(txt)]));
+  const email = /[\w.+-]+@[\w-]+\.[\w.]+/.test(txt), phone = /(\+?\d[\d\s().-]{8,}\d)/.test(txt), link = /linkedin\.com|github\.com|linkedin|github/i.test(txt);
+  const nums = (txt.match(/\b\d+(\.\d+)?\s?%|\$\s?\d|\b\d+[kKmM]\+?\b|\b\d{2,}\+?\s?(users|clients|customers|reports|dashboards|hours|records|rows|projects|students|employees|tickets|sites|devices)\b/gi) || []).length;
+  const verbs = new Set((low.match(VERBS) || [])).size, bullets = /(^|\n)\s*[•\-–▪●◦*]\s+\S/.test(txt);
+  const parts = {
+    pKeywords: [Math.round(kw * 50), 50],
+    pSections: [Math.round((sec.exp ? 6 : 0) + (sec.edu ? 4 : 0) + (sec.skills ? 5 : 0) + (sec.sum ? 2 : 0) + (sec.proj ? 1.5 : 0) + (sec.cert ? 1.5 : 0)), 20],
+    pContact: [(email ? 4 : 0) + (phone ? 3 : 0) + (link ? 3 : 0), 10],
+    pImpact: [Math.min(10, Math.round(nums / 6 * 10)), 10],
+    pFormat: [(words >= 350 && words <= 900 ? 5 : words >= 250 && words <= 1200 ? 3 : 1) + (bullets ? 3 : 0) + (verbs >= 5 ? 2 : verbs >= 2 ? 1 : 0), 10]};
+  const score = Math.min(100, Object.values(parts).reduce((a, p) => a + p[0], 0));
+  const checks = [['chk_exp', sec.exp], ['chk_skills', sec.skills], ['chk_edu', sec.edu], ['chk_sum', sec.sum], ['chk_proj', sec.proj], ['chk_cert', sec.cert], ['chk_email', email], ['chk_phone', phone], ['chk_link', link], ['chk_len', words >= 350 && words <= 900, words], ['chk_num', nums >= 6, nums], ['chk_verbs', verbs >= 5, verbs], ['chk_bul', bullets]];
+  return {score, parts, checks, top, has, n, words, missing: top.filter(x => !has.has(x[0])), got: top.filter(x => has.has(x[0]))};
+}
+function lessonFor(skill){
+  const k = skill.toLowerCase().split(/[ /(]/)[0]; if (k.length < 2) return null; const re = new RegExp('(^|[^a-z])' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z]|$)', 'i');
+  for (const tid of tracksOf(me)){ const tr = trk(me, tid), dm = doneMap(me, tid); const l = tr?.flat.find(x => !(x.key in dm) && re.test(x.title + ' ' + x.topic)); if (l) return `${tName(tid)} › ${l.title}`; }
+  return null;
+}
+function jobMatch(j, A){ if (!A || !j.sk || !j.sk.length) return null; const hit = j.sk.filter(k => A.has.has(k)); return {pct: Math.round(hit.length / j.sk.length * 100), miss: j.sk.filter(k => !A.has.has(k))}; }
+function renderCareer(){
+  if (!JOBS) loadJobs();
+  $('repScope').innerHTML = [['all','scAll'],['eg','scEg']].map(([v, k]) => `<option value="${v}" ${v === repScope ? 'selected' : ''}>${t(k)}</option>`).join('');
+  const A = analyze();
+  $('cvPriv').textContent = CV && cvLocal ? t('cvPrivLocal') : t('cvPrivacy');
+  $('cvMeta').textContent = CV ? t('cvMeta', CV.name, (CV.text.match(/\S+/g) || []).length, new Date(CV.at).toLocaleDateString(loc(), {day: 'numeric', month: 'short'})) : '';
+  $('atsV').textContent = A ? A.score : '–';
+  requestAnimationFrame(() => $('atsArc').setAttribute('stroke-dasharray', `${A ? A.score : 0} 100`));
+  $('atsParts').innerHTML = A ? Object.entries(A.parts).map(([k, [v, m]]) => `<div class="pr"><div>${t(k)}<div class="bar"><i style="width:${Math.max(v / m * 100, 1)}%;background:${v / m >= .7 ? 'var(--good)' : v / m >= .4 ? 'var(--warn)' : 'var(--bad)'}"></i></div></div><span class="num">${v}/${m}</span></div>`).join('') : `<p class="muted" style="margin:0">${t(CV ? 'repEmpty' : 'cvNone')}</p>`;
+  $('checks').innerHTML = A ? A.checks.map(([k, ok, v]) => `<li><b class="${ok ? 'ok' : 'no'}">${ok ? '✓' : '✗'}</b><span>${t(k, v)}</span></li>`).join('') : '';
+  const upd = JOBS?.updated ? new Date(JOBS.updated).toLocaleString(loc(), {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}) : '';
+  if (A && A.top.length){
+    $('repNote').textContent = t('repNote', A.n, upd);
+    $('todo').innerHTML = A.missing.slice(0, 8).map(([k, p]) => { const ln = lessonFor(k); return `<li><div><div class="sk">${esc(k)}</div><div class="muted small">${t('addKw', esc(k))}${ln ? `<br>📚 ${t('learnIn', `<span class="en">${esc(ln)}</span>`)}` : ''}</div></div><span class="pct num" title="${t('inJobs', p)}">${p}%</span></li>`; }).join('') || `<li><div class="sk">🎉</div></li>`;
+    $('have').innerHTML = A.got.map(([k, p]) => `<span class="skchip">✓ ${esc(k)} <span class="num" style="opacity:.75">${p}%</span></span>`).join('') || `<span class="muted">${t('haveNone')}</span>`;
+  } else { $('repNote').textContent = ''; $('todo').innerHTML = `<li><div class="muted">${CV ? t('repEmpty') : t('cvNone')}</div></li>`; $('have').innerHTML = ''; }
+  const mine = tracksForJobs();
+  const best = A ? (JOBS.jobs || []).filter(j => mine.includes(j.track) && j.sk && j.sk.length >= 2).map(j => Object.assign({m: jobMatch(j, A)}, j)).sort((a, b) => b.m.pct - a.m.pct || String(b.posted).localeCompare(String(a.posted))).slice(0, 10) : [];
+  $('bestJobs').innerHTML = best.length ? best.map(j => `<div class="job"><div><a href="${/^https:\/\//.test(j.url) ? esc(j.url) : '#'}" target="_blank" rel="noopener">${esc(j.title)}</a><div class="meta"><b>${esc(j.company || '')}</b>${j.location ? `<span>· ${esc(j.location)}</span>` : ''}${j.m.miss.length ? `<span>· ${t('missing', esc(j.m.miss.slice(0, 3).join(', ')))}</span>` : ''}</div></div><span class="mbadge ${j.m.pct >= 70 ? 'hi' : j.m.pct >= 40 ? 'mid' : ''}">${j.m.pct}%</span></div>`).join('') : `<div class="empty">${t('matchNone')}</div>`;
+  if (A && JOBS?.updated) ls.set('rep.' + me, JOBS.updated);
+}
+function dailyReport(){
+  if (!me || !JOBS?.updated || !CV) return;
+  if (ls.get('rep.' + me) === JOBS.updated) return;
+  const A = analyze(); if (!A || !A.top.length) return;
+  const msg = t('repReady', Math.min(8, A.missing.length));
+  setTimeout(() => toast(msg), 1500); render();
+  try { if ('Notification' in window && Notification.permission === 'granted') new Notification(t('brand'), {body: msg, icon: 'icons/icon-192.png', tag: 'career-' + JOBS.updated}); } catch {}
+}
+
 let lastView = null;
 function render(force){
   if (render._q) return; render._q = requestAnimationFrame(() => { render._q = 0;
@@ -831,7 +984,7 @@ function render(force){
     $('nav').classList.toggle('hidden', !!(gate || onboard)); $('tabbar').classList.toggle('hidden', !!(gate || onboard));
     document.querySelector('.hello').classList.toggle('hidden', !!gate);
     if (gate) { $('gateMsg').textContent = denied ? t('notAllowed', authU?.email || '') : ''; return; }
-    ({today: renderToday, curriculum: renderCurr, courses: renderCourses, jobs: renderJobs, log: renderLog, team: renderTeam, goals: renderGoals})[v]();
+    ({today: renderToday, curriculum: renderCurr, courses: renderCourses, jobs: renderJobs, career: renderCareer, log: renderLog, team: renderTeam, goals: renderGoals})[v]();
   });
 }
 
@@ -875,8 +1028,8 @@ document.addEventListener('change', async e => {
   if (x.id === 'gMult') $('gMultV').textContent = x.value;
   if (x.id === 'jWhere'){ jWhere = x.value; renderJobs(); }
   if (x.dataset.f && edRows){ const i = +x.closest('tr').dataset.r, f = x.dataset.f; edRows[i][f] = f === 'min' || f === 'kind' ? +x.value || (f === 'min' ? 1 : 0) : x.value; }
-  if ((x.id === 'gPhoto' || x.id === 'nPhoto') && x.files[0]){
-    try { const p = await readPhoto(x.files[0]); if (x.id === 'gPhoto'){ saveLearner(me, {photo: p}); toast(t('t_photo')); } else { newPhoto = p; renderGoals(); } } catch { toast(t('t_badPhoto')); }
+  if ((x.id === 'gPhoto' || x.id === 'nPhoto' || x.id === 'heroPhoto') && x.files[0]){
+    try { const p = await readPhoto(x.files[0]); if (x.id !== 'nPhoto'){ saveLearner(me, {photo: p}); toast(t('t_photo')); confetti($('meAv')); } else { newPhoto = p; renderGoals(); } } catch { toast(t('t_badPhoto')); }
     x.value = '';
   }
   if ((x.id === 'xlFile' || x.id === 'edXl') && x.files[0]){
@@ -924,6 +1077,19 @@ $('nF').addEventListener('submit', e => { e.preventDefault(); const name = $('nN
   me = authU.uid; made.add(me);
   saveLearner(me, {name, tracks, goal: 180, weekly: 18, mult: 2, targets, weights: {}, habits: I[lang].hab, created: Date.now(), photo: newPhoto || undefined});
   newPhoto = null; $('nName').value = ''; toast(t('t_welcome', name)); confetti(); location.hash = 'today'; });
+
+/* ---------- career + theme events ---------- */
+$('cvFile').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; toast(t('cvReading')); try { await saveCV(await cvFromFile(f), f.name); } catch (err) { console.warn(err); toast(t('cvFail')); } });
+const cvDrop = $('cvDrop');
+['dragenter','dragover'].forEach(ev => cvDrop.addEventListener(ev, e => { e.preventDefault(); cvDrop.classList.add('over'); }));
+['dragleave','drop'].forEach(ev => cvDrop.addEventListener(ev, e => { e.preventDefault(); cvDrop.classList.remove('over'); }));
+cvDrop.addEventListener('drop', async e => { const f = e.dataTransfer.files[0]; if (!f) return; toast(t('cvReading')); try { await saveCV(await cvFromFile(f), f.name); } catch { toast(t('cvFail')); } });
+$('cvPasteBtn').addEventListener('click', () => { $('cvPasteBox').classList.toggle('hidden'); $('cvText').focus(); });
+$('cvTextSave').addEventListener('click', () => { saveCV($('cvText').value, 'CV (text)'); $('cvText').value = ''; $('cvPasteBox').classList.add('hidden'); });
+$('repScope').addEventListener('change', e => { repScope = e.target.value; renderCareer(); });
+function applyTheme(th){ document.documentElement.dataset.theme = th; $('themeBtn').textContent = th === 'dark' ? '☀️' : '🌙'; document.querySelector('meta[name=theme-color]').content = th === 'dark' ? '#0f1a38' : '#f4f7ff'; }
+$('themeBtn').addEventListener('click', () => { const th = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; ls.set('theme', th); applyTheme(th); });
+applyTheme(ls.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
 
 /* ---------- focus timer ---------- */
 function tick(){
@@ -982,7 +1148,7 @@ function connect(b){
   if (!db){ S.ready = true; $('banner').innerHTML = `<div class="panel" style="margin-bottom:18px;border-color:var(--warn)">${t('setup')}</div>`; be = null; render(); return; }
   b.onAuth(u => {
     if (!u){ authU = null; me = null; if (!denied) unsub.forEach(f => f()); render(); return; }
-    authU = u; me = u.uid; startData(); render();
+    authU = u; me = u.uid; startData(); watchCV(); loadJobs(); render();
   });
 }
 if (window.sccBackend) connect(window.sccBackend); else addEventListener('scc-backend', e => connect(e.detail), {once: true});

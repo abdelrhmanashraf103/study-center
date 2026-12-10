@@ -28,5 +28,9 @@ service cloud.firestore {
       allow create: if member() && request.resource.data.from == request.auth.uid;
       allow delete: if member() && resource.data.from == request.auth.uid;
     }
+      // Each person's CV — only its owner can read or change it.
+    match /private/{uid}/{rest=**} {
+      allow read, write: if member() && request.auth.uid == uid;
+    }
   }
 }
