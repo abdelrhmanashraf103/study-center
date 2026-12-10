@@ -59,6 +59,7 @@ button{cursor:pointer}
 .nav{display:flex;gap:4px;flex-wrap:wrap}
 .nav a{color:var(--ink2);text-decoration:none;padding:8px 11px;font-size:16px;border-radius:12px;font-weight:700;min-height:44px;display:flex;align-items:center;transition:background .2s,color .2s}
 .nav a:hover{background:rgba(37,99,235,.08);color:var(--blue)}
+.ncnt{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;border-radius:10px;background:var(--acc);color:#fff;font-size:11px;font-weight:800;padding:0 5px;margin-inline-start:4px}
 .nav a .ndot,.tabbar a .ndot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-inline-start:4px;vertical-align:top}
 .nav a[aria-current=page]{background:var(--blue);color:#fff;box-shadow:0 6px 16px rgba(37,99,235,.3)}
 .who{display:flex;align-items:center;gap:8px}
@@ -138,6 +139,7 @@ label.l{display:block;font-size:14px;color:var(--ink2);font-weight:700;margin:10
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .confetti{position:fixed;pointer-events:none;z-index:50;width:9px;height:14px;border-radius:2px;animation:boom .95s cubic-bezier(.2,.7,.3,1) forwards}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip .av{width:26px;height:26px;font-size:12px}
 .chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;min-height:42px;font-weight:700;display:inline-flex;gap:8px;align-items:center;transition:all .15s}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 @media(max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}#v-today .grid>.col:last-child{order:-1}}
@@ -326,16 +328,18 @@ label.l{display:block;font-size:14px;color:var(--ink2);font-weight:700;margin:10
 @media(max-width:520px){.atsbox{grid-template-columns:minmax(0,1fr);justify-items:center}}
 </style>
 <section id="v-career" class="view hidden">
+ <div class="chips hidden" id="carWho" style="margin-bottom:14px"></div>
  <div class="grid">
   <div class="col">
-   <div class="panel"><div class="ph"><h2 data-t="atsT"></h2><span class="muted small" id="cvMeta"></span></div>
+   <div class="panel"><div class="ph"><h2 id="atsTitle"></h2><span class="muted small" id="cvMeta"></span></div>
     <div class="atsbox"><div class="ring big"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--h0)" stroke-width="3.4"/><defs><linearGradient id="rg2" x1="0" x2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#db2777"/></linearGradient></defs><circle id="atsArc" cx="18" cy="18" r="15.9" fill="none" stroke="url(#rg2)" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="0 100"/></svg><div class="c"><b id="atsV">–</b><span class="muted small">/ 100</span></div></div>
      <div class="parts" id="atsParts"></div></div>
     <div class="drop" id="cvDrop" style="margin-top:16px"><b data-t="cvDropT"></b><p class="muted small" style="margin:6px 0 10px" data-t="cvDropS"></p>
      <label class="btn sm" style="display:inline-flex;align-items:center"><span data-t="cvChoose"></span><input type="file" id="cvFile" accept=".pdf,.docx,.txt" style="display:none"></label>
      <button class="btn ghost sm" id="cvPasteBtn" type="button" data-t="cvPaste"></button></div>
     <div id="cvPasteBox" class="hidden" style="margin-top:10px"><textarea id="cvText" style="min-height:160px"></textarea><button class="btn sm" id="cvTextSave" style="margin-top:8px" data-t="cvAnalyze"></button></div>
-    <p class="muted small" style="margin:10px 0 0" id="cvPriv" data-t="cvPrivacy"></p>
+    <p class="muted small" style="margin:10px 0 0" id="cvPriv"></p>
+    <details id="cvShow" class="hidden" style="margin-top:10px"><summary class="muted small" data-t="cvShowT"></summary><pre id="cvPre" style="white-space:pre-wrap;font:500 14px/1.5 var(--ft);background:var(--soft);border-radius:12px;padding:12px;max-height:420px;overflow:auto"></pre></details>
    </div>
    <div class="panel"><h2 style="margin-bottom:10px" data-t="checksT"></h2><ul class="checks" id="checks"></ul></div>
   </div>
@@ -344,6 +348,38 @@ label.l{display:block;font-size:14px;color:var(--ink2);font-weight:700;margin:10
    <div class="panel"><h2 style="margin-bottom:10px" data-t="haveT"></h2><div class="chips" id="have"></div></div>
    <div class="panel"><h2 data-t="matchT"></h2><div id="bestJobs"></div></div>
   </div>
+ </div>
+</section>
+
+<style>
+.chatwrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:0;height:min(72vh,720px);padding:0;overflow:hidden}
+.clist{border-inline-end:1px solid var(--line);overflow:auto}
+.citem{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;border:0;background:none;width:100%;text-align:start;border-bottom:1px solid var(--line);min-height:68px;transition:background .15s}
+.citem:hover,.citem[aria-pressed=true]{background:var(--soft)}
+.citem .av{width:46px;height:46px;font-size:18px}
+.citem .last{color:var(--ink3);font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.citem b.n{background:var(--acc);color:#fff;font-size:12px;min-width:22px;height:22px;border-radius:11px;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.thread{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0}
+.thead{display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.thead .av{width:42px;height:42px}
+.msgs{overflow:auto;padding:16px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.msg{max-width:78%;padding:9px 13px;border-radius:16px;font-weight:600;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;animation:rise .25s both;background:var(--card);border:1px solid var(--line);align-self:flex-start}
+.msg.mine{align-self:flex-end;background:var(--blue);color:#fff;border-color:transparent}
+.msg a{color:inherit;text-decoration:underline}
+.msg .who{display:block;font-size:12px;font-weight:800;color:var(--ink3);margin-bottom:2px}
+.msg .tm{display:block;font-size:11px;opacity:.7;margin-top:2px;text-align:end}
+.daysep{align-self:center;font-size:12px;font-weight:700;color:var(--ink3);background:var(--soft);border-radius:999px;padding:3px 12px;margin:8px 0}
+.compose{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--panel)}
+.compose textarea{min-height:46px;max-height:140px;resize:none}
+.cback{display:none}
+@media(max-width:760px){.chatwrap{grid-template-columns:minmax(0,1fr);height:calc(100vh - 230px)}.chatwrap.open .clist{display:none}.chatwrap:not(.open) .thread{display:none}.cback{display:inline-flex}}
+</style>
+<section id="v-chat" class="view hidden">
+ <div class="panel chatwrap" id="chatW">
+  <div class="clist" id="clist"></div>
+  <div class="thread"><div class="thead"><button class="btn ghost sm cback" id="cBack" aria-label="Back">←</button><span id="tAv"></span><div><b id="tName"></b><div class="muted small" id="tSub"></div></div></div>
+   <div class="msgs" id="msgs"></div>
+   <form class="compose" id="cForm"><textarea id="cIn" rows="1" maxlength="2000"></textarea><button class="btn" type="submit" data-t="send"></button></form></div>
  </div>
 </section>
 
@@ -436,7 +472,11 @@ label.l{display:block;font-size:14px;color:var(--ink2);font-weight:700;margin:10
   </div>
   <div class="col">
    <div class="panel" id="realP"><h2 data-t="realistic"></h2><div id="real" style="margin-top:10px"></div></div>
-   <div class="panel" id="invP"><h2 data-t="inviteT"></h2><p class="muted small" data-t="inviteS"></p><div class="row"><input type="text" id="linkBox" readonly><button class="btn ghost" id="copyLink" type="button" data-t="copyLink" style="flex:0 0 auto"></button></div>
+   <div class="panel" id="invP"><h2 data-t="inviteT"></h2><p class="muted small" data-t="inviteS"></p>
+    <form id="invF" class="row"><input type="text" id="invEmail" inputmode="email" autocomplete="off" data-tp="invPh" style="flex:2 1 220px"><button class="btn" type="submit" data-t="invAdd" style="flex:0 0 auto"></button></form>
+    <div id="memList" style="margin-top:12px"></div>
+    <div class="row" style="margin-top:12px"><input type="text" id="linkBox" readonly><button class="btn ghost" id="copyLink" type="button" data-t="copyLink" style="flex:0 0 auto"></button></div>
+    <div class="row" style="margin-top:8px"><a class="btn ghost sm" id="waShare" target="_blank" rel="noopener" style="flex:0 0 auto;text-decoration:none;display:inline-flex;align-items:center">WhatsApp</a><a class="btn ghost sm" id="mailShare" style="flex:0 0 auto;text-decoration:none;display:inline-flex;align-items:center">Email</a></div>
     <p style="margin-top:14px"><button class="btn ghost sm" id="signOut" type="button" data-t="signOut"></button> <span class="muted small" id="whoEmail"></span></p></div>
    <div class="panel" id="newP"><h2 data-t="createMine"></h2><p class="muted small" data-t="addNote"></p>
     <form id="nF"><div class="photo"><span id="nAv"></span><label class="btn ghost sm" style="display:inline-flex;align-items:center"><span data-t="addPhoto"></span><input type="file" id="nPhoto" accept="image/*"></label></div>
@@ -454,7 +494,7 @@ label.l{display:block;font-size:14px;color:var(--ink2);font-weight:700;margin:10
 /* ---------- i18n ---------- */
 const I = {
 en: {brand:'Study Command Center',install:'Install app',whereAmI:'Where am I in each track?',consistency:'Consistency',last20:'last 20 weeks',less:'less',goalMet:'goal met',focusBlock:'Focus block',start:'Start',stopSave:'Stop & save',cancel:'Cancel',last14:'Last 14 days',hoursPerDay:'hours per day',todayPlan:"Today's plan",planNote:'Your remaining minutes, split by priority and how far behind each track is.',curTitle:'Curriculum checklist',search:'Search lessons…',logTitle:'Log a study session',date:'Date',track:'Track',minutes:'Minutes',focus:'Focus (1–5)',note:'What did you learn or build?',saveSession:'Save session',sessions:'Sessions',habits:'Daily habits',editHabits:'Edit habit list',saveList:'Save list',journal:'Journal',jWins:'What did I finish today?',jBlock:'What blocked me?',jTom:'First thing tomorrow',saveJournal:'Save journal',scoreboard:'Team scoreboard',scoreNote:"everyone on this board can see each other's progress",weekly:'Weekly hours',last8:'last 8 weeks',byTrack:'Track by track',activity:'Activity',myGoals:'My goals',changePhoto:'Change photo',removePhoto:'Remove',photoNote:'Square-cropped and resized to 160 px.',name:'Name',dailyGoal:'Daily goal (min)',weeklyGoal:'Weekly goal (h)',mult:'Real study time = video time ×',multNote:'Applies to video courses: practice, notes and labs usually take 2–3× the video length. German, English, AI Automation and your own courses count study time as written.',myTracks:'My tracks — target date and priority',saveGoals:'Save goals',realistic:'Is my daily goal realistic?',addNote:'Pick your name, photo and the tracks you are studying.',addPhoto:'Add photo',create:'Create profile',
- signInT:'Sign in to your study board',signInS:"Each person signs in with their own Google account. Everyone on the board sees each other's progress; only you can change yours.",signInBtn:'Continue with Google',signOut:'Sign out',notAllowed:'This Google account is not on the board yet. Ask the owner to add {0} to the Firestore rules, then reload.',createMine:'Create your profile',inviteT:'Invite someone',inviteS:'Add their Gmail address to the list in your Firestore rules, then send them this link. They sign in and create their own profile.',copyLink:'Copy link',copied:'Link copied',setup:'<b>Setup needed.</b> Paste your Firebase settings into <code>firebase-config.js</code> — see README.',iosHint:'On iPhone: Share → Add to Home Screen',signInFail:'Sign-in did not finish — try again.',
+ signInT:'Sign in to your study board',signInS:"Each person signs in with their own Google account. Everyone on the board sees each other's progress; only you can change yours.",signInBtn:'Continue with Google',signOut:'Sign out',notAllowed:'{0} is not on this board yet. Ask a colleague to add your email from Goals → Invite, then reload.',createMine:'Create your profile',inviteT:'Invite someone',inviteS:'Add their Gmail address here, then send them the link. They sign in with Google and create their own profile.',copyLink:'Copy link',copied:'Link copied',setup:'<b>Setup needed.</b> Paste your Firebase settings into <code>firebase-config.js</code> — see README.',iosHint:'On iPhone: Share → Add to Home Screen',signInFail:'Sign-in did not finish — try again.',
  v_today:'Today',v_curriculum:'Curriculum',v_courses:'Courses',v_jobs:'Jobs',v_log:'Log',v_team:'Team',v_goals:'Goals',
  loading:'Loading your board…',connecting:'Connecting…',welcome:'Welcome — create your profile',
  morning:'Good morning',afternoon:'Good afternoon',evening:'Good evening',roadmapDone:'{0}% of your roadmap done',
@@ -476,7 +516,7 @@ en: {brand:'Study Command Center',install:'Install app',whereAmI:'Where am I in 
  cSection:'Section',cTopic:'Topic',cLesson:'Lesson',cMin:'Min',cType:'Type',own:'your course',lessonsN:'{0} lessons · {1} h',inMine:'in my tracks',
  imported:'{0} lessons found in {1} sections',impNone:'No lessons found — check the columns.',needName:'Give the course a name',courseSaved:'Course saved',courseMade:'Course created',courseDel:'Course deleted',confirmDel:'Tap again to delete this course and its progress',xlLoading:'Reading file…',
  jobsT:'Jobs today',jobSearch:'Search title or company…',jAll:'All',jSaved:'★ Saved',wAll:'Anywhere',wEgypt:'Egypt',wRemote:'Remote',wGulf:'Gulf',wEurope:'Europe',jUpd:'updated {0} · {1} jobs',jNone:'No matching jobs.',jNoData:'No jobs yet. Run the "Daily jobs" workflow once on GitHub (Actions tab) — then it runs every morning.',jNew:'new',jApplied:'applied',markApplied:'Applied',
- v_career:'Career',atsT:'My CV — ATS score',cvDropT:'Upload your CV',cvDropS:'PDF, Word (.docx) or text. It is read in your browser and compared with the jobs collected today.',cvChoose:'Choose CV',cvPaste:'Paste text instead',cvAnalyze:'Analyze',cvPrivacy:'Your CV text is saved privately to your account — only you can read it.',cvPrivLocal:'Saved on this device only. To keep it across devices, add the "private" block to your Firestore rules (see README).',cvNone:'No CV yet — upload it to get your score and today\'s skill plan.',cvReading:'Reading your CV…',cvFail:'Could not read that file — try .docx, or paste the text.',cvSaved:'CV analyzed',cvMeta:'{0} · {1} words · {2}',
+ v_career:'Career',v_chat:'Chat',meLabel:'Me',atsOf:'{0}\'s CV — ATS score',cvShowT:'Show CV text',send:'Send',chTeam:'Team room',chTeamSub:'everyone on the board',chDmSub:'private chat',chPh:'Write a message…',chEmpty:'No messages yet — say hi 👋',chPick:'Pick a conversation',chIn:'{0}: {1}',invPh:'colleague@gmail.com',invAdd:'Add colleague',invAdded:'{0} added — send them the link',invBad:'Write a valid email address',invRm:'Remove',invMembers:'Can join this board:',invOwners:'(board owners — set in Firestore rules)',invMsg:'Join our study board: {0} — sign in with your Google account ({1}).',invNoRule:'Could not save — update the Firestore rules first (see README).',atsT:'My CV — ATS score',cvDropT:'Upload your CV',cvDropS:'PDF, Word (.docx) or text. It is read in your browser and compared with the jobs collected today.',cvChoose:'Choose CV',cvPaste:'Paste text instead',cvAnalyze:'Analyze',cvPrivacy:'Your CV is saved to your account. Colleagues on this board can view it and its score.',cvPrivLocal:'(Right now it is saved on this device only — update the Firestore rules, see README.)',cvNone:'No CV yet — upload it to get your score and today\'s skill plan.',cvReading:'Reading your CV…',cvFail:'Could not read that file — try .docx, or paste the text.',cvSaved:'CV analyzed',cvMeta:'{0} · {1} words · {2}',
  pKeywords:'Keywords from today\'s jobs',pSections:'Sections',pContact:'Contact info',pImpact:'Numbers & impact',pFormat:'Length & format',
  checksT:'What the ATS checks',chk_exp:'Has an Experience section',chk_edu:'Has an Education section',chk_skills:'Has a Skills section',chk_sum:'Has a short Summary / Profile at the top',chk_proj:'Lists Projects (portfolio, GitHub)',chk_cert:'Lists Certifications / Courses',chk_email:'Email address',chk_phone:'Phone number',chk_link:'LinkedIn or GitHub link',chk_len:'Length {0} words (best 350–900)',chk_num:'{0} measurable results (aim for 6+: %, numbers, time saved)',chk_verbs:'{0} strong action verbs (built, automated, reduced…)',chk_bul:'Uses bullet points',
  todoT:'Skills to work on today',repNote:'From {0} jobs in your tracks · updated {1}',repEmpty:'No skill data yet — it appears after the next daily job run.',scAll:'All jobs',scEg:'Egypt only',inJobs:'in {0}% of jobs',addKw:'Know it? Add the word “{0}” to your CV.',learnIn:'Learn: {0}',
@@ -484,7 +524,7 @@ en: {brand:'Study Command Center',install:'Install app',whereAmI:'Where am I in 
  hab:['English: 20 new words / Anki review','English: 15 min listening or speaking','German: 15 min (Nicos Weg / Anki)','1 SQL or Python practice problem','Check today\'s jobs & apply to one'],
  tn:{da:'Data Analysis',de:'Data Engineering',ai:'AI Automation',net:'Networking',en:'English',ger:'German'}},
 ar: {brand:'مركز متابعة المذاكرة',install:'تثبيت التطبيق',whereAmI:'أنا فين في كل مسار؟',consistency:'الالتزام',last20:'آخر 20 أسبوع',less:'أقل',goalMet:'حققت الهدف',focusBlock:'جلسة تركيز',start:'ابدأ',stopSave:'إيقاف وحفظ',cancel:'إلغاء',last14:'آخر 14 يوم',hoursPerDay:'ساعات يوميًا',todayPlan:'خطة النهارده',planNote:'الدقايق الباقية من هدفك، متوزعة حسب الأولوية وحسب تأخرك في كل مسار.',curTitle:'قائمة المنهج',search:'ابحث في الدروس…',logTitle:'تسجيل جلسة مذاكرة',date:'التاريخ',track:'المسار',minutes:'الدقائق',focus:'التركيز (1–5)',note:'اتعلمت أو عملت إيه؟',saveSession:'حفظ الجلسة',sessions:'الجلسات',habits:'العادات اليومية',editHabits:'تعديل قائمة العادات',saveList:'حفظ القائمة',journal:'اليوميات',jWins:'خلّصت إيه النهارده؟',jBlock:'إيه اللي عطّلني؟',jTom:'أول حاجة بكرة',saveJournal:'حفظ اليوميات',scoreboard:'لوحة الفريق',scoreNote:'كل اللي على اللوحة بيشوفوا تقدم بعض',weekly:'الساعات الأسبوعية',last8:'آخر 8 أسابيع',byTrack:'مسار بمسار',activity:'النشاط',myGoals:'أهدافي',changePhoto:'تغيير الصورة',removePhoto:'إزالة',photoNote:'بتتقص مربع وبتتصغر لـ 160 بكسل.',name:'الاسم',dailyGoal:'الهدف اليومي (دقيقة)',weeklyGoal:'الهدف الأسبوعي (ساعة)',mult:'وقت المذاكرة الحقيقي = مدة الفيديو ×',multNote:'بيتطبق على كورسات الفيديو: التطبيق والملاحظات بتاخد 2–3 أضعاف الفيديو. الألماني والإنجليزي والأتمتة وكورساتك الخاصة متحسبين بساعات مذاكرة فعلية.',myTracks:'مساراتي — تاريخ الهدف والأولوية',saveGoals:'حفظ الأهداف',realistic:'هل هدفي اليومي واقعي؟',addNote:'اختار اسمك وصورتك والمسارات اللي بتذاكرها.',addPhoto:'إضافة صورة',create:'إنشاء البروفايل',
- signInT:'سجّل دخول للوحة المذاكرة',signInS:'كل واحد بيدخل بحساب Google بتاعه. كل اللي على اللوحة بيشوفوا تقدم بعض، ومحدش يقدر يعدّل غير تقدمه.',signInBtn:'الدخول بحساب Google',signOut:'تسجيل خروج',notAllowed:'حساب Google ده مش مضاف للوحة لسه. اطلب من صاحب اللوحة يضيف {0} في قواعد Firestore، وبعدين اعمل تحديث للصفحة.',createMine:'اعمل البروفايل بتاعك',inviteT:'دعوة شخص',inviteS:'ضيف الـ Gmail بتاعه في قائمة قواعد Firestore، وابعتله الرابط ده.',copyLink:'نسخ الرابط',copied:'الرابط اتنسخ',setup:'<b>محتاج إعداد.</b> حط إعدادات Firebase في ملف <code>firebase-config.js</code>.',iosHint:'على iPhone: Share ← Add to Home Screen',signInFail:'الدخول ماكملش — جرّب تاني.',
+ signInT:'سجّل دخول للوحة المذاكرة',signInS:'كل واحد بيدخل بحساب Google بتاعه. كل اللي على اللوحة بيشوفوا تقدم بعض، ومحدش يقدر يعدّل غير تقدمه.',signInBtn:'الدخول بحساب Google',signOut:'تسجيل خروج',notAllowed:'{0} مش مضاف للوحة لسه. اطلب من أي زميل يضيف إيميلك من الأهداف ← دعوة شخص، وبعدين اعمل تحديث للصفحة.',createMine:'اعمل البروفايل بتاعك',inviteT:'دعوة شخص',inviteS:'اكتب الـ Gmail بتاعه هنا، وابعتله الرابط. هيدخل بحساب Google ويعمل البروفايل بتاعه.',copyLink:'نسخ الرابط',copied:'الرابط اتنسخ',setup:'<b>محتاج إعداد.</b> حط إعدادات Firebase في ملف <code>firebase-config.js</code>.',iosHint:'على iPhone: Share ← Add to Home Screen',signInFail:'الدخول ماكملش — جرّب تاني.',
  v_today:'النهارده',v_curriculum:'المنهج',v_courses:'الكورسات',v_jobs:'الوظائف',v_log:'التسجيل',v_team:'الفريق',v_goals:'الأهداف',
  loading:'جاري تحميل اللوحة…',connecting:'جاري الاتصال…',welcome:'أهلًا — اعمل البروفايل بتاعك',
  morning:'صباح الخير',afternoon:'مساء الخير',evening:'مساء الخير',roadmapDone:'خلّصت {0}% من خطتك',
@@ -506,7 +546,7 @@ ar: {brand:'مركز متابعة المذاكرة',install:'تثبيت التط
  cSection:'القسم',cTopic:'الموضوع',cLesson:'الدرس',cMin:'دقيقة',cType:'النوع',own:'كورسك',lessonsN:'{0} درس · {1} ساعة',inMine:'في مساراتي',
  imported:'لقيت {0} درس في {1} قسم',impNone:'مالقيتش دروس — راجع الأعمدة.',needName:'اكتب اسم الكورس',courseSaved:'الكورس اتحفظ',courseMade:'الكورس اتعمل',courseDel:'الكورس اتحذف',confirmDel:'دوس تاني عشان تحذف الكورس وتقدمه',xlLoading:'بقرا الملف…',
  jobsT:'وظائف النهارده',jobSearch:'ابحث بالمسمى أو الشركة…',jAll:'الكل',jSaved:'★ المحفوظة',wAll:'أي مكان',wEgypt:'مصر',wRemote:'عن بعد',wGulf:'الخليج',wEurope:'أوروبا',jUpd:'آخر تحديث {0} · {1} وظيفة',jNone:'مفيش وظائف مطابقة.',jNoData:'لسه مفيش وظائف. شغّل workflow اسمه "Daily jobs" مرة من GitHub (تبويب Actions) — وبعدها هيشتغل لوحده كل يوم الصبح.',jNew:'جديدة',jApplied:'قدّمت',markApplied:'قدّمت',
- v_career:'المسار المهني',atsT:'السي في — تقييم ATS',cvDropT:'ارفع السي في بتاعك',cvDropS:'PDF أو Word (.docx) أو نص. بيتقرا جوه المتصفح وبيتقارن بوظائف النهارده.',cvChoose:'اختار السي في',cvPaste:'الصق النص بدل كده',cvAnalyze:'حلّل',cvPrivacy:'نص السي في بيتحفظ في حسابك بشكل خاص — إنت بس اللي تقدر تشوفه.',cvPrivLocal:'متحفظ على الجهاز ده بس. عشان يتحفظ على كل أجهزتك، ضيف جزء "private" في قواعد Firestore (شوف README).',cvNone:'لسه مارفعتش السي في — ارفعه عشان تاخد تقييمك وخطة مهارات النهارده.',cvReading:'بقرا السي في…',cvFail:'مقدرتش أقرا الملف — جرّب .docx أو الصق النص.',cvSaved:'السي في اتحلل',cvMeta:'{0} · {1} كلمة · {2}',
+ v_career:'المسار المهني',v_chat:'الشات',meLabel:'أنا',atsOf:'السي في بتاع {0} — تقييم ATS',cvShowT:'اعرض نص السي في',send:'إرسال',chTeam:'غرفة الفريق',chTeamSub:'كل اللي على اللوحة',chDmSub:'شات خاص',chPh:'اكتب رسالة…',chEmpty:'لسه مفيش رسايل — ابدأ وقول أهلًا 👋',chPick:'اختار محادثة',chIn:'{0}: {1}',invPh:'colleague@gmail.com',invAdd:'إضافة زميل',invAdded:'{0} اتضاف — ابعتله الرابط',invBad:'اكتب إيميل صحيح',invRm:'شيل',invMembers:'يقدروا يدخلوا اللوحة:',invOwners:'(أصحاب اللوحة — متحددين في قواعد Firestore)',invMsg:'انضم للوحة المذاكرة بتاعتنا: {0} — ادخل بحساب Google بتاعك ({1}).',invNoRule:'ماتحفظش — حدّث قواعد Firestore الأول (شوف README).',atsT:'السي في — تقييم ATS',cvDropT:'ارفع السي في بتاعك',cvDropS:'PDF أو Word (.docx) أو نص. بيتقرا جوه المتصفح وبيتقارن بوظائف النهارده.',cvChoose:'اختار السي في',cvPaste:'الصق النص بدل كده',cvAnalyze:'حلّل',cvPrivacy:'السي في بيتحفظ في حسابك، والزملاء اللي على اللوحة يقدروا يشوفوه ويشوفوا تقييمه.',cvPrivLocal:'(دلوقتي متحفظ على الجهاز ده بس — حدّث قواعد Firestore، شوف README.)',cvNone:'لسه مارفعتش السي في — ارفعه عشان تاخد تقييمك وخطة مهارات النهارده.',cvReading:'بقرا السي في…',cvFail:'مقدرتش أقرا الملف — جرّب .docx أو الصق النص.',cvSaved:'السي في اتحلل',cvMeta:'{0} · {1} كلمة · {2}',
  pKeywords:'كلمات وظائف النهارده',pSections:'الأقسام',pContact:'بيانات التواصل',pImpact:'أرقام وإنجازات',pFormat:'الطول والتنسيق',
  checksT:'نظام ATS بيدور على إيه',chk_exp:'فيه قسم الخبرة (Experience)',chk_edu:'فيه قسم التعليم (Education)',chk_skills:'فيه قسم المهارات (Skills)',chk_sum:'فيه نبذة قصيرة (Summary) في الأول',chk_proj:'فيه مشاريع (Projects / GitHub)',chk_cert:'فيه شهادات أو كورسات',chk_email:'إيميل',chk_phone:'رقم موبايل',chk_link:'لينك LinkedIn أو GitHub',chk_len:'الطول {0} كلمة (الأفضل 350–900)',chk_num:'{0} نتايج بأرقام (الهدف 6+: نسب، أرقام، وقت اتوفر)',chk_verbs:'{0} أفعال إنجاز قوية (built, automated, reduced…)',chk_bul:'فيه نقاط (bullet points)',
  todoT:'مهارات تشتغل عليها النهارده',repNote:'من {0} وظيفة في مساراتك · آخر تحديث {1}',repEmpty:'لسه مفيش بيانات مهارات — هتظهر بعد تشغيل الوظائف اليومي الجاي.',scAll:'كل الوظائف',scEg:'مصر بس',inJobs:'مطلوبة في {0}% من الوظائف',addKw:'لو بتعرفها، ضيف كلمة “{0}” في السي في.',learnIn:'اتعلمها: {0}',
@@ -530,9 +570,9 @@ for (const tr of CUR.tracks) { flatten(tr, false); T[tr.id] = tr; TIDS.push(tr.i
 const CT = {}; // CT[lid][tid] = custom track
 const trk = (lid, tid) => T[tid] || (CT[lid] || {})[tid];
 const PALETTE = ['#2563eb','#f2701e','#0d9f7f','#d4a106','#db2777','#7c3aed','#0891b2','#65a30d','#dc2626','#475569'];
-const VIEWS = [['today','M3 12h4l3-8 4 16 3-8h4'],['curriculum','M4 5h16M4 12h16M4 19h10'],['courses','M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5'],['jobs','M3 7h18v13H3zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'],['career','M9 12l2 2 4-4M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7z'],['log','M12 5v14M5 12h14'],['team','M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 3-5 6-5s6 2 6 5m2-5c3 0 6 2 6 5'],['goals','M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0-5a4 4 0 1 0 0-8 4 4 0 0 0 0 8z']];
+const VIEWS = [['today','M3 12h4l3-8 4 16 3-8h4'],['curriculum','M4 5h16M4 12h16M4 19h10'],['courses','M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5'],['jobs','M3 7h18v13H3zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'],['career','M9 12l2 2 4-4M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7z'],['chat','M21 12a8 8 0 0 1-11.8 7L3 21l2-6A8 8 0 1 1 21 12z'],['log','M12 5v14M5 12h14'],['team','M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 3-5 6-5s6 2 6 5m2-5c3 0 6 2 6 5'],['goals','M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0-5a4 4 0 1 0 0-8 4 4 0 0 0 0 8z']];
 
-const S = {learners: {}, done: {}, days: {}, cheers: [], ready: false, cheersErr: false};
+const S = {learners: {}, done: {}, days: {}, cheers: [], cvs: {}, chats: {}, members: [], ready: false, cheersErr: false};
 const made = new Set(); let db = null, be = null, authU = null, denied = false, me = null, view = 'today', curT = null, openSec = new Set(), openTop = new Set(), q = '', newPhoto = null, JOBS = null, jTrack = 'all', jWhere = 'all', jq = '', edId = null, edRows = null, imp = null, ncColor = PALETTE[5], edColor = null, delArm = 0;
 
 /* ---------- helpers ---------- */
@@ -634,9 +674,9 @@ function applyLang(){
 }
 const lastK = {};
 function renderHeader(){
-  const repNew = !!(me && CV && JOBS?.updated && ls.get('rep.' + me) !== JOBS.updated);
-  $('nav').innerHTML = VIEWS.map(([k]) => `<a href="#${k}" ${k === view ? 'aria-current="page"' : ''}>${t('v_' + k)}${k === 'career' && repNew ? '<i class="ndot"></i>' : ''}</a>`).join('');
-  $('tabbar').innerHTML = VIEWS.map(([k, p]) => `<a href="#${k}" ${k === view ? 'aria-current="page"' : ''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>${t('v_' + k)}</a>`).join('');
+  const repNew = !!(me && CV && JOBS?.updated && ls.get('rep.' + me) !== JOBS.updated), chatU = me ? chatUnread() : 0;
+  $('nav').innerHTML = VIEWS.map(([k]) => `<a href="#${k}" ${k === view ? 'aria-current="page"' : ''}>${t('v_' + k)}${k === 'career' && repNew ? '<i class="ndot"></i>' : ''}${k === 'chat' && chatU ? `<b class="ncnt">${chatU}</b>` : ''}</a>`).join('');
+  $('tabbar').innerHTML = VIEWS.map(([k, p]) => `<a href="#${k}" ${k === view ? 'aria-current="page"' : ''} style="position:relative">${k === 'chat' && chatU ? `<b class="ncnt" style="position:absolute;top:4px;inset-inline-end:10px">${chatU}</b>` : ''}<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>${t('v_' + k)}</a>`).join('');
   const has = !!(me && S.learners[me]);
   $('meChip').innerHTML = has ? avatar(me) : ''; $('bellBtn').classList.toggle('hidden', !has);
   const unread = has ? S.cheers.filter(c => c.to === me && c.at > (ls.get('seen.' + me) || 0)).length : 0;
@@ -833,7 +873,7 @@ function renderTeam(){
   $('notifBtn').classList.toggle('hidden', !('Notification' in window) || Notification.permission === 'granted');
   if (!ids.length){ $('lanes').innerHTML = `<div class="empty">${t('noLearners')}</div>`; $('feed').innerHTML = ''; $('cmp').innerHTML = ''; $('wk').innerHTML = ''; $('wkX').innerHTML = ''; return; }
   const wkm = Object.fromEntries(ids.map(id => [id, weekMin(id)])), top = Math.max(...Object.values(wkm)), lead = Object.values(wkm).filter(v => v === top).length === 1;
-  $('lanes').innerHTML = ids.map(id => `<div class="lane" style="--pc:${pColor(id)}"><div class="ph" style="margin:0"><div class="who2">${avatar(id)}<h3>${esc(L(id).name || '—')}${id === me ? ` <span class="muted small">${t('you')}</span>` : ''}</h3></div>${ids.length > 1 && top > 0 && lead && wkm[id] === top ? `<span class="lead">${t('leading')}</span>` : ''}</div>
+  $('lanes').innerHTML = ids.map(id => `<div class="lane" style="--pc:${pColor(id)}"><div class="ph" style="margin:0"><div class="who2">${avatar(id)}<div><h3>${esc(L(id).name || '—')}${id === me ? ` <span class="muted small">${t('you')}</span>` : ''}</h3>${(() => { const cv = id === me ? CV : S.cvs[id], A = cv ? analyze(cv, id) : null; return A ? `<button class="mbadge ${A.score >= 70 ? 'hi' : A.score >= 45 ? 'mid' : ''}" data-car="${esc(id)}" style="border:0;cursor:pointer;margin-top:4px">ATS ${A.score}</button>` : ''; })()}${id !== me ? ` <button class="mbadge" data-dm="${esc(id)}" style="border:0;cursor:pointer;margin-top:4px">💬 ${t('v_chat')}</button>` : ''}</div></div>${ids.length > 1 && top > 0 && lead && wkm[id] === top ? `<span class="lead">${t('leading')}</span>` : ''}</div>
     <div class="ks"><div><b class="num">${(dayMin(id, today()) / 60).toFixed(1)} ${t('h')}</b><span class="muted small">${t('tToday')}</span></div><div><b class="num">${(wkm[id] / 60).toFixed(1)} ${t('h')}</b><span class="muted small">${t('tWeek')}</span></div><div><b class="num">${streak(id)} 🔥</b><span class="muted small">${t('tStreak')}</span></div><div><b class="num">${overall(id).toFixed(1)}%</b><span class="muted small">${t('tRoad', lessonsDone(id))}</span></div></div>
     ${id !== me && me ? `<div class="cheer">${['c1','c2','c3','c4'].map(c => `<button data-cheer="${esc(id)}|${c}">${t(c)}</button>`).join('')}</div>` : ''}</div>`).join('');
   const wks = [7, 6, 5, 4, 3, 2, 1, 0], vals = wks.map(b => ids.map(id => weekMin(id, b) / 60)), mx = Math.max(1, ...vals.flat()) * 1.1;
@@ -866,7 +906,7 @@ function renderGoals(force){
   $('nAv').innerHTML = newPhoto ? `<img class="av" src="${newPhoto}" alt="">` : `<span class="av" style="background:var(--soft);color:var(--ink3)">+</span>`;
   const has = !!(me && S.learners[me]);
   $('newP').classList.toggle('hidden', has); $('invP').classList.toggle('hidden', !has); $('gP').classList.toggle('hidden', !has); $('realP').classList.toggle('hidden', !has);
-  $('linkBox').value = location.origin + location.pathname; $('whoEmail').textContent = authU?.email || '';
+  renderInvite(); $('whoEmail').textContent = authU?.email || '';
   if (!has){ if (!$('nName').value && authU?.name) $('nName').value = authU.name; return; }
   const l = L(me);
   $('gAv').innerHTML = avatar(me);
@@ -882,7 +922,7 @@ function renderGoals(force){
 }
 
 /* ---------- career: CV + ATS + daily skills plan ---------- */
-let CV = null, cvLocal = false, repScope = 'all', cvUnsub = null;
+let CV = null, cvLocal = false, repScope = 'all', cvUnsub = null, carLid = null;
 const loadScript = src => new Promise((res, rej) => { if (document.querySelector(`script[src="${src}"]`)) return res(); const sc = document.createElement('script'); sc.src = src; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
 async function cvFromFile(file){
   const name = file.name.toLowerCase();
@@ -911,14 +951,14 @@ function watchCV(){
 }
 const CVR = {exp: /(^|\n)\s*(work\s+)?(experience|employment|work history|professional experience|الخبرات?|الخبرة العملية)\b/i, edu: /(^|\n)\s*(education|academic|qualifications?|التعليم|المؤهلات?)\b/i, skills: /(^|\n)\s*((technical\s+)?skills|competencies|tech stack|المهارات)\b/i, sum: /(^|\n)\s*(summary|profile|about me|objective|نبذة|الملخص|الهدف)\b/i, proj: /(^|\n)\s*(projects?|portfolio|المشاريع|مشاريع)\b/i, cert: /(^|\n)\s*(certifications?|certificates?|licenses|courses|training|الشهادات|الدورات)\b/i};
 const VERBS = /\b(built|developed|designed|created|automated|implemented|improved|reduced|increased|optimi[sz]ed|led|managed|analy[sz]ed|delivered|launched|migrated|deployed|streamlined|configured|maintained|trained|achieved|saved|cut|grew)\b/gi;
-function tracksForJobs(){ const ts = tracksOf(me).filter(x => ['da','de','ai','net'].includes(x)); return ts.length ? ts : ['da','de','ai','net']; }
-function analyze(){
-  if (!CV || !JOBS || !JOBS.skills) return null;
-  const txt = CV.text, low = txt.toLowerCase(), words = (txt.match(/\S+/g) || []).length;
+function tracksForJobs(lid = me){ const ts = tracksOf(lid).filter(x => ['da','de','ai','net'].includes(x)); return ts.length ? ts : ['da','de','ai','net']; }
+function analyze(cv = CV, lid = me){
+  if (!cv || !cv.text || !JOBS || !JOBS.skills) return null;
+  const txt = cv.text, low = txt.toLowerCase(), words = (txt.match(/\S+/g) || []).length;
   const cat = {}; for (const [k, v] of Object.entries(JOBS.skills)) { try { cat[k] = new RegExp(v[0], 'i'); } catch {} }
   const has = new Set(Object.keys(cat).filter(k => cat[k].test(txt)));
   const dem = (JOBS.demand || {})[repScope] || {}; const agg = {}; let n = 0;
-  for (const tid of tracksForJobs()){ const d = dem[tid]; if (!d || !d.n) continue; n += d.n; for (const [k, c] of d.top) agg[k] = (agg[k] || 0) + c; }
+  for (const tid of tracksForJobs(lid)){ const d = dem[tid]; if (!d || !d.n) continue; n += d.n; for (const [k, c] of d.top) agg[k] = (agg[k] || 0) + c; }
   const top = Object.entries(agg).map(([k, c]) => [k, Math.round(c / Math.max(n, 1) * 100)]).filter(x => x[1] >= 3).sort((a, b) => b[1] - a[1]).slice(0, 20);
   const tw = top.reduce((a, x) => a + x[1], 0) || 1, kw = top.reduce((a, x) => a + (has.has(x[0]) ? x[1] : 0), 0) / tw;
   const sec = Object.fromEntries(Object.entries(CVR).map(([k, re]) => [k, re.test(txt)]));
@@ -935,32 +975,39 @@ function analyze(){
   const checks = [['chk_exp', sec.exp], ['chk_skills', sec.skills], ['chk_edu', sec.edu], ['chk_sum', sec.sum], ['chk_proj', sec.proj], ['chk_cert', sec.cert], ['chk_email', email], ['chk_phone', phone], ['chk_link', link], ['chk_len', words >= 350 && words <= 900, words], ['chk_num', nums >= 6, nums], ['chk_verbs', verbs >= 5, verbs], ['chk_bul', bullets]];
   return {score, parts, checks, top, has, n, words, missing: top.filter(x => !has.has(x[0])), got: top.filter(x => has.has(x[0]))};
 }
-function lessonFor(skill){
+function lessonFor(skill, lid = me){
   const k = skill.toLowerCase().split(/[ /(]/)[0]; if (k.length < 2) return null; const re = new RegExp('(^|[^a-z])' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z]|$)', 'i');
-  for (const tid of tracksOf(me)){ const tr = trk(me, tid), dm = doneMap(me, tid); const l = tr?.flat.find(x => !(x.key in dm) && re.test(x.title + ' ' + x.topic)); if (l) return `${tName(tid)} › ${l.title}`; }
+  for (const tid of tracksOf(lid)){ const tr = trk(lid, tid), dm = doneMap(lid, tid); const l = tr?.flat.find(x => !(x.key in dm) && re.test(x.title + ' ' + x.topic)); if (l) return `${tName(tid, lid)} › ${l.title}`; }
   return null;
 }
 function jobMatch(j, A){ if (!A || !j.sk || !j.sk.length) return null; const hit = j.sk.filter(k => A.has.has(k)); return {pct: Math.round(hit.length / j.sk.length * 100), miss: j.sk.filter(k => !A.has.has(k))}; }
 function renderCareer(){
   if (!JOBS) loadJobs();
   $('repScope').innerHTML = [['all','scAll'],['eg','scEg']].map(([v, k]) => `<option value="${v}" ${v === repScope ? 'selected' : ''}>${t(k)}</option>`).join('');
-  const A = analyze();
-  $('cvPriv').textContent = CV && cvLocal ? t('cvPrivLocal') : t('cvPrivacy');
-  $('cvMeta').textContent = CV ? t('cvMeta', CV.name, (CV.text.match(/\S+/g) || []).length, new Date(CV.at).toLocaleDateString(loc(), {day: 'numeric', month: 'short'})) : '';
+  if (!carLid || !S.learners[carLid]) carLid = me;
+  const own = carLid === me, cv = own ? CV : S.cvs[carLid];
+  $('carWho').innerHTML = order().filter(id => id === me || S.cvs[id]).map(id => `<button class="chip" data-car="${esc(id)}" aria-pressed="${id === carLid}">${avatar(id, 'av')} ${esc(id === me ? t('meLabel') : (L(id).name || '—'))}</button>`).join('');
+  $('carWho').classList.toggle('hidden', order().filter(id => id !== me && S.cvs[id]).length === 0);
+  for (const id of ['cvDrop', 'cvPasteBox', 'cvPriv']) $(id).classList.toggle('hidden', !own || (id === 'cvPasteBox' && $(id).classList.contains('hidden')));
+  $('atsTitle').textContent = own ? t('atsT') : t('atsOf', L(carLid).name || '—');
+  const A = analyze(cv, carLid);
+  $('cvPriv').textContent = t('cvPrivacy') + (cvLocal ? ' ' + t('cvPrivLocal') : '');
+  $('cvMeta').textContent = cv ? t('cvMeta', cv.name, (cv.text.match(/\S+/g) || []).length, new Date(cv.at).toLocaleDateString(loc(), {day: 'numeric', month: 'short'})) : '';
+  $('cvShow').classList.toggle('hidden', !cv); $('cvPre').textContent = cv ? cv.text : '';
   $('atsV').textContent = A ? A.score : '–';
   requestAnimationFrame(() => $('atsArc').setAttribute('stroke-dasharray', `${A ? A.score : 0} 100`));
-  $('atsParts').innerHTML = A ? Object.entries(A.parts).map(([k, [v, m]]) => `<div class="pr"><div>${t(k)}<div class="bar"><i style="width:${Math.max(v / m * 100, 1)}%;background:${v / m >= .7 ? 'var(--good)' : v / m >= .4 ? 'var(--warn)' : 'var(--bad)'}"></i></div></div><span class="num">${v}/${m}</span></div>`).join('') : `<p class="muted" style="margin:0">${t(CV ? 'repEmpty' : 'cvNone')}</p>`;
+  $('atsParts').innerHTML = A ? Object.entries(A.parts).map(([k, [v, m]]) => `<div class="pr"><div>${t(k)}<div class="bar"><i style="width:${Math.max(v / m * 100, 1)}%;background:${v / m >= .7 ? 'var(--good)' : v / m >= .4 ? 'var(--warn)' : 'var(--bad)'}"></i></div></div><span class="num">${v}/${m}</span></div>`).join('') : `<p class="muted" style="margin:0">${t(cv ? 'repEmpty' : 'cvNone')}</p>`;
   $('checks').innerHTML = A ? A.checks.map(([k, ok, v]) => `<li><b class="${ok ? 'ok' : 'no'}">${ok ? '✓' : '✗'}</b><span>${t(k, v)}</span></li>`).join('') : '';
   const upd = JOBS?.updated ? new Date(JOBS.updated).toLocaleString(loc(), {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}) : '';
   if (A && A.top.length){
     $('repNote').textContent = t('repNote', A.n, upd);
-    $('todo').innerHTML = A.missing.slice(0, 8).map(([k, p]) => { const ln = lessonFor(k); return `<li><div><div class="sk">${esc(k)}</div><div class="muted small">${t('addKw', esc(k))}${ln ? `<br>📚 ${t('learnIn', `<span class="en">${esc(ln)}</span>`)}` : ''}</div></div><span class="pct num" title="${t('inJobs', p)}">${p}%</span></li>`; }).join('') || `<li><div class="sk">🎉</div></li>`;
+    $('todo').innerHTML = A.missing.slice(0, 8).map(([k, p]) => { const ln = lessonFor(k, carLid); return `<li><div><div class="sk">${esc(k)}</div><div class="muted small">${t('addKw', esc(k))}${ln ? `<br>📚 ${t('learnIn', `<span class="en">${esc(ln)}</span>`)}` : ''}</div></div><span class="pct num" title="${t('inJobs', p)}">${p}%</span></li>`; }).join('') || `<li><div class="sk">🎉</div></li>`;
     $('have').innerHTML = A.got.map(([k, p]) => `<span class="skchip">✓ ${esc(k)} <span class="num" style="opacity:.75">${p}%</span></span>`).join('') || `<span class="muted">${t('haveNone')}</span>`;
-  } else { $('repNote').textContent = ''; $('todo').innerHTML = `<li><div class="muted">${CV ? t('repEmpty') : t('cvNone')}</div></li>`; $('have').innerHTML = ''; }
-  const mine = tracksForJobs();
+  } else { $('repNote').textContent = ''; $('todo').innerHTML = `<li><div class="muted">${cv ? t('repEmpty') : t('cvNone')}</div></li>`; $('have').innerHTML = ''; }
+  const mine = tracksForJobs(carLid);
   const best = A ? (JOBS.jobs || []).filter(j => mine.includes(j.track) && j.sk && j.sk.length >= 2).map(j => Object.assign({m: jobMatch(j, A)}, j)).sort((a, b) => b.m.pct - a.m.pct || String(b.posted).localeCompare(String(a.posted))).slice(0, 10) : [];
   $('bestJobs').innerHTML = best.length ? best.map(j => `<div class="job"><div><a href="${/^https:\/\//.test(j.url) ? esc(j.url) : '#'}" target="_blank" rel="noopener">${esc(j.title)}</a><div class="meta"><b>${esc(j.company || '')}</b>${j.location ? `<span>· ${esc(j.location)}</span>` : ''}${j.m.miss.length ? `<span>· ${t('missing', esc(j.m.miss.slice(0, 3).join(', ')))}</span>` : ''}</div></div><span class="mbadge ${j.m.pct >= 70 ? 'hi' : j.m.pct >= 40 ? 'mid' : ''}">${j.m.pct}%</span></div>`).join('') : `<div class="empty">${t('matchNone')}</div>`;
-  if (A && JOBS?.updated) ls.set('rep.' + me, JOBS.updated);
+  if (A && own && JOBS?.updated) ls.set('rep.' + me, JOBS.updated);
 }
 function dailyReport(){
   if (!me || !JOBS?.updated || !CV) return;
@@ -969,6 +1016,67 @@ function dailyReport(){
   const msg = t('repReady', Math.min(8, A.missing.length));
   setTimeout(() => toast(msg), 1500); render();
   try { if ('Notification' in window && Notification.permission === 'granted') new Notification(t('brand'), {body: msg, icon: 'icons/icon-192.png', tag: 'career-' + JOBS.updated}); } catch {}
+}
+
+/* ---------- chat ---------- */
+let chatSel = null; const chatFirst = new Set(), chatSubs = {};
+const cidFor = lid => lid === 'team' ? 'team' : [me, lid].sort().join('_');
+const chatSeen = cid => ls.get(`cs.${me}.${cid}`) || 0;
+const unreadOf = cid => (S.chats[cid] || []).filter(m => m.from !== me && m.at > chatSeen(cid)).length;
+const chatUnread = () => ['team', ...order().filter(x => x !== me)].reduce((a, x) => a + unreadOf(cidFor(x)), 0);
+function linkify(s){ return esc(s).replace(/(https:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>'); }
+function subChat(cid){
+  if (chatSubs[cid] || !db) return; chatSubs[cid] = 1;
+  unsub.push(db.collection(`chats/${cid}/messages`).orderBy('at', 'desc').limit(150).onSnapshot(sn => {
+    const list = sn.docs.map(d => Object.assign({id: d.id}, d.data())).filter(m => m && m.from && m.at).sort((a, b) => a.at - b.at);
+    const old = S.chats[cid] || []; const seenIds = new Set(old.map(m => m.id));
+    if (chatFirst.has(cid)) for (const m of list) if (!seenIds.has(m.id) && m.from !== me && !(view === 'chat' && chatSel === cid && !document.hidden)) notifyChat(m);
+    chatFirst.add(cid); S.chats[cid] = list; render();
+  }, e => console.warn('chat', cid, e)));
+}
+function notifyChat(m){ const who = L(m.from).name || '—'; toast(t('chIn', who, String(m.text).slice(0, 60)));
+  try { if ('Notification' in window && Notification.permission === 'granted' && document.hidden) new Notification(who, {body: String(m.text).slice(0, 140), icon: 'icons/icon-192.png', tag: 'chat-' + m.id}); } catch {} }
+function renderChat(){
+  const others = order().filter(x => x !== me);
+  const items = [['team', t('chTeam'), t('chTeamSub')], ...others.map(id => [id, L(id).name || '—', t('chDmSub')])];
+  if (!chatSel) chatSel = innerWidth > 760 ? 'team' : null;
+  const lastOf = cid => (S.chats[cid] || []).slice(-1)[0];
+  if (chatSel && !document.hidden){ const sc = cidFor(chatSel), lm = lastOf(sc); if (lm) ls.set(`cs.${me}.${sc}`, lm.at); }
+  items.sort((a, b) => ((lastOf(cidFor(b[0]))?.at || 0) - (lastOf(cidFor(a[0]))?.at || 0)) || (a[0] === 'team' ? -1 : 1));
+  $('clist').innerHTML = items.map(([id, name, sub]) => { const cid = cidFor(id), lm = lastOf(cid), n = unreadOf(cid);
+    return `<button class="citem" data-chat="${esc(id)}" aria-pressed="${chatSel === id}">${id === 'team' ? '<span class="av" style="background:linear-gradient(135deg,var(--p0),var(--acc))">👥</span>' : avatar(id)}<div><b>${esc(name)}</b><div class="last">${lm ? esc((lm.from === me ? (lang === 'ar' ? 'إنت: ' : 'You: ') : '') + lm.text) : esc(sub)}</div></div>${n ? `<b class="n">${n}</b>` : ''}</button>`; }).join('');
+  $('chatW').classList.toggle('open', !!chatSel);
+  if (!chatSel){ $('msgs').innerHTML = `<div class="empty">${t('chPick')}</div>`; return; }
+  const cid = cidFor(chatSel), list = S.chats[cid] || [];
+  $('tAv').innerHTML = chatSel === 'team' ? '<span class="av" style="background:linear-gradient(135deg,var(--p0),var(--acc))">👥</span>' : avatar(chatSel);
+  $('tName').textContent = chatSel === 'team' ? t('chTeam') : (L(chatSel).name || '—'); $('tSub').textContent = chatSel === 'team' ? order().map(x => L(x).name).filter(Boolean).join('، ') : t('chDmSub');
+  let h = '', lastDay = '';
+  for (const m of list){ const d = new Date(m.at), ds = dstr(d); if (ds !== lastDay){ h += `<div class="daysep">${fmtD(ds)}</div>`; lastDay = ds; }
+    const mine = m.from === me; h += `<div class="msg ${mine ? 'mine' : ''}">${!mine && chatSel === 'team' ? `<span class="who">${esc(L(m.from).name || '—')}</span>` : ''}${linkify(m.text)}<span class="tm">${d.toLocaleTimeString(loc(), {hour: '2-digit', minute: '2-digit'})}</span></div>`; }
+  const box = $('msgs'), atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80 || box.dataset.cid !== cid;
+  box.innerHTML = h || `<div class="empty">${t('chEmpty')}</div>`; box.dataset.cid = cid; if (atBottom) box.scrollTop = box.scrollHeight;
+  $('cIn').placeholder = t('chPh');
+  if (list.length && !document.hidden) ls.set(`cs.${me}.${cid}`, list[list.length - 1].at);
+}
+function sendChat(){
+  const text = $('cIn').value.trim(); if (!text || !chatSel || !me) return; const cid = cidFor(chatSel);
+  const m = {from: me, text: text.slice(0, 2000), at: Date.now()};
+  $('cIn').value = ''; $('cIn').style.height = '';
+  if (db) db.collection(`chats/${cid}/messages`).add(m).catch(e => { console.warn(e); toast(/permission/.test(e?.code || '') ? t('invNoRule') : t('t_fail')); });
+  else { (S.chats[cid] = S.chats[cid] || []).push(Object.assign({id: rid()}, m)); render(); }
+}
+
+/* ---------- invite colleagues ---------- */
+function renderInvite(){
+  const link = location.origin + location.pathname; $('linkBox').value = link;
+  const msg = t('invMsg', link, 'Google');
+  $('waShare').href = 'https://wa.me/?text=' + encodeURIComponent(msg); $('mailShare').href = 'mailto:?subject=' + encodeURIComponent(t('brand')) + '&body=' + encodeURIComponent(msg);
+  $('memList').innerHTML = `<div class="muted small" style="margin-bottom:6px"><b>${t('invMembers')}</b></div>` + (S.members.map(e => `<div class="next"><span>✉️ ${esc(e)}</span><button class="btn ghost sm" type="button" data-rmem="${esc(e)}">${t('invRm')}</button></div>`).join('') || '') + `<div class="muted small" style="margin-top:6px">${t('invOwners')}</div>`;
+}
+async function saveMembers(list){
+  const prev = S.members; S.members = [...new Set(list.map(e => e.trim().toLowerCase()).filter(Boolean))].sort(); render();
+  if (!db) return true;
+  try { await db.doc('config/members').set({emails: S.members, by: me, at: Date.now()}); return true; } catch (e) { console.warn(e); S.members = prev; render(); toast(t('invNoRule')); return false; }
 }
 
 let lastView = null;
@@ -984,7 +1092,7 @@ function render(force){
     $('nav').classList.toggle('hidden', !!(gate || onboard)); $('tabbar').classList.toggle('hidden', !!(gate || onboard));
     document.querySelector('.hello').classList.toggle('hidden', !!gate);
     if (gate) { $('gateMsg').textContent = denied ? t('notAllowed', authU?.email || '') : ''; return; }
-    ({today: renderToday, curriculum: renderCurr, courses: renderCourses, jobs: renderJobs, career: renderCareer, log: renderLog, team: renderTeam, goals: renderGoals})[v]();
+    ({today: renderToday, curriculum: renderCurr, courses: renderCourses, jobs: renderJobs, career: renderCareer, chat: renderChat, log: renderLog, team: renderTeam, goals: renderGoals})[v]();
   });
 }
 
@@ -1002,8 +1110,12 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInsta
 $('installBtn').addEventListener('click', async () => { if (!deferredInstall) return toast(t('iosHint')); deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; $('installBtn').classList.add('hidden'); });
 if (/iphone|ipad/i.test(navigator.userAgent) && !navigator.standalone) $('installBtn').classList.remove('hidden');
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-done],[data-sec],[data-top],[data-tt],[data-all],[data-del],[data-cheer],[data-addt],[data-rm],[data-ed],[data-cp],[data-rr],[data-jt],[data-sv],[data-ap]'); if (!b) return;
+  const b = e.target.closest('[data-chat],[data-dm],[data-car],[data-rmem],[data-done],[data-sec],[data-top],[data-tt],[data-all],[data-del],[data-cheer],[data-addt],[data-rm],[data-ed],[data-cp],[data-rr],[data-jt],[data-sv],[data-ap]'); if (!b) return;
   const d = b.dataset;
+  if (d.chat){ chatSel = d.chat; renderChat(); setTimeout(() => $('cIn').focus(), 50); return; }
+  if (d.dm){ chatSel = d.dm; location.hash = 'chat'; return; }
+  if (d.car){ carLid = d.car; if (view !== 'career') location.hash = 'career'; else renderCareer(); return; }
+  if (d.rmem){ saveMembers(S.members.filter(x => x !== d.rmem)); return; }
   if (d.done){ const [x, k] = d.done.split(':'); setDone(x, [k], true); confetti(b); toast(t('t_done')); }
   else if (d.sec){ openSec.has(d.sec) ? openSec.delete(d.sec) : openSec.add(d.sec); renderCurr(); }
   else if (d.top){ openTop.has(d.top) ? openTop.delete(d.top) : openTop.add(d.top); renderCurr(); }
@@ -1078,6 +1190,16 @@ $('nF').addEventListener('submit', e => { e.preventDefault(); const name = $('nN
   saveLearner(me, {name, tracks, goal: 180, weekly: 18, mult: 2, targets, weights: {}, habits: I[lang].hab, created: Date.now(), photo: newPhoto || undefined});
   newPhoto = null; $('nName').value = ''; toast(t('t_welcome', name)); confetti(); location.hash = 'today'; });
 
+/* ---------- chat + invite events ---------- */
+$('cForm').addEventListener('submit', e => { e.preventDefault(); sendChat(); });
+$('cIn').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); sendChat(); } });
+$('cIn').addEventListener('input', () => { $('cIn').style.height = 'auto'; $('cIn').style.height = Math.min($('cIn').scrollHeight, 140) + 'px'; });
+$('cBack').addEventListener('click', () => { chatSel = null; renderChat(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && view === 'chat') render(); });
+$('invF').addEventListener('submit', async e => { e.preventDefault(); const em = $('invEmail').value.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return toast(t('invBad'));
+  if (await saveMembers([...S.members, em])) { $('invEmail').value = ''; toast(t('invAdded', em)); confetti($('invF')); } });
+
 /* ---------- career + theme events ---------- */
 $('cvFile').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; toast(t('cvReading')); try { await saveCV(await cvFromFile(f), f.name); } catch (err) { console.warn(err); toast(t('cvFail')); } });
 const cvDrop = $('cvDrop');
@@ -1119,13 +1241,15 @@ function notifyCheer(c){
   try { if ('Notification' in window && Notification.permission === 'granted' && document.hidden) new Notification(t('brand'), {body: t('t_cheerIn', from, msg), icon: 'icons/icon-192.png'}); } catch {}
 }
 function startData(){
-  unsub.forEach(u => u()); unsub = []; S.learners = {}; S.done = {}; S.days = {}; S.cheers = []; S.ready = false; denied = false;
+  unsub.forEach(u => u()); unsub = []; S.learners = {}; S.done = {}; S.days = {}; S.cheers = []; S.cvs = {}; S.chats = {}; S.members = []; S.ready = false; denied = false; chatFirst.clear();
   const to = setTimeout(() => { $('sync').textContent = t('stillConn'); }, 10000);
-  const subs = {};
+  const subs = {}; for (const k in chatSubs) delete chatSubs[k];
   const follow = lid => {
     if (subs[lid]) return; subs[lid] = 1;
     unsub.push(db.collection(`learners/${lid}/done`).onSnapshot(s => { const o = {}; for (const d of s.docs) o[d.id] = Object.assign({}, (d.data() || {}).items); S.done[lid] = o; render(); }, e => console.warn(e)));
     unsub.push(db.collection(`learners/${lid}/days`).onSnapshot(s => { const o = {}; for (const d of s.docs) o[d.id] = d.data(); S.days[lid] = o; render(); }, e => console.warn(e)));
+    if (lid !== me) subChat(cidFor(lid));
+    if (lid !== me) unsub.push(db.doc(`private/${lid}/cv/main`).onSnapshot(sn => { if (sn.exists) S.cvs[lid] = sn.data(); else delete S.cvs[lid]; render(); }, () => {}));
     unsub.push(db.collection(`learners/${lid}/tracks`).onSnapshot(s => { const o = {}; for (const d of s.docs) { const v = d.data(); if (v && v.s) o[d.id] = flatten(JSON.parse(JSON.stringify(v)), true); } CT[lid] = o; render(); }, e => console.warn(e)));
   };
   unsub.push(db.collection('learners').onSnapshot(s => {
@@ -1134,6 +1258,8 @@ function startData(){
     for (const id of made) if (!o[id] && S.learners[id]) o[id] = S.learners[id];
     S.learners = o; if (!s.metadata.fromCache) S.ready = true; render();
   }, e => { clearTimeout(to); if (e && /permission/i.test(e.code || '')) { denied = true; be.signOut(true); } $('sync').textContent = t('noConn'); S.ready = true; render(); }));
+  subChat('team');
+  unsub.push(db.doc('config/members').onSnapshot(sn => { S.members = sn.exists ? ((sn.data() || {}).emails || []) : []; render(); }, () => {}));
   // all cheers, newest kept client-side (no server ordering needed)
   let firstCheers = true;
   unsub.push(db.collection('cheers').onSnapshot(s => {

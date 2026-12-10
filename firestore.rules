@@ -2,17 +2,28 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // ✏️ Put the Gmail addresses of everyone on the board here (lowercase).
+    function myEmail() { return request.auth.token.email.lower(); }
+
+    // People added from inside the app (Goals → Invite someone)
+    function invited() {
+      return exists(/databases/$(database)/documents/config/members)
+        && myEmail() in get(/databases/$(database)/documents/config/members).data.emails;
+    }
+
     function member() {
       return request.auth != null
         && request.auth.token.email_verified == true
-        && request.auth.token.email.lower() in [
-             'your.email@gmail.com',
-             'yara.email@gmail.com'
-           ];
+        && (myEmail() in [
+              'abdelrhmanashraf103@gmail.com',
+              'yaraelgammal073@gmail.com'
+            ] || invited());
     }
 
-    // Everyone on the board reads everything; each person writes only their own data.
+    // The invite list — any member can add or remove colleagues
+    match /config/members {
+      allow read, write: if member();
+    }
+
     match /learners/{uid} {
       allow read: if member();
       allow write: if member() && request.auth.uid == uid;
@@ -22,15 +33,27 @@ service cloud.firestore {
       }
     }
 
-    // Cheers: anyone on the board can send one, signed as themselves.
     match /cheers/{id} {
       allow read: if member();
       allow create: if member() && request.resource.data.from == request.auth.uid;
       allow delete: if member() && resource.data.from == request.auth.uid;
     }
-      // Each person's CV — only its owner can read or change it.
+
+    // CVs — every member can read them, only the owner can change theirs
     match /private/{uid}/{rest=**} {
-      allow read, write: if member() && request.auth.uid == uid;
+      allow read: if member();
+      allow write: if member() && request.auth.uid == uid;
+    }
+
+    // Chat — "team" room for everyone, "uidA_uidB" rooms only for those two people
+    match /chats/{cid}/messages/{mid} {
+      allow read: if member() && (cid == 'team' || request.auth.uid in cid.split('_'));
+      allow create: if member()
+        && (cid == 'team' || request.auth.uid in cid.split('_'))
+        && request.resource.data.from == request.auth.uid
+        && request.resource.data.text is string
+        && request.resource.data.text.size() <= 2000;
+      allow delete: if member() && resource.data.from == request.auth.uid;
     }
   }
 }
