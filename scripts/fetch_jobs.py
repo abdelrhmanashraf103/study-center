@@ -156,6 +156,16 @@ def norm_date(v) -> str:
     return s[:19] + ("Z" if len(s) >= 19 else "")
 
 
+def clean_text(html) -> str:
+    """Job description as plain text (kept short) — used by the app to tailor a CV to one job."""
+    t = re.sub(r"<(br|/p|/li|/h\d)[^>]*>", "\n", str(html or ""), flags=re.I)
+    t = re.sub(r"<li[^>]*>", "\n• ", t, flags=re.I)
+    t = re.sub(r"<[^>]+>", " ", t)
+    t = re.sub(r"&nbsp;|&#160;", " ", t).replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">").replace("&#39;", "'").replace("&quot;", '"')
+    t = re.sub(r"[ \t]+", " ", t)
+    return re.sub(r"\n\s*\n+", "\n", t).strip()
+
+
 def job(src: str, raw_id, title, company, location, url, posted, remote=False, extra="", desc="") -> dict | None:
     title = re.sub(r"\s+", " ", str(title or "")).strip()
     url = str(url or "").strip()
@@ -167,7 +177,8 @@ def job(src: str, raw_id, title, company, location, url, posted, remote=False, e
     jid = hashlib.md5(f"{src}|{raw_id or url}".encode()).hexdigest()[:14]
     return {"id": jid, "title": title[:160], "company": str(company or "")[:80], "location": str(location or ("Remote" if remote else ""))[:80],
             "remote": bool(remote), "url": url, "posted": norm_date(posted), "source": src, "track": track,
-            "sk": skills_in(title + " " + re.sub(r"<[^>]+>", " ", str(desc or "")) + " " + str(extra or ""))[:20]}
+            "sk": skills_in(title + " " + re.sub(r"<[^>]+>", " ", str(desc or "")) + " " + str(extra or ""))[:20],
+            "d": clean_text(desc)[:1800]}
 
 
 def _jsearch_items(data):

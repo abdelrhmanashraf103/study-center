@@ -349,6 +349,41 @@ label.l{display:block;font-size:14px;color:var(--ink2);font-weight:700;margin:10
    <div class="panel"><h2 data-t="matchT"></h2><div id="bestJobs"></div></div>
   </div>
  </div>
+
+ <style>
+ .apps{display:grid;gap:8px}
+ .app{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;transition:transform .15s,box-shadow .15s}
+ .app:hover{transform:translateY(-2px);box-shadow:var(--shh)}
+ .app b{font-weight:800}
+ .delta{font-weight:800;font-size:15px;white-space:nowrap}
+ .stat{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--ink2)}
+ .stat.applied{background:#dbeafe;color:#1d4ed8}.stat.interview{background:var(--warn-bg);color:var(--warn)}.stat.offer{background:var(--good-bg);color:var(--good)}.stat.rejected{background:var(--bad-bg);color:var(--bad)}
+ :root[data-theme=dark] .stat.applied{background:#172d57;color:#8fb4ff}
+ .tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;margin-top:12px}
+ .tgrid textarea{min-height:430px;font:500 15px/1.55 var(--ft)}
+ .scorebar{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--soft);border-radius:16px;padding:14px 18px;margin-top:12px}
+ .bignum{font-size:44px;font-weight:800;line-height:1}
+ .arrow{font-size:26px;color:var(--ink3)}
+ .kwc{display:inline-flex;align-items:center;gap:6px;border:1.5px dashed var(--acc);color:var(--acc);background:var(--acc-bg);border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px;cursor:pointer;transition:transform .15s}
+ .kwc:hover{transform:scale(1.05)}
+ .kwc.ok{border-style:solid;border-color:transparent;background:var(--good-bg);color:var(--good);cursor:default}
+ .tips{margin:8px 0 0;padding-inline-start:20px;font-weight:600}
+ .tips li{margin:4px 0}
+ @media(max-width:860px){.tgrid{grid-template-columns:minmax(0,1fr)}.tgrid textarea{min-height:300px}}
+ </style>
+ <div class="panel" style="margin-top:20px" id="appsP"><div class="ph"><h2 data-t="tailorT"></h2><button class="btn sm" id="newApp" type="button" data-t="newApp"></button></div>
+  <p class="muted small" style="margin:0 0 10px" data-t="tailorNote"></p><div class="apps" id="apps"></div></div>
+ <div class="panel hidden" style="margin-top:20px" id="tailP">
+  <div class="ph"><h2 id="tpTitle"></h2><div class="row" style="flex:0 1 auto"><select class="f" id="tpStatus" style="width:auto;min-height:40px"></select><button class="btn ghost sm" id="tpClose" data-t="close"></button></div></div>
+  <div class="row"><div><label class="l" for="tpJob" data-t="tpJobT"></label><input type="text" id="tpJob" maxlength="160"></div><div><label class="l" for="tpCo" data-t="tpCoT"></label><input type="text" id="tpCo" maxlength="80"></div><div><label class="l" for="tpUrl" data-t="tpUrlT"></label><input type="text" id="tpUrl" maxlength="400" placeholder="https://"></div></div>
+  <div class="scorebar"><div><div class="muted small" data-t="tpBefore"></div><div class="bignum num" id="tpB">–</div></div><span class="arrow">→</span><div><div class="muted small" data-t="tpNow"></div><div class="bignum num" id="tpN" style="color:var(--acc)">–</div></div><div style="flex:1 1 260px"><div class="muted small" data-t="tpMissing"></div><div class="chips" id="tpMiss" style="margin-top:6px"></div></div></div>
+  <ul class="tips" id="tpTips"></ul>
+  <div class="tgrid">
+   <div><label class="l" for="tpJD" data-t="tpJDT"></label><textarea id="tpJD" data-tp="tpJDPh"></textarea></div>
+   <div><label class="l" for="tpCV" data-t="tpCVT"></label><textarea id="tpCV"></textarea></div>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="tpSave" data-t="tpSave" style="flex:0 0 auto"></button><button class="btn ghost" id="tpCopy" data-t="tpCopy" style="flex:0 0 auto"></button><button class="btn ghost" id="tpDl" data-t="tpDl" style="flex:0 0 auto"></button><button class="btn ghost" id="tpMain" data-t="tpMain" style="flex:0 0 auto"></button><button class="btn danger" id="tpDel" data-t="tpDel" style="flex:0 0 auto"></button></div>
+ </div>
 </section>
 
 <style>
@@ -516,7 +551,7 @@ en: {brand:'Study Command Center',install:'Install app',whereAmI:'Where am I in 
  cSection:'Section',cTopic:'Topic',cLesson:'Lesson',cMin:'Min',cType:'Type',own:'your course',lessonsN:'{0} lessons · {1} h',inMine:'in my tracks',
  imported:'{0} lessons found in {1} sections',impNone:'No lessons found — check the columns.',needName:'Give the course a name',courseSaved:'Course saved',courseMade:'Course created',courseDel:'Course deleted',confirmDel:'Tap again to delete this course and its progress',xlLoading:'Reading file…',
  jobsT:'Jobs today',jobSearch:'Search title or company…',jAll:'All',jSaved:'★ Saved',wAll:'Anywhere',wEgypt:'Egypt',wRemote:'Remote',wGulf:'Gulf',wEurope:'Europe',jUpd:'updated {0} · {1} jobs',jNone:'No matching jobs.',jNoData:'No jobs yet. Run the "Daily jobs" workflow once on GitHub (Actions tab) — then it runs every morning.',jNew:'new',jApplied:'applied',markApplied:'Applied',
- v_career:'Career',v_chat:'Chat',meLabel:'Me',atsOf:'{0}\'s CV — ATS score',cvShowT:'Show CV text',send:'Send',chTeam:'Team room',chTeamSub:'everyone on the board',chDmSub:'private chat',chPh:'Write a message…',chEmpty:'No messages yet — say hi 👋',chPick:'Pick a conversation',chIn:'{0}: {1}',invPh:'colleague@gmail.com',invAdd:'Add colleague',invAdded:'{0} added — send them the link',invBad:'Write a valid email address',invRm:'Remove',invMembers:'Can join this board:',invOwners:'(board owners — set in Firestore rules)',invOnlyOwners:'Only the board owners can add or remove colleagues — ask them in the chat.',invMsg:'Join our study board: {0} — sign in with your Google account ({1}).',invNoRule:'Could not save — update the Firestore rules first (see README).',atsT:'My CV — ATS score',cvDropT:'Upload your CV',cvDropS:'PDF, Word (.docx) or text. It is read in your browser and compared with the jobs collected today.',cvChoose:'Choose CV',cvPaste:'Paste text instead',cvAnalyze:'Analyze',cvPrivacy:'Your CV is saved to your account. Colleagues on this board can view it and its score.',cvPrivLocal:'(Right now it is saved on this device only — update the Firestore rules, see README.)',cvNone:'No CV yet — upload it to get your score and today\'s skill plan.',cvReading:'Reading your CV…',cvFail:'Could not read that file — try .docx, or paste the text.',cvSaved:'CV analyzed',cvMeta:'{0} · {1} words · {2}',
+ v_career:'Career',v_chat:'Chat',tailorT:'Tailor my CV to a job',newApp:'+ Paste a job',tailorNote:'Paste any job description (LinkedIn, Wuzzuf, email…) or press “Tailor CV” on a job in the Jobs page. You get a copy of your CV to edit, and the match updates as you type.',tpJobT:'Job title',tpCoT:'Company',tpUrlT:'Job link',tpBefore:'Your main CV',tpNow:'This version',tpMissing:'Missing from your CV — tap to add to Skills',tpJDT:'Job description',tpJDPh:'Paste the full job description here…',tpCVT:'Your CV for this job (edit freely)',tpSave:'Save version',tpCopy:'Copy CV',tpDl:'Download .txt',tpMain:'Make it my main CV',tpDel:'Delete',tpSaved:'Saved',tpCopied:'CV copied — paste it into your Word template',tpDelOk:'Deleted',tpMainOk:'Main CV updated',tpNoCV:'Upload your main CV first (above).',tpNoJD:'Paste the job description to see the match.',tpEmpty:'No tailored CVs yet.',st_draft:'Draft',st_applied:'Applied',st_interview:'Interview',st_offer:'Offer',st_rejected:'Rejected',tip_title:'Put the exact job title “{0}” in your Summary line.',tip_years:'The job asks for {0}+ years — state your years of experience clearly.',tip_skill:'Show “{0}” inside an Experience bullet with a result, not only in Skills.',tip_num:'Add numbers to your bullets (%, hours saved, users, reports).',tip_ok:'Strong match — check spelling and send it!',tip_kw:'Use these exact words from the job: {0}.',tailor:'Tailor CV',meLabel:'Me',atsOf:'{0}\'s CV — ATS score',cvShowT:'Show CV text',send:'Send',chTeam:'Team room',chTeamSub:'everyone on the board',chDmSub:'private chat',chPh:'Write a message…',chEmpty:'No messages yet — say hi 👋',chPick:'Pick a conversation',chIn:'{0}: {1}',invPh:'colleague@gmail.com',invAdd:'Add colleague',invAdded:'{0} added — send them the link',invBad:'Write a valid email address',invRm:'Remove',invMembers:'Can join this board:',invOwners:'(board owners — set in Firestore rules)',invOnlyOwners:'Only the board owners can add or remove colleagues — ask them in the chat.',invMsg:'Join our study board: {0} — sign in with your Google account ({1}).',invNoRule:'Could not save — update the Firestore rules first (see README).',atsT:'My CV — ATS score',cvDropT:'Upload your CV',cvDropS:'PDF, Word (.docx) or text. It is read in your browser and compared with the jobs collected today.',cvChoose:'Choose CV',cvPaste:'Paste text instead',cvAnalyze:'Analyze',cvPrivacy:'Your CV is saved to your account. Colleagues on this board can view it and its score.',cvPrivLocal:'(Right now it is saved on this device only — update the Firestore rules, see README.)',cvNone:'No CV yet — upload it to get your score and today\'s skill plan.',cvReading:'Reading your CV…',cvFail:'Could not read that file — try .docx, or paste the text.',cvSaved:'CV analyzed',cvMeta:'{0} · {1} words · {2}',
  pKeywords:'Keywords from today\'s jobs',pSections:'Sections',pContact:'Contact info',pImpact:'Numbers & impact',pFormat:'Length & format',
  checksT:'What the ATS checks',chk_exp:'Has an Experience section',chk_edu:'Has an Education section',chk_skills:'Has a Skills section',chk_sum:'Has a short Summary / Profile at the top',chk_proj:'Lists Projects (portfolio, GitHub)',chk_cert:'Lists Certifications / Courses',chk_email:'Email address',chk_phone:'Phone number',chk_link:'LinkedIn or GitHub link',chk_len:'Length {0} words (best 350–900)',chk_num:'{0} measurable results (aim for 6+: %, numbers, time saved)',chk_verbs:'{0} strong action verbs (built, automated, reduced…)',chk_bul:'Uses bullet points',
  todoT:'Skills to work on today',repNote:'From {0} jobs in your tracks · updated {1}',repEmpty:'No skill data yet — it appears after the next daily job run.',scAll:'All jobs',scEg:'Egypt only',inJobs:'in {0}% of jobs',addKw:'Know it? Add the word “{0}” to your CV.',learnIn:'Learn: {0}',
@@ -546,7 +581,7 @@ ar: {brand:'مركز متابعة المذاكرة',install:'تثبيت التط
  cSection:'القسم',cTopic:'الموضوع',cLesson:'الدرس',cMin:'دقيقة',cType:'النوع',own:'كورسك',lessonsN:'{0} درس · {1} ساعة',inMine:'في مساراتي',
  imported:'لقيت {0} درس في {1} قسم',impNone:'مالقيتش دروس — راجع الأعمدة.',needName:'اكتب اسم الكورس',courseSaved:'الكورس اتحفظ',courseMade:'الكورس اتعمل',courseDel:'الكورس اتحذف',confirmDel:'دوس تاني عشان تحذف الكورس وتقدمه',xlLoading:'بقرا الملف…',
  jobsT:'وظائف النهارده',jobSearch:'ابحث بالمسمى أو الشركة…',jAll:'الكل',jSaved:'★ المحفوظة',wAll:'أي مكان',wEgypt:'مصر',wRemote:'عن بعد',wGulf:'الخليج',wEurope:'أوروبا',jUpd:'آخر تحديث {0} · {1} وظيفة',jNone:'مفيش وظائف مطابقة.',jNoData:'لسه مفيش وظائف. شغّل workflow اسمه "Daily jobs" مرة من GitHub (تبويب Actions) — وبعدها هيشتغل لوحده كل يوم الصبح.',jNew:'جديدة',jApplied:'قدّمت',markApplied:'قدّمت',
- v_career:'المسار المهني',v_chat:'الشات',meLabel:'أنا',atsOf:'السي في بتاع {0} — تقييم ATS',cvShowT:'اعرض نص السي في',send:'إرسال',chTeam:'غرفة الفريق',chTeamSub:'كل اللي على اللوحة',chDmSub:'شات خاص',chPh:'اكتب رسالة…',chEmpty:'لسه مفيش رسايل — ابدأ وقول أهلًا 👋',chPick:'اختار محادثة',chIn:'{0}: {1}',invPh:'colleague@gmail.com',invAdd:'إضافة زميل',invAdded:'{0} اتضاف — ابعتله الرابط',invBad:'اكتب إيميل صحيح',invRm:'شيل',invMembers:'يقدروا يدخلوا اللوحة:',invOwners:'(أصحاب اللوحة — متحددين في قواعد Firestore)',invOnlyOwners:'أصحاب اللوحة بس هما اللي يقدروا يضيفوا أو يشيلوا زملاء — اطلب منهم في الشات.',invMsg:'انضم للوحة المذاكرة بتاعتنا: {0} — ادخل بحساب Google بتاعك ({1}).',invNoRule:'ماتحفظش — حدّث قواعد Firestore الأول (شوف README).',atsT:'السي في — تقييم ATS',cvDropT:'ارفع السي في بتاعك',cvDropS:'PDF أو Word (.docx) أو نص. بيتقرا جوه المتصفح وبيتقارن بوظائف النهارده.',cvChoose:'اختار السي في',cvPaste:'الصق النص بدل كده',cvAnalyze:'حلّل',cvPrivacy:'السي في بيتحفظ في حسابك، والزملاء اللي على اللوحة يقدروا يشوفوه ويشوفوا تقييمه.',cvPrivLocal:'(دلوقتي متحفظ على الجهاز ده بس — حدّث قواعد Firestore، شوف README.)',cvNone:'لسه مارفعتش السي في — ارفعه عشان تاخد تقييمك وخطة مهارات النهارده.',cvReading:'بقرا السي في…',cvFail:'مقدرتش أقرا الملف — جرّب .docx أو الصق النص.',cvSaved:'السي في اتحلل',cvMeta:'{0} · {1} كلمة · {2}',
+ v_career:'المسار المهني',v_chat:'الشات',tailorT:'فصّل السي في على وظيفة',newApp:'+ الصق وظيفة',tailorNote:'الصق وصف أي وظيفة (LinkedIn، Wuzzuf، إيميل…) أو دوس “فصّل السي في” جنب أي وظيفة في صفحة الوظائف. هتاخد نسخة من السي في تعدّل فيها، ونسبة التطابق بتتحدث وإنت بتكتب.',tpJobT:'المسمى الوظيفي',tpCoT:'الشركة',tpUrlT:'رابط الوظيفة',tpBefore:'السي في الأساسي',tpNow:'النسخة دي',tpMissing:'ناقص من السي في — دوس عشان تضيفه للمهارات',tpJDT:'وصف الوظيفة',tpJDPh:'الصق وصف الوظيفة كامل هنا…',tpCVT:'السي في بتاعك للوظيفة دي (عدّل براحتك)',tpSave:'احفظ النسخة',tpCopy:'انسخ السي في',tpDl:'نزّل .txt',tpMain:'خليه السي في الأساسي',tpDel:'حذف',tpSaved:'اتحفظ',tpCopied:'السي في اتنسخ — الصقه في قالب الـ Word بتاعك',tpDelOk:'اتحذف',tpMainOk:'السي في الأساسي اتحدث',tpNoCV:'ارفع السي في الأساسي الأول (فوق).',tpNoJD:'الصق وصف الوظيفة عشان تشوف التطابق.',tpEmpty:'لسه مفيش نسخ متفصّلة.',st_draft:'مسودة',st_applied:'قدّمت',st_interview:'مقابلة',st_offer:'عرض',st_rejected:'اترفض',tip_title:'حط المسمى الوظيفي بالظبط “{0}” في سطر الـ Summary.',tip_years:'الوظيفة طالبة {0}+ سنين خبرة — اكتب عدد سنين خبرتك بوضوح.',tip_skill:'ورّي “{0}” جوه نقطة في الخبرة ومعاها نتيجة، مش في المهارات بس.',tip_num:'ضيف أرقام في النقاط (نسب، ساعات اتوفرت، مستخدمين، تقارير).',tip_ok:'تطابق قوي — راجع الإملاء وقدّم!',tip_kw:'استخدم الكلمات دي بالظبط من الوظيفة: {0}.',tailor:'فصّل السي في',meLabel:'أنا',atsOf:'السي في بتاع {0} — تقييم ATS',cvShowT:'اعرض نص السي في',send:'إرسال',chTeam:'غرفة الفريق',chTeamSub:'كل اللي على اللوحة',chDmSub:'شات خاص',chPh:'اكتب رسالة…',chEmpty:'لسه مفيش رسايل — ابدأ وقول أهلًا 👋',chPick:'اختار محادثة',chIn:'{0}: {1}',invPh:'colleague@gmail.com',invAdd:'إضافة زميل',invAdded:'{0} اتضاف — ابعتله الرابط',invBad:'اكتب إيميل صحيح',invRm:'شيل',invMembers:'يقدروا يدخلوا اللوحة:',invOwners:'(أصحاب اللوحة — متحددين في قواعد Firestore)',invOnlyOwners:'أصحاب اللوحة بس هما اللي يقدروا يضيفوا أو يشيلوا زملاء — اطلب منهم في الشات.',invMsg:'انضم للوحة المذاكرة بتاعتنا: {0} — ادخل بحساب Google بتاعك ({1}).',invNoRule:'ماتحفظش — حدّث قواعد Firestore الأول (شوف README).',atsT:'السي في — تقييم ATS',cvDropT:'ارفع السي في بتاعك',cvDropS:'PDF أو Word (.docx) أو نص. بيتقرا جوه المتصفح وبيتقارن بوظائف النهارده.',cvChoose:'اختار السي في',cvPaste:'الصق النص بدل كده',cvAnalyze:'حلّل',cvPrivacy:'السي في بيتحفظ في حسابك، والزملاء اللي على اللوحة يقدروا يشوفوه ويشوفوا تقييمه.',cvPrivLocal:'(دلوقتي متحفظ على الجهاز ده بس — حدّث قواعد Firestore، شوف README.)',cvNone:'لسه مارفعتش السي في — ارفعه عشان تاخد تقييمك وخطة مهارات النهارده.',cvReading:'بقرا السي في…',cvFail:'مقدرتش أقرا الملف — جرّب .docx أو الصق النص.',cvSaved:'السي في اتحلل',cvMeta:'{0} · {1} كلمة · {2}',
  pKeywords:'كلمات وظائف النهارده',pSections:'الأقسام',pContact:'بيانات التواصل',pImpact:'أرقام وإنجازات',pFormat:'الطول والتنسيق',
  checksT:'نظام ATS بيدور على إيه',chk_exp:'فيه قسم الخبرة (Experience)',chk_edu:'فيه قسم التعليم (Education)',chk_skills:'فيه قسم المهارات (Skills)',chk_sum:'فيه نبذة قصيرة (Summary) في الأول',chk_proj:'فيه مشاريع (Projects / GitHub)',chk_cert:'فيه شهادات أو كورسات',chk_email:'إيميل',chk_phone:'رقم موبايل',chk_link:'لينك LinkedIn أو GitHub',chk_len:'الطول {0} كلمة (الأفضل 350–900)',chk_num:'{0} نتايج بأرقام (الهدف 6+: نسب، أرقام، وقت اتوفر)',chk_verbs:'{0} أفعال إنجاز قوية (built, automated, reduced…)',chk_bul:'فيه نقاط (bullet points)',
  todoT:'مهارات تشتغل عليها النهارده',repNote:'من {0} وظيفة في مساراتك · آخر تحديث {1}',repEmpty:'لسه مفيش بيانات مهارات — هتظهر بعد تشغيل الوظائف اليومي الجاي.',scAll:'كل الوظائف',scEg:'مصر بس',inJobs:'مطلوبة في {0}% من الوظائف',addKw:'لو بتعرفها، ضيف كلمة “{0}” في السي في.',learnIn:'اتعلمها: {0}',
@@ -849,7 +884,7 @@ function renderJobs(){
   rows.sort((a, b) => String(b.posted || b.at || '').localeCompare(String(a.posted || a.at || '')));
   $('jobList').innerHTML = !list.length && jTrack !== 'saved' ? `<div class="empty">${t('jNoData')}</div>` : rows.slice(0, 150).map(j => { const sv = saved[j.id]; const url = /^https:\/\//.test(j.url || '') ? j.url : '#';
     return `<div class="job"><div><a href="${esc(url)}" target="_blank" rel="noopener">${esc(j.title)}</a><div class="meta"><b>${esc(j.company || '')}</b>${j.location ? `<span>· ${esc(j.location)}</span>` : ''}${j.track && T[j.track] ? `<span class="tag" style="background:${tColor(j.track)}22;color:var(--ink)">${esc(tName(j.track))}</span>` : ''}${j.source ? `<span class="tag">${esc(j.source)}</span>` : ''}${j.first === td || (j.posted || '').slice(0, 10) === td ? `<span class="tag new">${t('jNew')}</span>` : ''}${sv?.applied ? `<span class="tag" style="background:var(--good-bg);color:var(--good)">✓ ${t('jApplied')}</span>` : ''}</div></div>
-    <div class="row" style="flex-wrap:nowrap;gap:6px">${(() => { const m = jobMatch(j, AJ); return m ? `<span class="mbadge ${m.pct >= 70 ? 'hi' : m.pct >= 40 ? 'mid' : ''}" title="CV match">${m.pct}%</span>` : ''; })()}${sv ? `<button class="btn ghost sm" data-ap="${esc(j.id)}">${sv.applied ? '↺' : t('markApplied')}</button>` : ''}<button class="star" data-sv="${esc(j.id)}" aria-pressed="${!!sv}" aria-label="save">${sv ? '★' : '☆'}</button></div></div>`; }).join('') || `<div class="empty">${t('jNone')}</div>`;
+    <div class="row" style="flex-wrap:nowrap;gap:6px">${(() => { const m = jobMatch(j, AJ); return m ? `<span class="mbadge ${m.pct >= 70 ? 'hi' : m.pct >= 40 ? 'mid' : ''}" title="CV match">${m.pct}%</span>` : ''; })()}${sv ? `<button class="btn ghost sm" data-ap="${esc(j.id)}">${sv.applied ? '↺' : t('markApplied')}</button>` : ''}<button class="btn ghost sm" data-tailor="${esc(j.id)}">${t('tailor')}</button><button class="star" data-sv="${esc(j.id)}" aria-pressed="${!!sv}" aria-label="save">${sv ? '★' : '☆'}</button></div></div>`; }).join('') || `<div class="empty">${t('jNone')}</div>`;
 }
 
 /* ---------- log ---------- */
@@ -1006,8 +1041,9 @@ function renderCareer(){
   } else { $('repNote').textContent = ''; $('todo').innerHTML = `<li><div class="muted">${cv ? t('repEmpty') : t('cvNone')}</div></li>`; $('have').innerHTML = ''; }
   const mine = tracksForJobs(carLid);
   const best = A ? (JOBS.jobs || []).filter(j => mine.includes(j.track) && j.sk && j.sk.length >= 2).map(j => Object.assign({m: jobMatch(j, A)}, j)).sort((a, b) => b.m.pct - a.m.pct || String(b.posted).localeCompare(String(a.posted))).slice(0, 10) : [];
-  $('bestJobs').innerHTML = best.length ? best.map(j => `<div class="job"><div><a href="${/^https:\/\//.test(j.url) ? esc(j.url) : '#'}" target="_blank" rel="noopener">${esc(j.title)}</a><div class="meta"><b>${esc(j.company || '')}</b>${j.location ? `<span>· ${esc(j.location)}</span>` : ''}${j.m.miss.length ? `<span>· ${t('missing', esc(j.m.miss.slice(0, 3).join(', ')))}</span>` : ''}</div></div><span class="mbadge ${j.m.pct >= 70 ? 'hi' : j.m.pct >= 40 ? 'mid' : ''}">${j.m.pct}%</span></div>`).join('') : `<div class="empty">${t('matchNone')}</div>`;
+  $('bestJobs').innerHTML = best.length ? best.map(j => `<div class="job"><div><a href="${/^https:\/\//.test(j.url) ? esc(j.url) : '#'}" target="_blank" rel="noopener">${esc(j.title)}</a><div class="meta"><b>${esc(j.company || '')}</b>${j.location ? `<span>· ${esc(j.location)}</span>` : ''}${j.m.miss.length ? `<span>· ${t('missing', esc(j.m.miss.slice(0, 3).join(', ')))}</span>` : ''}</div></div><div class="row" style="flex-wrap:nowrap;gap:6px;flex:0 0 auto"><span class="mbadge ${j.m.pct >= 70 ? 'hi' : j.m.pct >= 40 ? 'mid' : ''}">${j.m.pct}%</span>${carLid === me ? `<button class="btn ghost sm" data-tailor="${esc(j.id)}">${t('tailor')}</button>` : ''}</div></div>`).join('') : `<div class="empty">${t('matchNone')}</div>`;
   if (A && own && JOBS?.updated) ls.set('rep.' + me, JOBS.updated);
+  renderApps();
 }
 function dailyReport(){
   if (!me || !JOBS?.updated || !CV) return;
@@ -1083,6 +1119,76 @@ async function saveMembers(list){
   try { await db.doc('config/members').set({emails: S.members, by: me, at: Date.now()}); return true; } catch (e) { console.warn(e); S.members = prev; render(); toast(t('invNoRule')); return false; }
 }
 
+/* ---------- tailor CV to one job ---------- */
+let APPS = {}, appSel = null, appsUnsub = null, tpTimer = null;
+const STOP = new Set('the and for with you your our are will have has this that from into able ability about across all also any as at be by can etc experience experienced work working team teams role job years year strong skills skill knowledge using use used including include such well other who what when where which within plus preferred required requirements responsibilities responsible must should would could may more most new good great excellent we us they their them its it is in on of to or an a not but if so per via based level senior junior lead mid m w d f x position candidate candidates opportunity company business support help make ensure provide develop development data information join looking offer benefits salary days day time full part remote hybrid office location environment please apply application english german arabic'.split(' '));
+function jdKeywords(jd){
+  const toks = (jd.toLowerCase().match(/[a-z][a-z0-9+#.\-]{1,}/g) || []).map(w => w.replace(/[.\-]+$/, '')).filter(w => w.length > 2 && !STOP.has(w));
+  const c = {}; toks.forEach(w => c[w] = (c[w] || 0) + 1);
+  for (let i = 0; i < toks.length - 1; i++){ const bg = toks[i] + ' ' + toks[i + 1]; c[bg] = (c[bg] || 0) + 1.5; }
+  return Object.entries(c).filter(([w, n]) => n >= 2).sort((a, b) => b[1] - a[1]).slice(0, 24).map(x => x[0]);
+}
+function tailorScore(cvText, jd, title){
+  if (!cvText || !jd || jd.trim().length < 40 || !JOBS?.skills) return null;
+  const cv = cvText.toLowerCase(), cat = {}; for (const [k, v] of Object.entries(JOBS.skills)) { try { cat[k] = new RegExp(v[0], 'i'); } catch {} }
+  const need = Object.keys(cat).filter(k => cat[k].test(jd + ' ' + (title || ''))), miss = need.filter(k => !cat[k].test(cvText));
+  const skillNames = new Set(need.map(k => k.toLowerCase()));
+  const kws = jdKeywords(jd).filter(w => !skillNames.has(w)), kwMiss = kws.filter(w => !cv.includes(w));
+  const tw = String(title || '').toLowerCase().replace(/\(.*?\)|senior|junior|lead|sr\.?|jr\.?|m\/w\/d|all genders/g, ' ').split(/[^a-z0-9+#]+/).filter(w => w.length > 2 && !STOP.has(w));
+  const titleHit = tw.length ? tw.filter(w => cv.includes(w)).length / tw.length : 1;
+  const sc = need.length ? (need.length - miss.length) / need.length : 1, kc = kws.length ? (kws.length - kwMiss.length) / kws.length : 1;
+  const yrs = (jd.match(/(\d{1,2})\s*\+?\s*(?:-\s*\d+\s*)?years?/i) || [])[1];
+  return {score: Math.round(sc * 60 + kc * 25 + titleHit * 15), need, miss, kwMiss: kwMiss.slice(0, 10), titleHit, title, yrs};
+}
+function watchApps(){
+  if (appsUnsub) { appsUnsub(); appsUnsub = null; } APPS = ls.get('apps.' + me) || {};
+  if (!db || !me) return;
+  appsUnsub = db.collection(`private/${me}/apps`).onSnapshot(sn => { const o = {}; for (const d of sn.docs) o[d.id] = d.data(); for (const k in APPS) if (!o[k] && APPS[k].pending) o[k] = APPS[k]; APPS = o; ls.set('apps.' + me, APPS); render(); }, e => console.warn('apps', e));
+}
+function saveApp(id, a){
+  a.updated = Date.now(); APPS[id] = Object.assign({}, a, {pending: true}); ls.set('apps.' + me, APPS); render();
+  if (db) write(`private/${me}/apps/${id}`, () => db.doc(`private/${me}/apps/${id}`).set(Object.assign({}, a, {pending: false})));
+}
+function newApp(from){
+  if (!CV) { toast(t('tpNoCV')); return; }
+  const id = 'a' + Date.now().toString(36) + rid().slice(0, 3);
+  const a = Object.assign({title: '', company: '', url: '', jd: '', cv: CV.text, status: 'draft', created: Date.now()}, from || {});
+  saveApp(id, a); appSel = id; carLid = me; if (view !== 'career') location.hash = 'career'; else renderCareer();
+  setTimeout(() => { $('tailP').scrollIntoView({behavior: 'smooth', block: 'start'}); (a.jd ? $('tpCV') : $('tpJD')).focus(); }, 250);
+}
+function renderApps(){
+  const own = carLid === me; $('appsP').classList.toggle('hidden', !own); if (!own) { $('tailP').classList.add('hidden'); return; }
+  const list = Object.entries(APPS).sort((a, b) => (b[1].updated || 0) - (a[1].updated || 0));
+  $('apps').innerHTML = list.map(([id, a]) => { const b0 = tailorScore(CV?.text, a.jd, a.title), b1 = tailorScore(a.cv, a.jd, a.title);
+    return `<div class="app" data-app="${esc(id)}"><div><b>${esc(a.title || '—')}</b><div class="muted small">${esc(a.company || '')}</div></div><span class="stat ${esc(a.status)}">${t('st_' + (a.status || 'draft'))}</span><span class="delta num">${b0 && b1 ? `${b0.score}% → <span style="color:var(--acc)">${b1.score}%</span>` : '–'}</span></div>`; }).join('') || `<div class="empty">${CV ? t('tpEmpty') : t('tpNoCV')}</div>`;
+  const a = appSel && APPS[appSel]; $('tailP').classList.toggle('hidden', !a); if (!a) return;
+  $('tpTitle').textContent = a.title || t('tailorT');
+  if ($('tpStatus').dataset.k !== appSel + lang + a.status) { $('tpStatus').innerHTML = ['draft','applied','interview','offer','rejected'].map(k => `<option value="${k}" ${a.status === k ? 'selected' : ''}>${t('st_' + k)}</option>`).join(''); $('tpStatus').dataset.k = appSel + lang + a.status; }
+  for (const [id, k] of [['tpJob','title'],['tpCo','company'],['tpUrl','url'],['tpJD','jd'],['tpCV','cv']]) if ($(id).dataset.app !== appSel) { $(id).value = a[k] || ''; $(id).dataset.app = appSel; }
+  tailorLive();
+}
+function tailorLive(){
+  const jd = $('tpJD').value, title = $('tpJob').value, b0 = tailorScore(CV?.text, jd, title), b1 = tailorScore($('tpCV').value, jd, title);
+  $('tpB').textContent = b0 ? b0.score + '%' : '–'; $('tpN').textContent = b1 ? b1.score + '%' : '–';
+  if (!b1){ $('tpMiss').innerHTML = `<span class="muted small">${t('tpNoJD')}</span>`; $('tpTips').innerHTML = ''; return; }
+  $('tpMiss').innerHTML = [...b1.miss.map(k => `<button class="kwc" data-kw="${esc(k)}">+ ${esc(k)}</button>`), ...b1.need.filter(k => !b1.miss.includes(k)).map(k => `<span class="kwc ok">✓ ${esc(k)}</span>`)].join('');
+  const tips = [];
+  if (b1.titleHit < 1 && title) tips.push(t('tip_title', esc(title)));
+  if (b1.yrs) tips.push(t('tip_years', esc(b1.yrs)));
+  if (b1.kwMiss.length) tips.push(t('tip_kw', b1.kwMiss.slice(0, 8).map(esc).join(', ')));
+  const top = b1.need.find(k => !b1.miss.includes(k)); if (top) tips.push(t('tip_skill', esc(top)));
+  if ((($('tpCV').value.match(/\b\d+(\.\d+)?\s?%|\b\d{2,}\b/g)) || []).length < 6) tips.push(t('tip_num'));
+  if (b1.score >= 80) tips.unshift(t('tip_ok'));
+  $('tpTips').innerHTML = tips.map(x => `<li>${x}</li>`).join('');
+}
+function addKeyword(k){
+  const ta = $('tpCV'), lines = ta.value.split('\n'), i = lines.findIndex(l => /^\s*((technical\s+)?skills|competencies|المهارات)\b/i.test(l));
+  if (i >= 0){ let j = i + 1; while (j < lines.length && !lines[j].trim()) j++; if (j < lines.length && !/^\s*[A-Z][A-Z &]{3,}$/.test(lines[j])) lines[j] = lines[j].replace(/[\s,]*$/, '') + ', ' + k; else lines.splice(i + 1, 0, k); ta.value = lines.join('\n'); }
+  else ta.value = ta.value.replace(/\s*$/, '') + '\n\nSKILLS\n' + k;
+  tailorLive(); clearTimeout(tpTimer); tpTimer = setTimeout(saveFromEditor, 800);
+}
+function saveFromEditor(){ const a = appSel && APPS[appSel]; if (!a) return; saveApp(appSel, Object.assign({}, a, {title: $('tpJob').value.trim(), company: $('tpCo').value.trim(), url: $('tpUrl').value.trim(), jd: $('tpJD').value.slice(0, 20000), cv: $('tpCV').value.slice(0, 60000), status: $('tpStatus').value})); }
+
 let lastView = null;
 function render(force){
   if (render._q) return; render._q = requestAnimationFrame(() => { render._q = 0;
@@ -1114,8 +1220,11 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInsta
 $('installBtn').addEventListener('click', async () => { if (!deferredInstall) return toast(t('iosHint')); deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; $('installBtn').classList.add('hidden'); });
 if (/iphone|ipad/i.test(navigator.userAgent) && !navigator.standalone) $('installBtn').classList.remove('hidden');
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-chat],[data-dm],[data-car],[data-rmem],[data-done],[data-sec],[data-top],[data-tt],[data-all],[data-del],[data-cheer],[data-addt],[data-rm],[data-ed],[data-cp],[data-rr],[data-jt],[data-sv],[data-ap]'); if (!b) return;
+  const b = e.target.closest('[data-tailor],[data-app],[data-kw],[data-chat],[data-dm],[data-car],[data-rmem],[data-done],[data-sec],[data-top],[data-tt],[data-all],[data-del],[data-cheer],[data-addt],[data-rm],[data-ed],[data-cp],[data-rr],[data-jt],[data-sv],[data-ap]'); if (!b) return;
   const d = b.dataset;
+  if (d.tailor){ const j = (JOBS?.jobs || []).find(x => x.id === d.tailor) || Object.assign({id: d.tailor}, (L(me).saved || {})[d.tailor] || {}); newApp({title: j.title || '', company: j.company || '', url: j.url || '', jd: j.d || (j.sk ? j.sk.join(', ') : ''), job: j.id}); return; }
+  if (d.app){ appSel = d.app; renderApps(); setTimeout(() => $('tailP').scrollIntoView({behavior: 'smooth', block: 'start'}), 60); return; }
+  if (d.kw){ addKeyword(d.kw); return; }
   if (d.chat){ chatSel = d.chat; renderChat(); setTimeout(() => $('cIn').focus(), 50); return; }
   if (d.dm){ chatSel = d.dm; location.hash = 'chat'; return; }
   if (d.car){ carLid = d.car; if (view !== 'career') location.hash = 'career'; else renderCareer(); return; }
@@ -1193,6 +1302,18 @@ $('nF').addEventListener('submit', e => { e.preventDefault(); const name = $('nN
   me = authU.uid; made.add(me);
   saveLearner(me, {name, tracks, goal: 180, weekly: 18, mult: 2, targets, weights: {}, habits: I[lang].hab, created: Date.now(), photo: newPhoto || undefined});
   newPhoto = null; $('nName').value = ''; toast(t('t_welcome', name)); confetti(); location.hash = 'today'; });
+
+/* ---------- tailor events ---------- */
+$('newApp').addEventListener('click', () => newApp());
+for (const id of ['tpJob','tpCo','tpUrl','tpJD','tpCV']) $(id).addEventListener('input', () => { tailorLive(); clearTimeout(tpTimer); tpTimer = setTimeout(saveFromEditor, 1200); });
+$('tpStatus').addEventListener('change', () => { saveFromEditor(); if ($('tpStatus').value === 'offer') confetti($('tpStatus')); });
+$('tpSave').addEventListener('click', () => { saveFromEditor(); toast(t('tpSaved')); confetti($('tpSave')); });
+$('tpClose').addEventListener('click', () => { saveFromEditor(); appSel = null; for (const id of ['tpJob','tpCo','tpUrl','tpJD','tpCV']) $(id).dataset.app = ''; renderApps(); });
+$('tpCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('tpCV').value); toast(t('tpCopied')); } catch { $('tpCV').select(); } });
+$('tpDl').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([$('tpCV').value], {type: 'text/plain;charset=utf-8'})); a.download = ('CV - ' + ($('tpJob').value || 'job') + ' - ' + ($('tpCo').value || '')).replace(/[^\w؀-ۿ .-]+/g, ' ').trim() + '.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); });
+$('tpMain').addEventListener('click', () => { saveCV($('tpCV').value, (CV?.name || 'CV') + ' ✎'); toast(t('tpMainOk')); });
+let tpDelArm = 0;
+$('tpDel').addEventListener('click', () => { if (Date.now() - tpDelArm > 4000){ tpDelArm = Date.now(); return toast(t('confirmDel')); } const id = appSel; delete APPS[id]; ls.set('apps.' + me, APPS); appSel = null; for (const x of ['tpJob','tpCo','tpUrl','tpJD','tpCV']) $(x).dataset.app = ''; if (db) write(`private/${me}/apps/${id}`, () => db.doc(`private/${me}/apps/${id}`).delete()); toast(t('tpDelOk')); render(); });
 
 /* ---------- chat + invite events ---------- */
 $('cForm').addEventListener('submit', e => { e.preventDefault(); sendChat(); });
@@ -1278,7 +1399,7 @@ function connect(b){
   if (!db){ S.ready = true; $('banner').innerHTML = `<div class="panel" style="margin-bottom:18px;border-color:var(--warn)">${t('setup')}</div>`; be = null; render(); return; }
   b.onAuth(u => {
     if (!u){ authU = null; me = null; if (!denied) unsub.forEach(f => f()); render(); return; }
-    authU = u; me = u.uid; startData(); watchCV(); loadJobs(); render();
+    authU = u; me = u.uid; startData(); watchCV(); watchApps(); loadJobs(); render();
   });
 }
 if (window.sccBackend) connect(window.sccBackend); else addEventListener('scc-backend', e => connect(e.detail), {once: true});
