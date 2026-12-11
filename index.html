@@ -512,7 +512,28 @@ label.l{display:block;font-size:14px;color:var(--ink2);font-weight:700;margin:10
 @media(max-width:600px){.cmp .r{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="v-team" class="view hidden">
+ <style>
+ .stpods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;margin-top:14px}
+ .pod{text-align:center;background:var(--soft);border-radius:18px;padding:14px 10px;animation:rise .5s both}
+ .pod .av{width:64px;height:64px;font-size:24px;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;border-radius:50%;object-fit:cover;color:#fff;font-weight:800}
+ .pod.p1{background:linear-gradient(160deg,#fef3c7,#fde68a);padding-top:22px}.pod.p1 .av{width:84px;height:84px;box-shadow:0 0 0 4px #f59e0b}
+ :root[data-theme=dark] .pod.p1{background:linear-gradient(160deg,#3b2f0b,#57430e)}
+ .pod b{display:block;font-weight:800;font-size:16px}.pod .m{font-size:28px;line-height:1}.pod .pts{font-weight:800;color:var(--acc)}
+ .ctab{width:100%;border-collapse:collapse;margin-top:6px}
+ .ctab th{text-align:start;font-size:13px;color:var(--ink3);font-weight:700;padding:8px 6px;border-bottom:1.5px solid var(--line)}
+ .ctab td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle;font-weight:600}
+ .ctab .who3{display:flex;align-items:center;gap:8px;min-width:0}.ctab .who3 .av{width:34px;height:34px;font-size:14px;flex:0 0 34px}
+ .ccount{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:30px;padding:0 10px;border-radius:999px;background:var(--acc-bg);color:var(--acc);font-weight:800}
+ @media(max-width:600px){.ctab{table-layout:fixed}.ctab th:nth-child(2),.ctab td:nth-child(2){width:78px}.ctab .who3>span:last-child{white-space:nowrap}.stpods{gap:6px}.pod .av{width:48px;height:48px}.pod.p1 .av{width:62px;height:62px}.pod b{font-size:14px}.ctab .hm{display:none}}
+ </style>
  <div class="col">
+  <div class="panel" id="stats"><div class="ph"><h2 data-t="stT"></h2><div class="chips" id="stPer"></div></div>
+   <div class="kpis" id="stK" style="margin-top:6px"></div>
+   <h3 style="margin:22px 0 0;font-size:18px;font-weight:800" data-t="stTop"></h3><p class="muted small" style="margin:4px 0 0" id="stRule"></p>
+   <div class="stpods" id="stPod"></div>
+   <h3 style="margin:24px 0 4px;font-size:18px;font-weight:800" data-t="stCourses"></h3>
+   <table class="ctab"><thead><tr><th data-t="stCourse"></th><th data-t="stLearners"></th><th data-t="stTopC"></th><th class="hm" data-t="stPts"></th></tr></thead><tbody id="stC"></tbody></table>
+  </div>
   <div class="panel"><div class="ph"><h2 data-t="scoreboard"></h2><span class="muted small" data-t="scoreNote"></span></div><div class="lanes" id="lanes"></div></div>
   <div class="grid">
    <div class="col">
@@ -581,7 +602,7 @@ en: {brand:'Study Command Center',install:'Install app',whereAmI:'Where am I in 
  s_good:'on track',s_warn:'slightly behind',s_bad:'behind',s_none:'no pace yet',s_done:'done',ofMin:'of {0} min',goal:'goal',startWith:'start with',planDone:'Goal met for today. Nice work! 🎉',
  source:'Source',contentH:'h of content',markTopic:'Mark topic done',k0:'lesson',k1:'lab',k2:'break/fix',k3:'project',
  noSess:'No sessions on this day yet.',del:'Delete',todayN:'{0}/{1} today',
- noLearners:'No learners yet.',you:'(you)',leading:'leading this week 🏆',tToday:'today',tWeek:'this week',tStreak:'day streak',tRoad:'roadmap · {0} lessons',thisWk:'this wk',
+ noLearners:'No learners yet.',stT:'📊 Platform stats',stP_wk:'This week',stP_mo:'This month',stP_all:'All time',stK_l:'learners on the platform',stK_a:'active · {0}',stK_h:'hours studied · {0}',stK_c:'courses being studied',stTop:'🏆 Top learners on the platform',stRule:'Points = 1 per study minute + 20 per completed lesson · {0} lessons completed in this period',stCourses:'📚 Courses',stCourse:'Course',stLearners:'Learners',stTopC:'Top learner',stPts:'Points',stPtsU:'pts',stLes:'lessons',stTie:'(tie)',stNoAct:'No activity in this period',stNone:'No study activity in this period yet — log a session to take the lead!',you:'(you)',leading:'leading this week 🏆',tToday:'today',tWeek:'this week',tStreak:'day streak',tRoad:'roadmap · {0} lessons',thisWk:'this wk',
  e_study:'studied <b>{0} min</b> of {1}',e_journal:'journal: “{0}”',e_done:'finished <b>{0}</b> {2} in {1}',e_cheer:'sent {0} {1}',e_cheerMe:'sent you {0}',feedEmpty:'Nothing yet — log a session to start the feed.',item1:'item',itemN:'items',
  c1:'👏 Great job',c2:'🔥 Keep going',c3:'💪 You got this',c4:'☕ Take a break',
  neededAll:'needed per day for all targets',goalOk:'your goal — enough',goalLow:'your goal — below what targets need',actual:'actual pace (14 days) · {0}% of needed',
@@ -611,7 +632,7 @@ ar: {brand:'مركز متابعة المذاكرة',install:'تثبيت التط
  s_good:'ماشي صح',s_warn:'متأخر شوية',s_bad:'متأخر',s_none:'لسه مفيش معدل',s_done:'خلص',ofMin:'من {0} دقيقة',goal:'الهدف',startWith:'ابدأ بـ',planDone:'حققت هدف النهارده. عاش! 🎉',
  source:'المصدر',contentH:'ساعة محتوى',markTopic:'علّم الموضوع كله خلص',k0:'درس',k1:'لاب',k2:'إصلاح',k3:'مشروع',
  noSess:'مفيش جلسات في اليوم ده لسه.',del:'حذف',todayN:'{0}/{1} النهارده',
- noLearners:'مفيش متعلمين لسه.',you:'(إنت)',leading:'متصدر الأسبوع 🏆',tToday:'النهارده',tWeek:'الأسبوع ده',tStreak:'أيام متتالية',tRoad:'من الخطة · {0} درس',thisWk:'الأسبوع ده',
+ noLearners:'مفيش متعلمين لسه.',stT:'📊 إحصائيات المنصة',stP_wk:'الأسبوع ده',stP_mo:'الشهر ده',stP_all:'من البداية',stK_l:'متعلم على المنصة',stK_a:'نشيطين · {0}',stK_h:'ساعات مذاكرة · {0}',stK_c:'كورس بيتذاكر',stTop:'🏆 الأوائل على المنصة',stRule:'النقاط = نقطة لكل دقيقة مذاكرة + 20 نقطة لكل درس خلّصته · {0} درس اتخلّص في الفترة دي',stCourses:'📚 الكورسات',stCourse:'الكورس',stLearners:'المتعلمين',stTopC:'الأول في الكورس',stPts:'النقاط',stPtsU:'نقطة',stLes:'درس',stTie:'(تعادل)',stNoAct:'مفيش نشاط في الفترة دي',stNone:'لسه مفيش مذاكرة في الفترة دي — سجّل جلسة وخد المركز الأول!',you:'(إنت)',leading:'متصدر الأسبوع 🏆',tToday:'النهارده',tWeek:'الأسبوع ده',tStreak:'أيام متتالية',tRoad:'من الخطة · {0} درس',thisWk:'الأسبوع ده',
  e_study:'ذاكر <b>{0} دقيقة</b> {1}',e_journal:'كتب في اليوميات: “{0}”',e_done:'خلّص <b>{0}</b> {2} في {1}',e_cheer:'بعت لـ {0}: {1}',e_cheerMe:'بعتلك: {0}',feedEmpty:'لسه مفيش نشاط — سجّل جلسة عشان تبدأ.',item1:'عنصر',itemN:'عناصر',
  c1:'👏 عاش',c2:'🔥 كمّل',c3:'💪 إنت قدها',c4:'☕ خد بريك',
  neededAll:'المطلوب يوميًا لكل الأهداف',goalOk:'هدفك — كفاية',goalLow:'هدفك — أقل من المطلوب',actual:'معدلك الفعلي (14 يوم) · {0}% من المطلوب',
@@ -951,6 +972,7 @@ function renderLog(){
 /* ---------- team ---------- */
 function renderTeam(){
   const ids = order();
+  renderStats();
   $('notifBtn').classList.toggle('hidden', !('Notification' in window) || Notification.permission === 'granted');
   if (!ids.length){ $('lanes').innerHTML = `<div class="empty">${t('noLearners')}</div>`; $('feed').innerHTML = ''; $('cmp').innerHTML = ''; $('wk').innerHTML = ''; $('wkX').innerHTML = ''; return; }
   const wkm = Object.fromEntries(ids.map(id => [id, weekMin(id)])), top = Math.max(...Object.values(wkm)), lead = Object.values(wkm).filter(v => v === top).length === 1;
@@ -980,6 +1002,42 @@ function renderTeam(){
   $('feed').innerHTML = ev.slice(0, 40).map(e => `<li class="${e.mine ? 'me2' : ''}">${avatar(e.id)}<div><b>${esc(L(e.id).name || '—')}</b> ${e.txt}<div class="muted small">${e.day ? new Date(e.at).toLocaleDateString(loc(), {day: 'numeric', month: 'short'}) : new Date(e.at).toLocaleString(loc(), {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})}</div></div></li>`).join('') || `<li class="muted">${t('feedEmpty')}</li>`;
   if (me) ls.set('seen.' + me, Date.now());
 }
+
+
+/* ---------- platform stats: learners, learners per course, top learners ---------- */
+let stPer = ls.get('stPer') || 'wk';
+function perFrom(){ const n = new Date(); if (stPer === 'wk') return dstr(addD(n, -((n.getDay() + 6) % 7))); if (stPer === 'mo') return dstr(new Date(n.getFullYear(), n.getMonth(), 1)); return '0000'; }
+function pts(lid, tid){
+  const from = perFrom(); let min = 0, les = 0;
+  for (const [d, x] of Object.entries(daysOf(lid))) if (d >= from) for (const s of x.sessions || []) if (!tid || s.track === tid) min += +s.min || 0;
+  for (const x of tid ? [tid] : Object.keys(S.done[lid] || {})) for (const d of Object.values(doneMap(lid, x))) if (String(d) >= from) les++;
+  return {min, les, pts: Math.round(min + les * 20)};
+}
+const byPts = (a, b) => b.p.pts - a.p.pts || b.p.les - a.p.les || String(L(a.id).name).localeCompare(String(L(b.id).name));
+function renderStats(){
+  const ids = order();
+  $('stPer').innerHTML = ['wk', 'mo', 'all'].map(k => `<button class="chip" data-stp="${k}" aria-pressed="${k === stPer}">${t('stP_' + k)}</button>`).join('');
+  const all = ids.map(id => ({id, p: pts(id)})).sort(byPts);
+  const active = all.filter(x => x.p.min > 0 || x.p.les > 0).length, hrs = all.reduce((a, x) => a + x.p.min, 0) / 60, les = all.reduce((a, x) => a + x.p.les, 0);
+  const courses = {};
+  for (const id of ids) for (const x of tracksOf(id)){
+    const key = T[x] ? x : 'c:' + tName(x, id).toLowerCase().trim();
+    (courses[key] = courses[key] || {name: tName(x, id), color: tColor(x, id), m: []}).m.push({id, tid: x});
+  }
+  const list = Object.values(courses).sort((a, b) => b.m.length - a.m.length || a.name.localeCompare(b.name));
+  $('stK').innerHTML = [[ids.length, t('stK_l'), 'var(--blue)'], [active, t('stK_a', t('stP_' + stPer)), 'var(--good)'], [hrs.toFixed(1) + ' ' + t('h'), t('stK_h', t('stP_' + stPer)), 'var(--acc)'], [list.length, t('stK_c'), 'var(--warn)']]
+    .map(([b, sub, c], i) => `<div class="kpi" style="--c:${c};--i:${i}"><b class="num">${esc(b)}</b><span>${esc(sub)}</span></div>`).join('');
+  $('stRule').textContent = t('stRule', les);
+  const top3 = all.filter(x => x.p.pts > 0).slice(0, 3);
+  const pod = (x, r) => x ? `<div class="pod p${r}"><div class="m">${['🥇','🥈','🥉'][r - 1]}</div>${avatar(x.id)}<b>${esc(L(x.id).name || '—')}${x.id === me ? ` <span class="muted small">${t('you')}</span>` : ''}</b><div class="pts num">${x.p.pts} ${t('stPtsU')}</div><div class="muted small">${(x.p.min / 60).toFixed(1)} ${t('h')} · ${x.p.les} ${t('stLes')}</div></div>` : '<div></div>';
+  $('stPod').innerHTML = top3.length ? pod(top3[1], 2) + pod(top3[0], 1) + pod(top3[2], 3) : `<div class="empty" style="grid-column:1/-1">${t('stNone')}</div>`;
+  $('stC').innerHTML = list.map(c => {
+    const r = c.m.map(m => ({id: m.id, p: pts(m.id, m.tid)})).sort(byPts), w = r[0] && r[0].p.pts > 0 ? r[0] : null, tie = w && r[1] && r[1].p.pts === w.p.pts;
+    return `<tr><td><span style="display:flex;gap:8px;align-items:center"><i class="dot" style="background:${c.color}"></i>${esc(c.name)}</span></td><td><span class="ccount num" title="${esc(c.m.map(m => L(m.id).name).join(', '))}">${c.m.length}</span></td>
+     <td>${w ? `<span class="who3">🏆 ${avatar(w.id)}<span style="min-width:0;overflow:hidden;text-overflow:ellipsis">${esc(L(w.id).name || '—')}${tie ? ` <span class="muted small">${t('stTie')}</span>` : ''}</span></span>` : `<span class="muted small">${t('stNoAct')}</span>`}</td>
+     <td class="hm num">${w ? `${w.p.pts} <span class="muted small">(${(w.p.min / 60).toFixed(1)} ${t('h')} · ${w.p.les} ${t('stLes')})</span>` : '–'}</td></tr>`; }).join('') || `<tr><td colspan="4" class="muted">${t('noLearners')}</td></tr>`;
+}
+$('stats').addEventListener('click', e => { const b = e.target.closest('[data-stp]'); if (!b) return; stPer = b.dataset.stp; ls.set('stPer', stPer); renderStats(); });
 
 /* ---------- goals ---------- */
 function renderGoals(force){
