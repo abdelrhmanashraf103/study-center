@@ -1,370 +1,375 @@
 {
-"updated": "2026-12-16T00:39:55Z",
+"updated": "2026-12-16T15:34:51Z",
 "sources": {
 "jsearch": 22,
 "jobicy": 22,
 "remotive": 0,
-"arbeitnow": 90
+"arbeitnow": 74
 },
 "demand": {
 "all": {
 "da": {
-"n": 87,
+"n": 97,
 "top": [
 [
 "Communication",
-57,
-66
+62,
+64
 ],
 [
 "SQL",
-43,
+48,
 49
 ],
 [
 "English",
-41,
-47
+48,
+49
 ],
 [
 "Data visualization",
-39,
-45
+43,
+44
 ],
 [
 "Python",
-31,
-36
-],
-[
-"Statistics",
-27,
-31
+36,
+37
 ],
 [
 "REST APIs",
-27,
+31,
+32
+],
+[
+"Statistics",
+30,
 31
 ],
 [
 "German",
-27,
-31
+29,
+30
 ],
 [
 "Excel",
-25,
+28,
 29
 ],
 [
 "LLMs",
-20,
+22,
 23
 ],
 [
 "Power BI",
-19,
+21,
 22
 ],
 [
 "Tableau",
-19,
+21,
 22
 ],
 [
 "Agile / Scrum",
-15,
-17
+17,
+18
 ],
 [
 "Looker",
-12,
+15,
+15
+],
+[
+"dbt",
+14,
 14
 ],
 [
 "A/B testing",
-12,
-14
-],
-[
-"dbt",
-12,
-14
-],
-[
-"Snowflake",
-11,
+13,
 13
 ],
 [
-"Data modeling",
-10,
-11
+"Snowflake",
+12,
+12
 ],
 [
 "R",
-9,
-10
+11,
+11
+],
+[
+"Data modeling",
+11,
+11
 ],
 [
 "AWS",
+11,
+11
+],
+[
+"BigQuery",
 9,
-10
+9
+],
+[
+"n8n",
+9,
+9
 ],
 [
 "GCP",
-8,
+9,
 9
+],
+[
+"Machine Learning",
+8,
+8
 ],
 [
 "Data warehousing",
 8,
-9
-],
-[
-"Git",
-7,
-8
-],
-[
-"n8n",
-7,
-8
-],
-[
-"Databricks",
-7,
 8
 ]
 ]
 },
 "de": {
-"n": 90,
+"n": 97,
 "top": [
 [
 "SQL",
-76,
-84
+80,
+82
 ],
 [
 "Python",
-67,
+72,
 74
 ],
 [
 "ETL",
-59,
-66
+63,
+65
 ],
 [
 "Communication",
-48,
-53
+50,
+52
 ],
 [
 "Data warehousing",
-45,
-50
+49,
+51
 ],
 [
 "REST APIs",
-43,
-48
+44,
+45
 ],
 [
 "Azure",
-41,
-46
+42,
+43
 ],
 [
 "English",
-38,
-42
+40,
+41
 ],
 [
 "Git",
-35,
+39,
+40
+],
+[
+"CI/CD",
+38,
 39
 ],
 [
 "Data modeling",
-34,
-38
-],
-[
-"CI/CD",
-34,
+37,
 38
 ],
 [
 "dbt",
-33,
+36,
 37
+],
+[
+"AWS",
+33,
+34
 ],
 [
 "Spark",
 32,
-36
-],
-[
-"AWS",
-31,
-34
+33
 ],
 [
 "Databricks",
 29,
-32
+30
 ],
 [
 "GCP",
 29,
-32
+30
+],
+[
+"Machine Learning",
+29,
+30
 ],
 [
 "Airflow",
 29,
-32
-],
-[
-"Machine Learning",
-27,
 30
 ],
 [
 "German",
-23,
+27,
+28
+],
+[
+"Data visualization",
+25,
 26
 ],
 [
 "Power BI",
-22,
-24
-],
-[
-"Data visualization",
-21,
-23
+24,
+25
 ],
 [
 "Snowflake",
-20,
+21,
 22
+],
+[
+"Docker",
+18,
+19
+],
+[
+"LLMs",
+18,
+19
 ],
 [
 "Terraform",
 18,
-20
-],
-[
-"BigQuery",
-17,
 19
-],
-[
-"LLMs",
-16,
-18
 ]
 ]
 },
 "ai": {
-"n": 176,
+"n": 187,
 "top": [
 [
 "Python",
-129,
-73
+134,
+72
 ],
 [
 "Machine Learning",
-115,
+121,
 65
 ],
 [
 "REST APIs",
-107,
-61
-],
-[
-"LLMs",
-103,
+111,
 59
 ],
 [
+"LLMs",
+105,
+56
+],
+[
 "English",
-96,
-55
+104,
+56
 ],
 [
 "Communication",
-57,
-32
+61,
+33
 ],
 [
 "SQL",
-56,
-32
+61,
+33
 ],
 [
 "AWS",
-52,
-30
+53,
+28
 ],
 [
 "Docker",
-46,
-26
+47,
+25
 ],
 [
 "German",
+46,
+25
+],
+[
+"Statistics",
+41,
+22
+],
+[
+"RAG",
 40,
-23
+21
 ],
 [
 "PyTorch",
 40,
-23
-],
-[
-"RAG",
-39,
-22
-],
-[
-"Statistics",
-39,
-22
-],
-[
-"GCP",
-37,
 21
 ],
 [
 "Git",
+38,
+20
+],
+[
+"A/B testing",
 37,
-21
+20
+],
+[
+"GCP",
+37,
+20
 ],
 [
 "Azure",
 36,
-20
+19
 ],
 [
 "Kubernetes",
 36,
-20
+19
 ],
 [
 "CI/CD",
-34,
+35,
 19
 ],
 [
-"A/B testing",
-34,
-19
+"Deep Learning",
+30,
+16
 ],
 [
 "JavaScript",
@@ -372,102 +377,112 @@
 16
 ],
 [
-"Deep Learning",
-29,
-16
-],
-[
 "ETL",
-27,
+28,
 15
 ],
 [
 "LangChain",
 25,
-14
+13
 ],
 [
 "MLOps",
 25,
-14
+13
 ],
 [
-"Cisco",
-20,
+"Data visualization",
+21,
 11
 ]
 ]
 },
 "net": {
-"n": 56,
+"n": 59,
 "top": [
 [
 "German",
-37,
-66
+38,
+64
 ],
 [
 "Firewalls",
-27,
-48
+28,
+47
 ],
 [
 "English",
 25,
-45
+42
+],
+[
+"Routing & switching",
+19,
+32
 ],
 [
 "Linux",
 18,
-32
-],
-[
-"Routing & switching",
-18,
-32
+31
 ],
 [
 "Windows Server",
 16,
-29
+27
 ],
 [
 "Cisco",
+13,
+22
+],
+[
+"Ansible",
 11,
-20
+19
+],
+[
+"REST APIs",
+10,
+17
 ],
 [
 "Python",
 10,
-18
-],
-[
-"Ansible",
-10,
-18
+17
 ],
 [
 "Azure",
 10,
-18
+17
+],
+[
+"Fortinet",
+9,
+15
 ],
 [
 "VPN",
 9,
-16
-],
-[
-"VoIP",
-8,
-14
-],
-[
-"Fortinet",
-8,
-14
+15
 ],
 [
 "VLANs",
+9,
+15
+],
+[
+"Network security",
+8,
+14
+],
+[
+"Communication",
+8,
+14
+],
+[
+"VoIP",
 8,
 14
 ],
@@ -478,11 +493,6 @@
 ],
 [
 "Terraform",
-8,
-14
-],
-[
-"REST APIs",
 8,
 14
 ],
@@ -497,111 +507,101 @@
 12
 ],
 [
-"Network security",
-7,
-12
-],
-[
-"Communication",
-7,
-12
-],
-[
 "TCP/IP",
 7,
 12
 ],
 [
 "CCNP",
-5,
-9
+6,
+10
 ],
 [
 "BGP / OSPF",
-5,
-9
+6,
+10
 ],
 [
 "AWS",
 5,
-9
+8
 ]
 ]
 }
 },
 "eg": {
 "da": {
-"n": 16,
+"n": 18,
 "top": [
+[
+"Excel",
+13,
+72
+],
 [
 "Communication",
 12,
-75
-],
-[
-"Excel",
-11,
-69
+67
 ],
 [
 "Data visualization",
 8,
-50
-],
-[
-"English",
-7,
-44
-],
-[
-"Statistics",
-7,
 44
 ],
 [
 "Power BI",
-6,
-38
+7,
+39
+],
+[
+"English",
+7,
+39
+],
+[
+"Statistics",
+7,
+39
 ],
 [
 "SQL",
 5,
-31
+28
 ],
 [
 "Power Query",
 4,
-25
+22
 ],
 [
 "Tableau",
 4,
-25
+22
 ],
 [
 "Python",
 3,
-19
+17
 ],
 [
 "Data modeling",
 3,
-19
+17
+],
+[
+"Agile / Scrum",
+3,
+17
 ],
 [
 "DAX",
 2,
-12
+11
 ],
 [
 "REST APIs",
 2,
-12
-],
-[
-"Agile / Scrum",
-2,
-12
+11
 ],
 [
 "R",
@@ -609,12 +609,12 @@
 6
 ],
 [
-"Power Automate",
+"LLMs",
 1,
 6
 ],
 [
-"LLMs",
+"Power Automate",
 1,
 6
 ],
@@ -646,132 +646,132 @@
 ]
 },
 "de": {
-"n": 10,
+"n": 11,
 "top": [
 [
 "SQL",
-9,
-90
+10,
+91
 ],
 [
 "Python",
-8,
-80
+9,
+82
 ],
 [
 "ETL",
 8,
-80
+73
+],
+[
+"Data warehousing",
+8,
+73
 ],
 [
 "Communication",
 8,
-80
-],
-[
-"Data warehousing",
-7,
-70
+73
 ],
 [
 "Spark",
 6,
-60
+55
 ],
 [
 "Azure",
 6,
-60
+55
+],
+[
+"Data modeling",
+6,
+55
 ],
 [
 "REST APIs",
 6,
-60
+55
 ],
 [
 "Microsoft Fabric",
 5,
-50
-],
-[
-"Data modeling",
-5,
-50
+45
 ],
 [
 "Power BI",
 4,
-40
+36
 ],
 [
 "CI/CD",
+4,
+36
+],
+[
+"Git",
 3,
-30
+27
 ],
 [
 "Excel",
 3,
-30
+27
 ],
 [
 "AWS",
 3,
-30
+27
 ],
 [
 "Azure Data Factory",
 2,
-20
+18
 ],
 [
-"Git",
+"dbt",
 2,
-20
+18
 ],
 [
 "GCP",
 2,
-20
+18
 ],
 [
 "NoSQL",
 2,
-20
-],
-[
-"dbt",
-1,
-10
+18
 ],
 [
 "Databricks",
 1,
-10
+9
 ],
 [
-"Machine Learning",
+"Data visualization",
 1,
-10
+9
+],
+[
+"Network security",
+1,
+9
 ],
 [
 "BigQuery",
 1,
-10
+9
 ],
 [
 "German",
 1,
-10
+9
 ],
 [
-"Airflow",
+"Machine Learning",
 1,
-10
-],
-[
-"Kafka",
-1,
-10
+9
 ]
 ]
 },
@@ -906,132 +906,132 @@
 ]
 },
 "net": {
-"n": 7,
+"n": 9,
 "top": [
+[
+"Cisco",
+6,
+67
+],
+[
+"REST APIs",
+5,
+56
+],
+[
+"Firewalls",
+5,
+56
+],
+[
+"Routing & switching",
+5,
+56
+],
+[
+"Fortinet",
+4,
+44
+],
+[
+"Network security",
+4,
+44
+],
+[
+"Data visualization",
+4,
+44
+],
 [
 "CCNA",
 4,
-57
+44
 ],
 [
 "VoIP",
 4,
-57
+44
 ],
 [
-"Cisco",
-4,
-57
-],
-[
-"Routing & switching",
-4,
-57
-],
-[
-"Firewalls",
-4,
-57
-],
-[
-"Network security",
+"Communication",
 3,
-43
-],
-[
-"Data visualization",
-3,
-43
-],
-[
-"Fortinet",
-3,
-43
-],
-[
-"REST APIs",
-3,
-43
-],
-[
-"Python",
-2,
-29
+33
 ],
 [
 "CCNP",
+3,
+33
+],
+[
+"English",
 2,
-29
+22
 ],
 [
 "Palo Alto",
 2,
-29
+22
 ],
 [
 "Windows Server",
 2,
-29
+22
 ],
 [
-"Communication",
+"Python",
 2,
-29
+22
 ],
 [
 "VPN",
 2,
-29
+22
+],
+[
+"BGP / OSPF",
+2,
+22
+],
+[
+"VLANs",
+2,
+22
+],
+[
+"MPLS",
+2,
+22
+],
+[
+"Ansible",
+2,
+22
 ],
 [
 "Linux",
 1,
-14
+11
 ],
 [
 "Wireshark",
 1,
-14
+11
 ],
 [
-"English",
+"Microsoft Fabric",
 1,
-14
-],
-[
-"VLANs",
-1,
-14
+11
 ],
 [
 "Docker",
 1,
-14
+11
 ],
 [
 "Terraform",
 1,
-14
-],
-[
-"BGP / OSPF",
-1,
-14
-],
-[
-"MPLS",
-1,
-14
-],
-[
-"VMware",
-1,
-14
-],
-[
-"Ansible",
-1,
-14
+11
 ]
 ]
 }
@@ -1353,33 +1353,35 @@
 },
 "jobs": [
 {
-"id": "4fa3bb3192acc6",
-"title": "Voip Network Engineer",
-"company": "XonTel",
-"location": "محافظة الإسكندرية, EG",
+"id": "322d8d24976415",
+"title": "Network Security Engineer",
+"company": "Coca-Cola HBC",
+"location": "محافظة القاهرة‬, EG",
 "remote": false,
-"url": "https://egypt.tanqeeb.com/jobs-in-middle-east/all/jobs/021532903.html",
-"posted": "2026-12-16T00:39:42Z",
-"source": "Egypt.tanqeeb.com",
+"url": "https://eg.linkedin.com/jobs/view/network-security-engineer-at-coca-cola-hbc-4502639106",
+"posted": "2026-12-16T15:34:38Z",
+"source": "LinkedIn ‏مصر",
 "track": "net",
 "sk": [
-"Python",
-"CCNA",
-"Linux",
-"VoIP",
-"Network security"
+"REST APIs",
+"Cisco",
+"Firewalls",
+"Fortinet",
+"Network security",
+"English",
+"Communication"
 ],
-"d": "VoIP Network Engineer\nWe are looking for a qualified VoIP Network Engineer to oversee the installation, management, and testing of our VoIP network. In this role, you will design and deploy enterprise solution architecture, coordinate installations and migrations, and manage SLAs for IP telephony applications. You will also test our Social Media Solution and Mobile Application to make sure they are stable and ready before release. Other duties include troubleshooting LAN and WAN hardware and responding to customer inquiries.\nJob Requirements:\n• CCNA is a must\n• Linux is a must\n• Familiarity with WAN and LAN systems\n• Knowledge of VoIP\n• Good knowledge of Asterisk\n• Strong testing skills, including UI/UX testing\n• Experience testing mobile applications (Android & iOS) and web/social media platforms\n• Basic knowledge of Python scripting for automation and troubleshooting is preferred\nJob Description:\n• Install, configure, manage, and troubleshoot the VoIP system\n• Test our Social Media Solution (integrations, messaging, and features) before each release\n• Test our Mobile Applications on Android and iOS devices\n• Write test cases, report bugs, and follow up with the development team until they are fixed\n• Add network users and manage company permissions\n• Troubleshoot VoIP network issues\n• Analyze and upgrade network security systems and protocols\n• Handle customer inquiries and support\nJob Location: Gleem, Alexandria\nWorking Hours: 9:00 AM to 5:00 PM\nHow to Apply:\nSend your portfolio and CV to hr.eg@xontel.com with the subject [VoIP Engineer Position]",
+"d": "Department: Digital & Technology Platform Services, Cyber Security\nLocation: New Cairo, Egypt\nWe are seeking a highly skilled Network Security Engineer to join our cybersecurity team. As a Network security engineer, you will be responsible for designing, implementing, and managing advanced segmentation, breach detection, AntiDDoS and WAF services platform and Database activity monitoring solutions to ensure the protection of our organization's critical assets and sensitive data. Your main role will involve deploying Guardicore's Centra platform as micro-segmentation solution, monitoring network traffic, and responding to security incidents. The position will report directly to the responsible Product manager for Network Security .\nYOUR KEY RESPONSIBILITIES:\n• Micro-segmentation Implementation:\n• Deploy and configure the Guardicore Centra platform to establish micro-segmentation for network isolation and security.\n• Design and implement segmentation policies to prevent lateral movement and unauthorized access within the network.\n• Perform day-to-day administration of the solution.\n• Create / update global policy and rule sets.\n• Install the agent on the servers\n• Akamai AAP (Application and API Protector):\n• Onboard exposed web applications in Akamai AAP.\n• Design and implement complex onboarding plans.\n• Perform day-to-day administration of the solution.\n• Follow up internally based on the deployed rapid rules of how and where are affecting an organization’s infrastructure.\n• Update EdgeDNS zones and records.\n• Manage certificates alerts and notifications both on edge and origins.\n• Breach Detection and Response:\n• Configure micro-segmentation breach detection mechanisms to identify and respond to suspicious activities and security threats.\n• Configure Database activity",
 "first": "2026-12-16"
 },
 {
-"id": "19b4d4536a515f",
+"id": "9c798005e54f9b",
 "title": "L2 Network Security Engineer",
 "company": "Orange Business",
 "location": "مصر  (+ مكان واحد آخر)      •  عبر Orange Jobs",
 "remote": false,
 "url": "https://orange.jobs/gb/en/job/ICM-584202/L2-Network-Security-Engineer",
-"posted": "2026-12-16T00:39:42Z",
+"posted": "2026-12-16T15:34:38Z",
 "source": "Orange Jobs",
 "track": "net",
 "sk": [
@@ -1398,13 +1400,33 @@
 "first": "2026-12-16"
 },
 {
-"id": "c03691f4f59c03",
+"id": "19a4ebc1cdc3ff",
+"title": "Voip Network Engineer",
+"company": "XonTel",
+"location": "محافظة الإسكندرية, EG",
+"remote": false,
+"url": "https://egypt.tanqeeb.com/jobs-in-middle-east/all/jobs/021532903.html",
+"posted": "2026-12-16T15:34:38Z",
+"source": "Egypt.tanqeeb.com",
+"track": "net",
+"sk": [
+"Python",
+"CCNA",
+"Linux",
+"VoIP",
+"Network security"
+],
+"d": "VoIP Network Engineer\nWe are looking for a qualified VoIP Network Engineer to oversee the installation, management, and testing of our VoIP network. In this role, you will design and deploy enterprise solution architecture, coordinate installations and migrations, and manage SLAs for IP telephony applications. You will also test our Social Media Solution and Mobile Application to make sure they are stable and ready before release. Other duties include troubleshooting LAN and WAN hardware and responding to customer inquiries.\nJob Requirements:\n• CCNA is a must\n• Linux is a must\n• Familiarity with WAN and LAN systems\n• Knowledge of VoIP\n• Good knowledge of Asterisk\n• Strong testing skills, including UI/UX testing\n• Experience testing mobile applications (Android & iOS) and web/social media platforms\n• Basic knowledge of Python scripting for automation and troubleshooting is preferred\nJob Description:\n• Install, configure, manage, and troubleshoot the VoIP system\n• Test our Social Media Solution (integrations, messaging, and features) before each release\n• Test our Mobile Applications on Android and iOS devices\n• Write test cases, report bugs, and follow up with the development team until they are fixed\n• Add network users and manage company permissions\n• Troubleshoot VoIP network issues\n• Analyze and upgrade network security systems and protocols\n• Handle customer inquiries and support\nJob Location: Gleem, Alexandria\nWorking Hours: 9:00 AM to 5:00 PM\nHow to Apply:\nSend your portfolio and CV to hr.eg@xontel.com with the subject [VoIP Engineer Position]",
+"first": "2026-12-16"
+},
+{
+"id": "5c64119036490f",
 "title": "OCD SOC - L2 Network Security Engineer",
 "company": "Orange Business",
 "location": "مصر  (+ مكان واحد آخر)      •  عبر Orange Jobs",
 "remote": false,
-"url": "https://orange.jobs/fr/fr/job/ICM-589436/OCD-SOC-L2-Network-Security-Engineer",
-"posted": "2026-12-16T00:39:42Z",
+"url": "https://orange.jobs/fr/fr/job/ICM-589437/OCD-SOC-L2-Network-Security-Engineer",
+"posted": "2026-12-16T15:34:38Z",
 "source": "Orange Jobs",
 "track": "net",
 "sk": [
@@ -1423,6 +1445,976 @@
 "Communication"
 ],
 "d": "Date de publication : Oct 29, 2026, 12:00AM\nÀ propos de nous\nJoin us at Orange Business!\nWe are a network and digital integrator that understands the entire value chain of the digital world, freeing our customers to focus on the strategic initiatives that shape their business.\nEvery day, you will collaborate with a team dedicated to providing consistent, sustainable global solutions, no matter where our customers operate. With over 30,000 employees across Asia, the Americas, Africa, and Europe, we offer a dynamic environment to develop and perfect your skills in a field filled with exciting challenges and opportunities.\nÀ propos du rôle\n• Support and Operate Security Services and offers provided to a vast number of Customers worldwide to secure high quality levels and almost 100% service availability.\n• Act as Second level of support and deliver different security services management aspects: incident, change, release, capacity, and vulnerability management.\n• Resolve service problems by performing root cause analysis and designing action plans for unknown errors reported through: Problem Management Dashboard, Monitoring Alarms, Proactive Trouble Tickets, Incidents, or authorized signed emails.\n• Monitor & validate alarms coming from intrusion sensors and identify real and false alarms.\n• Qualify and solve incidents by analyzing application-level traffic, tracking and investigating intrusions through manual event correlation.\n• Escalate technically major security events & incidents to security senior engineers to empower it with better technical skills and more investigation.\n• Perform routine actions to help manage and optimize IPS security policies.\n• Perform solution releases by authorizing & validating changes, upgrades, updates, patches and migrations as well as im",
+"first": "2026-12-16"
+},
+{
+"id": "8f552e90e54eff",
+"title": "Senior AI Engineer / Senior Machine Learning Engineer",
+"company": "Arrow Electronics",
+"location": "القاهرة     •  عبر Arrow Careers - Arrow Electronics",
+"remote": false,
+"url": "https://careers.arrow.com/us/en/job/R230140/Senior-AI-Engineer-Senior-Machine-Learning-Engineer",
+"posted": "2026-12-16T15:34:33Z",
+"source": "Arrow Careers - Arrow Electronics",
+"track": "ai",
+"sk": [
+"Python",
+"Azure",
+"AWS",
+"Machine Learning",
+"LLMs",
+"LangChain",
+"RAG",
+"Routing & switching",
+"Communication"
+],
+"d": "Position:\nSenior AI Engineer / Senior Machine Learning Engineer\nJob Description:\nPosition Overview\nAs a AI Engineer / Senior Machine Learning Engineer – GenAI & Agentic AI at Arrow Electronics, you will play a key role in developing and deploying intelligent AI solutions that address complex business and engineering challenges.\nThe role is built on a strong foundation in machine learning and data science, with a strong focus on Generative AI, Large Language Models (LLMs), RAG, knowledge bases, and agentic AI systems.\nYou will work across the full AI lifecycle, from data exploration and model development to production deployment, evaluation, optimization, and continuous improvement. You will collaborate with software engineers, data engineers, product teams, and domain experts across a multinational environment.\nKey Responsibilities\n• Design, develop, evaluate, and deploy machine learning and AI solutions for real-world problems.\n• Apply strong ML and data science fundamentals and model evaluation.\n• Develop Generative AI and LLM-powered applications using modern foundation models.\n• Design and implement RAG pipelines, knowledge bases, semantic/hybrid search, and vector-based retrieval systems.\n• Develop agentic AI and multi-step workflows using frameworks such as LangGraph and LangChain.\n• Build agents capable of tool usage, reasoning, routing, state management, and multi-step task execution.\n• Develop evaluation and monitoring approaches for ML, LLM, RAG, and agentic AI systems.\n• Collaborate with technical and business stakeholders to translate complex problems into practical AI solutions.\nQualifications\nRequired\n• 3–6 years of professional experience in data science, machine learning, AI engineering, or a related field.\n• Strong machine learning and data science fund",
+"first": "2026-12-16"
+},
+{
+"id": "67384ed31cd021",
+"title": "Junior Microsoft Fabric & Azure Data Engineer",
+"company": "Public Cloud Services - PCS",
+"location": "قسم العمرانية, محافظة الجيزة, EG",
+"remote": false,
+"url": "https://eg.linkedin.com/jobs/view/junior-microsoft-fabric-azure-data-engineer-at-public-cloud-services-pcs-4500906684",
+"posted": "2026-12-16T15:34:31Z",
+"source": "LinkedIn ‏مصر",
+"track": "de",
+"sk": [
+"SQL",
+"Python",
+"Spark",
+"Microsoft Fabric",
+"Azure Data Factory",
+"Azure"
+],
+"d": "Fresh Graduates are welcome to apply\n? Key Responsibilities:\n▪️︎ Develop and maintain data ingestion pipelines using Microsoft Fabric and Azure Data Factory.\n▪️︎ Implement Bronze, Silver, and Gold data layers following the Medallion Architecture.\n▪️︎ Develop SQL queries and Python/PySpark scripts to process, transform, and optimize data.\n▪️︎ Integrate data from multiple sources, including SAP, SQL Server, Oracle, and Dataverse.\n▪️︎ Support the design and implementation of structured data solutions for Business Intelligence and AI applications.\nRequirements\n? Requirements:\n▪️︎ Bachelor's degree in Computer Science, Information Technology, Computer Engineering, Data Science, or a related field.\n▪️︎ Strong foundational knowledge of SQL, including Joins and database querying.\n▪️︎ Good understanding of Python programming fundamentals.\n▪️︎ Solid understanding of Relational Database Concepts, including Tables, Primary Keys, Foreign Keys, and Relationships.",
+"first": "2026-12-16"
+},
+{
+"id": "6549274a188d48",
+"title": "Data Platform & Data Base engineer \" Microsoft Fabric - ISO 27001\"",
+"company": "Raya CX",
+"location": "محافظة القاهرة‬, EG",
+"remote": false,
+"url": "https://eg.linkedin.com/jobs/view/data-platform-data-base-engineer-microsoft-fabric-iso-27001-at-raya-cx-4501498227",
+"posted": "2026-12-16T15:34:31Z",
+"source": "LinkedIn ‏مصر",
+"track": "de",
+"sk": [
+"SQL",
+"Power BI",
+"Data modeling",
+"ETL",
+"Microsoft Fabric",
+"Azure",
+"Data warehousing",
+"REST APIs",
+"Communication"
+],
+"d": "Key accountabilities and decision ownership:\n• Own the operational health, administration and governance of Microsoft Fabric, including capacity,\n• workspaces, security, monitoring, performance and lifecycle management.\n• Administer and maintain database estate across Microsoft SQL Server, Azure SQL / Azure Managed SQL,\n• MySQL and PostgreSQL, applying consistent operational standards.\n• Own database lifecycle management including provisioning, configuration, patching, upgrades,\n• maintenance, decommissioning and technical debt management.\n• Own backup, recovery and resilience arrangements for database services, including backup monitoring, restore testing and appropriate RPO/RTO controls.\n• Monitor, tune and optimize Fabric and database services, proactively managing performance, capacity,resource utilization, reliability and cloud cost.\n• Operate and maintain data pipelines and integrations, troubleshooting failures and ensuring reliable movement of data between systems and Fabric workloads.\n• Own operational data-platform governance including access controls, privileged access, auditing, retention, security configuration, documentation and technical standards.\n• Support incident, problem and change management for the data platform and database estate, undertaking root-cause analysis and implementing preventative improvements.\n• Automate repeatable operational activities and maintain accurate inventories, dependencies, recovery procedures, configuration records and operational runbooks.\n• Design and implement new data solutions, integrations and platform improvements where required, ensuring.\n• they are scalable, secure, supportable and aligned with architecture.\n• Act as the subject matter expert for database and data-platform technologies, supporting security/compli",
+"first": "2026-12-16"
+},
+{
+"id": "43f42d6337b649",
+"title": "Senior Data Analytics Engineer",
+"company": "Antal International - Egypt",
+"location": "محافظة القاهرة‬, EG",
+"remote": false,
+"url": "https://www.bayt.com/ar/egypt/jobs/senior-data-analytics-engineer-75613502/",
+"posted": "2026-12-16T15:34:31Z",
+"source": "Bayt.com",
+"track": "de",
+"sk": [
+"SQL",
+"Power BI",
+"Python",
+"Data modeling",
+"ETL",
+"Spark",
+"dbt",
+"Databricks",
+"Microsoft Fabric",
+"Azure",
+"Git",
+"CI/CD",
+"Data warehousing",
+"REST APIs",
+"Communication"
+],
+"d": "Senior Data Analytics Engineer\nJob Role & Responsibilities\n• Design and own enterprise-grade analytical data products covering end-to-end business processes.\n• Define scalable dimensional, semantic, and analytical models that provide consistent foundations for reporting and advanced analytics.\n• Architect, build, and optimize production-grade ETL/ELT pipelines using Databricks, Python/PySpark, and SQL.\n• Design scalable transformations from raw enterprise data through curated analytical layers, including efficient incremental-loading patterns.\n• Build and maintain analytics-ready datasets and semantic models for Power BI and Microsoft Fabric solutions.\n• Ensure consistency of business definitions, metrics, and analytical logic across solutions.\n• Establish automated data-quality, validation, testing, and monitoring frameworks.\n• Own production analytics workloads, troubleshooting, performance optimization, and issue resolution.\n• Define and promote engineering standards for Git, CI/CD, testing, documentation, and deployment.\n• Contribute to analytics architecture, reusable solution patterns, and modern engineering practices, including dbt, Dagster, or equivalent tools.\n• Leverage AI-assisted development and GenAI capabilities to accelerate engineering and identify new analytics use cases.\n• Partner with business stakeholders, architects, platform teams, and analysts to translate complex requirements into scalable solutions.\n• Provide technical guidance, mentoring, design reviews, and code reviews for other data professionals.\nSpecific Expertise Required\n• Bachelor's or Master's degree in Computer Science, Data Engineering, Software Engineering, Data Science, or a related discipline.\n• 4-5 years of relevant experience in data engineering, analytics engineering, or enterp",
+"first": "2026-12-16"
+},
+{
+"id": "b8bf84f1af5533",
+"title": "Data Engineer / Analytics Engineer (debt core & postgreSQL)",
+"company": "Silavisions Digital solutions",
+"location": "مصر     •  عبر Foundit",
+"remote": false,
+"url": "https://www.founditgulf.com/job/data-engineer-analytics-engineer-debt-core-postgresql-silavisions-digital-solutions-egypt-70299847",
+"posted": "2026-12-16T15:34:31Z",
+"source": "Foundit",
+"track": "de",
+"sk": [
+"SQL",
+"Python",
+"Data visualization",
+"Data modeling",
+"dbt",
+"Git",
+"CI/CD",
+"Data warehousing",
+"Network security"
+],
+"d": "Apply Now\nreach out via WhatsApp: 01006919331\n[HIDDEN TEXT]\nData Engineer / Analytics Engineer (dbt Core & PostgreSQL)\nAbout the Role\nWe are looking for a Data Engineer / Analytics Engineer to own, scale, and harden our multi-company Data Warehouse (raw CDC -> silver staging -> snapshots SCD2 -> mart_gold star schema -> mart_agent AI-ready layer). You will transform complex operational ERP, CRM, Finance, Marketing, and LMS data into trusted analytical models that power executive dashboards, Team Leader scorecards, and an AI SQL Agent.\nKey Responsibilities\n• Dimensional Modeling & dbt Pipelines: Design and maintain dbt Core models (incremental merge facts, SCD Type 2 dimensions, snapshots, and Jinja macros/hooks) using Kimball star-schema best practices—preventing M:N fan-out traps across multi-grain business processes.\n• 360 & Domain Data Marts: Build and optimize business-critical marts across Finance (GL entries, cashflow/refunds, receivables aging, procurement, ZATCA e-invoicing), Sales & Targets (order lines, discounts, split-credit sales points), CRM/QA, Marketing ROAS/CAC, and Customer 360 / Agent 360 scorecards.\n• Data Quality & Reconciliation: Write automated dbt schema and custom SQL tests (grain uniqueness, orphan detection, GL debit/credit balance checks, zero-PII enforcement) and reconcile warehouse metrics against source ERP systems.\n• AI-Ready Semantic Layer: Maintain PostgreSQL metadata (COMMENT ON documentation) and structured YAML/JSON semantic configurations (metric definitions, required filters, and anti-fanout guardrails) so our AI SQL Agent generates accurate queries reliably.\n• Security, Privacy & Multi-Tenancy: Enforce strict zero-PII isolation in Gold/Agent layers, strict company_id tenant scoping, and test-account/test-campaign filtering.\n• Upst",
+"first": "2026-12-16"
+},
+{
+"id": "cffa7a2b6a9f37",
+"title": "Senior Data Engineer (VOIS)",
+"company": "Vodafone",
+"location": "الجيزة، قسم العمرانية     •  عبر Careers At Vodafone",
+"remote": false,
+"url": "https://jobs.vodafone.com/careers/job/563018698551199?domain=vodafone.com",
+"posted": "2026-12-16T15:34:31Z",
+"source": "Careers At Vodafone",
+"track": "de",
+"sk": [
+"SQL",
+"Excel",
+"Python",
+"Data modeling",
+"ETL",
+"BigQuery",
+"GCP",
+"Git",
+"CI/CD",
+"Data warehousing",
+"REST APIs",
+"German",
+"Communication"
+],
+"d": "## Who we are\nVOIS (Vodafone Intelligent Solutions) is a strategic arm of Vodafone Group Plc, creating value for customers by delivering intelligent solutions through Talent, Technology & Transformation.\nAs the largest shared services organisation in the global telco industry with 30,000 FTE, our portfolio of next-generation solutions and services are designed in partnership with customers across Vodafone Group, local markets, and partner markets to simplify and drive growth. With our strategic partner Accenture, we work alongside our Vodafone customers, other Telco and tech companies to drive transformation, meet the challenges of our industry and ensure we stay relevant and resilient. This partnership is a unique, industry-first model which brings together the best of in-house and 3rd party capability.\nWe work with customers across 28 countries from 10 VOIS locations: Albania, Egypt, Hungary, India, Romania, Spain, Turkey, UK, Germany, Ireland, and with a network of teams in Czech Republic, Italy, Greece, and Portugal.\n#VOIS #BeUnrivalled #CreateTheFuture\n## About this Role\nWe are seeking an experienced Senior Data Engineer to design, develop and maintain scalable, secure and reliable data engineering solutions that support enterprise data integration, analytics and business intelligence.\nIn this role, you will be responsible for developing robust data ingestion pipelines, ETL/ELT workflows and data transformation processes using Python, Advanced SQL and Google Cloud Platform (GCP).\nYou will work extensively with BigQuery, Cloud Storage, REST APIs and relational databases, ensuring efficient data integration, processing and management across multiple systems and data sources.\nThe role requires strong expertise in data modelling, pipeline orchestration, data quality, s",
+"first": "2026-12-16"
+},
+{
+"id": "65a03a043eaa3f",
+"title": "Junior Data Engineer",
+"company": "Z2Data",
+"location": "مصر     •  عبر Egypt.tanqeeb.com",
+"remote": false,
+"url": "https://egypt.tanqeeb.com/jobs-in-middle-east/all/jobs/021531940.html?change_lang=1",
+"posted": "2026-12-16T15:34:31Z",
+"source": "Egypt.tanqeeb.com",
+"track": "de",
+"sk": [
+"Excel",
+"Python",
+"Machine Learning",
+"REST APIs",
+"Communication"
+],
+"d": "Job Summary\n• We are looking for enthusiastic and motivated fresh graduates with a strong academic background in Electrical Engineering, Electronics, Computer Science, and Artificial Intelligence (AI). The ideal candidates should have strong analytical and technical skills, with an interest in data processing, data analysis, electrical and electronic systems, and AI technologies and their practical applications.\nKey Responsibilities\n• Assist in developing and implementing AI-based solutions.\n• Work with electrical and electronic systems and components.\n• Apply AI and machine learning concepts to technical projects.\n• Support the integration of AI technologies.\n• Collaborate with engineering teams to develop innovative technical solutions.\n• Collect, process, analyze, and validate technical data.\n• Assist in improving data processing workflows and automation.\nJob Requirements\n• Bachelor's degree in Electrical Engineering, Electronics Engineering, Mechatronics, Computer Science, Information Systems, Artificial Intelligence, or a related field.\n• Fresh graduates are welcome to apply.\n• Knowledge of electrical and electronic circuits and systems is a plus.\n• Good understanding of Artificial Intelligence (AI) and Machine Learning (ML).\n• Familiarity with programming languages such as Python or C++.\n• Knowledge of microcontrollers is a plus.\n• Proficiency in Microsoft Excel is preferred, particularly in data analysis, formulas, lookup functions, and PivotTables.\n• Strong attention to detail and commitment to data accuracy.\n• Strong analytical and problem-solving skills.\n• Good communication skills and ability to work within a team.\n• Passion for learning and keeping up with emerging technologies.",
+"first": "2026-12-16"
+},
+{
+"id": "8b18fdbadc1aee",
+"title": "Senior Network Engineer (CCNP Data Center Certified)",
+"company": "Intercom Enterprises",
+"location": "محافظة القاهرة‬, EG",
+"remote": false,
+"url": "https://eg.linkedin.com/jobs/view/senior-network-engineer-ccnp-data-center-certified-at-intercom-enterprises-4501481806",
+"posted": "2026-12-16T15:34:31Z",
+"source": "LinkedIn ‏مصر",
+"track": "net",
+"sk": [
+"Data visualization",
+"Microsoft Fabric",
+"REST APIs",
+"CCNP",
+"Cisco",
+"Routing & switching",
+"BGP / OSPF",
+"VLANs",
+"MPLS",
+"Ansible"
+],
+"d": "We're Hiring | Senior Network Engineer\nLocation: New Administrative Capital, Egypt\nWork Model: Resident / On-site\nAbout the Role\nIntercom Enterprises is seeking an experienced Senior Network Engineer to join our Network team and support the operation, implementation, and maintenance of enterprise Data Center network infrastructure.\nKey Responsibilities\n• Operate, monitor, maintain, and troubleshoot Data Center network infrastructure across multiple sites.\n• Implement and manage Cisco ACI fabric configurations in production environments.\n• Perform tenant onboarding and configuration, including Tenants, VRFs, Bridge Domains (BDs), Endpoint Groups (EPGs), Contracts, L3Outs, VLANs, and IP addressing.\n• Configure and troubleshoot BGP peering, routing policies, and network connectivity.\n• Support Cisco ACI Multi-Site environments and Nexus Dashboard Orchestrator (NDO).\n• Operate and troubleshoot Cisco Nexus 9000 switches and NX-OS.\n• Support MPLS technologies, including L2VPN and L3VPN.\n• Administer AppGate Software-Defined Perimeter (SDP), including access entitlements, policies, and gateway health.\n• Maintain and troubleshoot the Out-of-Band (OOB) management network.\n• Implement approved network changes, including scheduled out-of-hours activities.\n• Maintain configuration backups, network baselines, and configuration consistency.\n• Support automation initiatives for repeatable network tasks, particularly tenant onboarding.\n• Maintain technical documentation, network diagrams, and IP address registers.\n• Participate in a two-person on-call rotation and provide operational support when required.\n• Handle vendor support cases and follow up until resolution.\nJob Requirements\n• Active CCNP Data Center certification (mandatory; certification ID required for verification).\n• Mini",
+"first": "2026-12-16"
+},
+{
+"id": "17569a925d204c",
+"title": "Senior BI Reporting Developer",
+"company": "AIDA Recruitment",
+"location": "محافظة القاهرة‬, EG",
+"remote": false,
+"url": "https://eg.talent.com/view?id=636599097771820304",
+"posted": "2026-12-16T15:34:31Z",
+"source": "Eg.talent.com",
+"track": "da",
+"sk": [
+"SQL",
+"Power BI",
+"DAX",
+"Power Query",
+"Tableau",
+"Python",
+"R",
+"Data visualization",
+"Data modeling",
+"English",
+"Communication"
+],
+"d": "We are looking for an intellectually curious Senior Power BI Developer with strong technical expertise in Power BI and solid business acumen to join Coca-Cola Hellenic Digital & Technology Platform Services (DTPS) as part of the BI Reporting team.\nYou will contribute to the strategy, design, and development of Enterprise and Operational Reporting solutions, providing insights and supporting business decision-making.\nThe role involves close collaboration with business and IT teams, transforming data from multiple systems into analytical structures, connecting certified and validated data sources to Power BI visualizations, and helping establish a single source of truth for reporting across Coca-Cola Hellenic.\nKey Responsibilities\n• Design, develop, and deploy advanced Power BI reports and dashboards.\n• Integrate and transform data from multiple sources, ensuring accuracy, completeness, and reliability.\n• Lead BI projects end-to-end: requirements gathering, design, development, testing, and deployment.\n• Collaborate with business stakeholders, data engineers, IT teams, and other cross-functional teams.\n• Build complex calculations and data models using advanced DAX.\n• Apply data visualization and semantic modeling best practices, including star schema design.\n• Monitor and optimize BI solution performance and availability.\n• Troubleshoot and resolve Power BI reporting and dashboard issues.\n• Provide guidance, mentorship, and training to junior BI developers and analysts.\nKey Requirements\n• Bachelor's/Master's degree in Computer Science, Information Systems, Data Analytics, or a related field, OR 5+ years of equivalent practical technical experience.\n• Strong hands-on knowledge of Microsoft Power BI; experience with Qlik or Tableau is also relevant.\n• Strong experience wit",
+"first": "2026-12-16"
+},
+{
+"id": "58d744d6b16341",
+"title": "Data Analyst - data analysis",
+"company": "كيان جروب",
+"location": "محافظة القاهرة‬, EG",
+"remote": false,
+"url": "https://egypt.tanqeeb.com/jobs-in-egypt/all/jobs/021555455.html?change_lang=1",
+"posted": "2026-12-16T15:34:26Z",
+"source": "Egypt.tanqeeb.com",
+"track": "da",
+"sk": [
+"Excel",
+"Power BI"
+],
+"d": "المسؤوليات:\nجمع التقارير الهامة من الإدارات المختصة بشكل يومي.\nإعداد تقرير تحليلي يومي، وأسبوعي، وشهري للعرض على السكرتارية التنفيذية.\nعقد مقارنات النمو شهر بشهر ومتابعة المؤشرات الرئيسية.\nالتدقيق على مدى التزام الإدارات بالسياسات والأهداف المقررة.\nحضور الاجتماعات التنفيذية لعرض التقارير والإجابة عن الاستفسارات.\nالشروط:\nخبرة عملية كمحلل بيانات لا تقل عن سنة (ويُفضل في مجال الصناعات الغذائية).\nإجادة العمل على برامج التحليل (Excel متقدم – Power BI أو ما شابه).\nإجادة اللغة الإنجليزية تحدثًا وكتابة.\nمهارات قوية في التحليل، العرض، والتواصل مع الإدارة العليا.\nالقدرة على العمل تحت ضغط ومواعيد زمنية ضيقة.الراتب يحدد بعد المقابلة\nتفاصيل إضافية\n• عدد الشواغر: 1\n• نظام الورديات: صباحية فقط\n• المزايا: تأمين صحي، تأمين اجتماعي",
+"first": "2026-12-16"
+},
+{
+"id": "cb077b3e116444",
+"title": "محلل بيانات - data analysis",
+"company": "كيان جروب",
+"location": "العبور, محافظة القليوبية, EG",
+"remote": false,
+"url": "https://forasna.com/job/p/%D9%85%D8%AD%D9%84%D9%84-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-data-analysis-%D9%83%D9%8A%D8%A7%D9%86-%D8%AC%D8%B1%D9%88%D8%A8-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%85%D8%AF%D9%8A%D9%86%D8%A9-%D8%A7%D9%84%D8%B9%D8%A8%D9%88%D8%B1-450970",
+"posted": "2026-12-16T15:34:26Z",
+"source": "فرصنا",
+"track": "da",
+"sk": [
+"Excel",
+"Power BI"
+],
+"d": "المسؤوليات:\nجمع التقارير الهامة من الإدارات المختصة بشكل يومي.\nإعداد تقرير تحليلي يومي، وأسبوعي، وشهري للعرض على السكرتارية التنفيذية.\nعقد مقارنات النمو شهر بشهر ومتابعة المؤشرات الرئيسية.\nالتدقيق على مدى التزام الإدارات بالسياسات والأهداف المقررة.\nحضور الاجتماعات التنفيذية لعرض التقارير والإجابة عن الاستفسارات.\nالشروط:\nخبرة عملية كمحلل بيانات لا تقل عن سنة (ويُفضل في مجال الصناعات الغذائية).\nإجادة العمل على برامج التحليل (Excel متقدم – Power BI أو ما شابه).\nإجادة اللغة الإنجليزية تحدثًا وكتابة.\nمهارات قوية في التحليل، العرض، والتواصل مع الإدارة العليا.\nالقدرة على العمل تحت ضغط ومواعيد زمنية ضيقة.\nالراتب يحدد بعد المقابلة",
+"first": "2026-12-16"
+},
+{
+"id": "ab3482677365ad",
+"title": "Operations Data Analyst Egypt",
+"company": "Somewhere",
+"location": "محافظة القاهرة‬, EG",
+"remote": false,
+"url": "https://bebee.com/eg/jobs/operations-data-analyst-egypt-somewhere-cairo--techmap_eg_MXJMH07F274LXX9",
+"posted": "2026-12-16T15:34:26Z",
+"source": "BeBee",
+"track": "da",
+"sk": [
+"Excel",
+"LLMs",
+"REST APIs"
+],
+"d": "Operations Assistant / Data Analyst\nLocation: Remote (Egypt preferred)\nEmployment Type: Fulltime 40 hours/week)\nSalary: $1000 per month\nCompany Overview Our client is a data collection and analysis platform that works with government tourism authorities to provide valuable tourism insights. We are a lean fastgrowing team looking for a techsavvy Operations Assistant / Data Analyst to help streamline data processes improve data quality and support our engineering team.\nRole Overview We are seeking an analytical and detailoriented Operations Assistant / Data Analyst to manage data formatting validation and analysis. This individual will play a key role in supporting our engineers by handling support tickets related to data quality issues and providing actionable tourism insights based on collected data.\nThe data analysis will focus on hotels and restaurants generating reports that will be submitted to the tourism government wings of Qatar Bahrain and Abu Dhabi to support tourism growth strategies.\nKey Responsibilities\n• Format clean and validate large data files in Excel/CSV\n• Identify and resolve data quality issues before they reach engineers\n• Analyze hospitality and tourismrelated data to identify trends and insights\n• Utilize AI tools (Claude ChatGPT Cursor) to enhance data processing and analysis\n• Provide general operational support to the team\n• Collaborate with the technical team to streamline processes and workflows\n• Prepare reports on hotel and restaurant performance for government tourism authorities\nRequired Skills &\nQualifications\n• Proficiency in Excel/CSV (including formulas pivot tables and data structuring)\n• Strong analytical and problemsolving skills\n• Experience with data formatting and validation\n• Basic data analysis and ability to identify trends\n•",
+"first": "2026-12-16"
+},
+{
+"id": "38a8710c936282",
+"title": "Senior Business Intelligence Developer",
+"company": "TP",
+"location": "مصر     •  عبر LinkedIn ‏مصر",
+"remote": false,
+"url": "https://eg.linkedin.com/jobs/view/senior-business-intelligence-developer-at-tp-4500683457",
+"posted": "2026-12-16T15:34:26Z",
+"source": "LinkedIn ‏مصر",
+"track": "da",
+"sk": [
+"SQL",
+"Excel",
+"Power BI",
+"Python",
+"Statistics",
+"Data visualization",
+"Power Automate",
+"English",
+"Communication"
+],
+"d": "We're Hiring: Business Intelligence & Reporting Analyst\nAre you passionate about turning complex data into meaningful business insights? We're looking for a Business Intelligence & Reporting Analyst to join our team and help drive data-informed decision-making through advanced analytics, automation, and reporting solutions.\nIn this role, you'll work closely with finance, operations, and business stakeholders to develop scalable reporting frameworks, optimize analytical processes, and deliver actionable insights that support strategic business objectives.\nKey Responsibilities\n• Collect, analyze, and validate data from multiple sources to ensure accuracy, consistency, and reliability.\n• Design, develop, and maintain dashboards, scorecards, and reports using Power BI, Excel, SQL, Python, Power Automate, and Power Apps.\n• Automate reporting processes and improve data workflows to increase efficiency and reduce manual effort.\n• Build and maintain data models, reporting structures, and analytical solutions that support financial and operational reporting.\n• Translate business requirements into impactful reporting and visualization solutions.\n• Monitor data quality, troubleshoot reporting issues, and ensure compliance with governance standards.\n• Partner with cross-functional teams to provide actionable insights, improve reporting capabilities, and support continuous process improvement initiatives.\n• Document reporting logic, data models, and analytical processes while promoting best practices across the organization.\nWhat We're Looking For\n• Bachelor's degree in Computer Science, Data Analytics, Statistics, Finance, Business Administration, or a related field.\n• Experience in Business Intelligence, Data Analysis, Reporting, or a similar analytical role.\n• Strong proficiency ",
+"first": "2026-12-16"
+},
+{
+"id": "1180474eb74ee5",
+"title": "Senior Auditor & Data Analyst - Special-Purpose Verification (Shipping Sector)",
+"company": "Tarig Abdoon Consulting - TAC",
+"location": "مصر     •  عبر Foundit",
+"remote": false,
+"url": "https://www.founditgulf.com/job/senior-auditor-data-analyst-special-purpose-verification-shipping-sector-tarig-abdoon-consulting-tac-egypt-70245649",
+"posted": "2026-12-16T15:34:26Z",
+"source": "Foundit",
+"track": "da",
+"sk": [
+"Excel",
+"Power Query",
+"Docker",
+"Communication"
+],
+"d": "Senior Auditor & Data Analyst - Special-Purpose Verification (Shipping Sector)\nContract / assignment | Cairo, Egypt or hybrid | 17-month review period\nWe are seeking an experienced Senior Auditor & Data Analyst to carry out a special-purpose verification for a shipping company. This is not a statutory audit and no audit opinion will be expressed. The client's identity is disclosed to shortlisted candidates.\nWhat you will do\n- Consolidate bill of lading, container, delivery order, volume and income data into master Excel schedules.\n- Build dynamic Excel models that calculate expected charges from tariffs and contract terms; compare expected against Finance-calculated charges and investigate undercharges, overcharges and duplicates.\n- Standardise the client's accounting system data and bank statement data for a 17-month period; perform high-volume matching on date, amount and transaction number.\n- Identify unrecorded bank and book transactions and timing differences; validate FX rates; recalculate FX gains and losses; verify bank reconciliation arithmetic.\n- Build the accounts receivable ledger by customer; match payments to bank data; prepare ageing reports; agree AR to GL; prepare statements of account; investigate exceptions and perform alternative procedures.\n- Build a container lifecycle database; recalculate demurrage using date functions; analyse unrefunded deposit ageing; vouch deposits and refunds to bank statements; test authorisation and segregation of duties.\n- Reconcile the unaccounted demurrage report; categorise items; validate reasons; review follow-up actions; prepare an opening-to-closing reconciliation.\n- Prepare the Executive Summary, Detailed Findings Report, Exceptions Log, reconciliation schedules and Management Letter.\nWhat we need\n- ACA, ACCA, CPA",
+"first": "2026-12-16"
+},
+{
+"id": "5def06ce5f8757",
+"title": "Capabilities & Insights Analyst - Banking",
+"company": "McKinsey & Company",
+"location": "محافظة القاهرة‬, EG",
+"remote": false,
+"url": "https://eg.linkedin.com/jobs/view/capabilities-insights-analyst-banking-at-mckinsey-company-4458251587",
+"posted": "2026-12-16T15:34:26Z",
+"source": "LinkedIn ‏مصر",
+"track": "da",
+"sk": [
+"Excel",
+"Agile / Scrum"
+],
+"d": "Who You'll Work With\nDriving lasting impact and building long-term capabilities with our clients is not easy work. You are the kind of person who thrives in a high performance/high reward culture - doing hard things, picking yourself up when you stumble, and having the resilience to try another way forward.\nIn return for your drive, determination, and curiosity, we'll provide the resources, mentorship, and opportunities you need to become a stronger leader faster than you ever thought possible. Your colleagues—at all levels—will invest deeply in your development, just as much as they invest in delivering exceptional results for clients. Every day, you'll receive apprenticeship, coaching, and exposure that will accelerate your growth in ways you won’t find anywhere else.\nWhen you join us, you will have:\n• Continuous learning: Our learning and apprenticeship culture, backed by structured programs, is all about helping you grow while creating an environment where feedback is clear, actionable, and focused on your development. The real magic happens when you take the input from others to heart and embrace the fast-paced learning experience, owning your journey.\n• A voice that matters: From day one, we value your ideas and contributions. You’ll make a tangible impact by offering innovative ideas and practical solutions, all while upholding our unwavering commitment to ethics and integrity. We not only encourage diverse perspectives, but they are critical in driving us toward the best possible outcomes.\n• Global community: With colleagues across 65+ countries and over 100 different nationalities, our firm’s diversity fuels creativity and helps us come up with the best solutions for our clients. Plus, you’ll have the opportunity to learn from exceptional colleagues with divers",
+"first": "2026-12-16"
+},
+{
+"id": "658cd54dfded7b",
+"title": "Map & Location Data Analyst",
+"company": "Alignerr",
+"location": "مصر     •  عبر Foundit",
+"remote": false,
+"url": "https://www.founditgulf.com/job/map-location-data-analyst-alignerr-egypt-70227531",
+"posted": "2026-12-16T15:34:26Z",
+"source": "Foundit",
+"track": "da",
+"sk": [],
+"d": "Map & Location Data Analyst (AI Training)\nAbout The Role\nWhat if knowing your city — its streets, neighborhoods, hidden gems, and recent changes — could directly improve the AI tools that millions of people rely on for navigation and local search every day\nWe're looking for Map & Location Data Analysts to verify and improve AI-generated geographic data. Your on-the-ground knowledge is genuinely valuable here. Whether you know which business closed last month, which street name is misspelled, or which landmark locals actually use to orient themselves — that kind of insight is exactly what makes AI smarter.\nThis is a fully remote, flexible contract role open to anyone with sharp attention to detail and a good sense of place. No GIS or geography degree required.\n• Organization: Alignerr\n• Type: Hourly Contract\n• Location: Remote\n• Commitment: 10–40 hours/week\nWhat You'll Do\n• Review and verify AI-generated addresses, place names, and geographic data for accuracy\n• Evaluate the quality of location-based search results and local recommendations\n• Flag incorrect, outdated, or misleading location information\n• Apply your regional knowledge to provide corrections and local context\n• Complete structured, task-based assignments using maps and web-based location tools\n• Work independently and asynchronously on your own schedule\nWho You Are\n• Familiar with your local area — streets, landmarks, businesses, and how things have changed over time\n• Detail-oriented with a reliable eye for errors and inconsistencies\n• Comfortable using digital maps and web-based tools\n• Clear and concise in written communication\n• Self-motivated and consistent when working independently\n• No GIS, cartography, or formal geography experience required\nNice to Have\n• Experience with mapping platforms like Go",
+"first": "2026-12-16"
+},
+{
+"id": "9ac46d5f7b1b4c",
+"title": "Consultant Data Analyst Marketing - F/H",
+"company": "Vmlenterprisesolutions",
+"location": "Paris",
+"remote": false,
+"url": "https://www.arbeitnow.fr/jobs/companies/vmlenterprisesolutions/consultant-data-analyst-marketing-f-h-paris-314964",
+"posted": "2026-12-16T12:55:21Z",
+"source": "Arbeitnow",
+"track": "da",
+"sk": [
+"SQL",
+"Tableau",
+"Python",
+"R",
+"Data visualization",
+"AWS",
+"Machine Learning",
+"Deep Learning",
+"REST APIs",
+"English"
+],
+"d": "<div class=\"content-intro\"><h4><strong>Who We Are</strong></h4>\n<p>WPP Enterprise Solutions designs, builds, and operates the growth systems that competitive businesses rely on. In a world where Al is reshaping how companies drive growth, we lead clients in business transformation and marketing modernization, connecting strategy directly to execution. Our 12,000 experts in engineering and platforms, commerce, consulting, content transformation, CRM, and CX work within a unified global operating unit across 40+ markets. WPP Enterprise Solutions works alongside best-in-class partners including Adobe, AWS, Braze, Google, Microsoft, Salesforce, and Shopify, as well as innovators in AI, to deliver growth solutions tailored to the needs of our clients’ businesses. VML, part of WPP, supports WPP Enterprise Solutions by helping brands activate transformation through creativity and experience.</p></div><p><strong>Pourquoi nous avons besoin de toi ?</strong></p>\n<p>Pour intégrer notre équipe Data, composée d’une cinquantaine de consultant.e.s et renforcer notre pôle Data Customer Insights.</p>\n<p><strong>Tes missions</strong></p>\n<p>Tu contribueras à l’amélioration de la connaissance client et constitueras une aide à la décision des équipes marketing de nos clients. Tu seras, entre autres, chargé.e des missions suivantes :</p>\n<ul>\n<li>Analyses de comportements clients,</li>\n<li>Segmentations,</li>\n<li>Scoring (churn, appétence, cross-sell,…),</li>\n<li>Analyses des performances de campagnes,…</li>\n<li>Dashboarding</li>\n</ul>\n<p>Tu réaliseras des projets de bout en bout, et seras amené.e à intervenir sur les phases de la prise de brief jusqu’à la restitution des résultats et des recommandations marketing auprès des clients.</p>\n<h3>Ton profil</h3>\n<ul>\n<li>Tu es diplômé.e d’un Mas",
+"first": "2026-12-16"
+},
+{
+"id": "3610f731f5e8ab",
+"title": "Business Analyst - Enterprise & AI Solutions",
+"company": "Vmlenterprisesolutions",
+"location": "Amsterdam",
+"remote": false,
+"url": "https://www.arbeitnow.nl/jobs/companies/vmlenterprisesolutions/business-analyst-enterprise-ai-solutions-amsterdam-465697",
+"posted": "2026-12-16T12:55:21Z",
+"source": "Arbeitnow",
+"track": "da",
+"sk": [
+"SQL",
+"Python",
+"Google Analytics",
+"BigQuery",
+"Azure",
+"AWS",
+"Machine Learning",
+"LLMs",
+"RAG",
+"n8n",
+"Zapier / Make",
+"REST APIs",
+"Agile / Scrum",
+"English",
+"Communication"
+],
+"d": "<div class=\"content-intro\"><h4><strong>Who We Are</strong></h4>\n<p>WPP Enterprise Solutions designs, builds, and operates the growth systems that competitive businesses rely on. In a world where Al is reshaping how companies drive growth, we lead clients in business transformation and marketing modernization, connecting strategy directly to execution. Our 12,000 experts in engineering and platforms, commerce, consulting, content transformation, CRM, and CX work within a unified global operating unit across 40+ markets. WPP Enterprise Solutions works alongside best-in-class partners including Adobe, AWS, Braze, Google, Microsoft, Salesforce, and Shopify, as well as innovators in AI, to deliver growth solutions tailored to the needs of our clients’ businesses. VML, part of WPP, supports WPP Enterprise Solutions by helping brands activate transformation through creativity and experience.</p></div><h3>Working in technology &amp; innovation with WPP Enterprise Solutions</h3>\n<p>At WPP Enterprise Solutions Netherlands, we create connected brands to drive growth. Our expertise spans the full customer journey, with deep capabilities in commerce, consultancy, CRM, CX, data, production, technology, content, media and more. We deliver end-to-end solutions for ambitious B2B and B2C brands, supported by the wider WPP network.</p>\n<p>Our work combines strategy, product thinking, experience design, data, engineering and AI to solve real business problems, from enterprise commerce modernisation and digital shelf excellence to AI-enabled content operations, marketing automation, GEO, workflow orchestration and custom AI agents.</p>\n<h3>About the team</h3>\n<p>You’ll join the Product Management &amp; AI Solutions team: the group that bridges business strategy, customer experience and tech",
+"first": "2026-12-16"
+},
+{
+"id": "ceb24eb292bfa1",
+"title": "Product Analyst",
+"company": "Motorway",
+"location": "London",
+"remote": false,
+"url": "https://www.arbeitnow.co.uk/jobs/companies/motorway/product-analyst-london-343311",
+"posted": "2026-12-16T12:40:12Z",
+"source": "Arbeitnow",
+"track": "da",
+"sk": [
+"SQL",
+"Looker",
+"Python",
+"R",
+"Statistics",
+"A/B testing",
+"dbt",
+"BigQuery",
+"GCP",
+"REST APIs",
+"Communication"
+],
+"d": "About Motorway \n Motorway is the UK's largest online car-selling platform. We connect private sellers directly with over 8,000 dealers nationwide. Our online platform helps sellers achieve great prices for their cars while giving dealers fast, reliable access to the stock they want for their dealerships. Founded in 2017, our award-winning, technology-led approach has redefined the experience of selling a car. Motorway is backed by some of the world’s leading technology investors, having raised £143 million in Series C funding.\n This is a unique opportunity to join a fast-growing scale-up at a crucial phase of growth and help change an industry for the better.\n About the role \n Hey there! I’m Maria and I’m the Data Analytics Manager here at Motorway. I am looking for an experienced, and passionate, product/data analyst to join my team and act as one of two key contacts for the product team for analysis, insights, and testing.\n As our new analyst, you’ll work closely with product managers, engineers, and designers from discovery through to reporting: shaping hypotheses, defining what success looks like, running experiments, analysing the results, and telling the story of what those results mean. You’ll be the teams’ expert on testing and analysis, helping them sharpen their questions so they get answers they can act on.\n This is a unique opportunity to help guide and influence decisions made by the product team as they look to fulfill our mission of building the car market of tomorrow through data-driven decision making.\n Day-to-day: supporting product releases end-to-end, from discovery and planning, defining success criteria through to reporting and running experiments; embedded within product teams (PMs, EMs, designers, engineers).\n What you'll do \n• Collaborate, and b",
+"first": "2026-12-16"
+},
+{
+"id": "748ea7c0ba0f17",
+"title": "Senior Data Engineer - Azure Cloud - german speaking (m/w/d)",
+"company": "KRALLMANN AG",
+"location": "Berlin",
+"remote": false,
+"url": "https://www.arbeitnow.com/jobs/companies/krallmann-ag/senior-data-engineer-azure-cloud-german-speaking-berlin-163964",
+"posted": "2026-12-16T12:32:04Z",
+"source": "Arbeitnow",
+"track": "de",
+"sk": [
+"SQL",
+"Power BI",
+"Python",
+"Data visualization",
+"Databricks",
+"Microsoft Fabric",
+"Azure",
+"CI/CD",
+"Machine Learning",
+"German"
+],
+"d": "Du willst in Microsoft Azure Datenplattformen bauen, die Unternehmens- und Maschinendaten unserer Kunden für Auswertungen und KI nutzbar machen – mit klarer Perspektive zum Principal Architect? Dann lies weiter.\n Die KRALLMANN AG ist ein inhabergeführtes Familienunternehmen, 2006 gegründet von Prof. Dr. Hermann Krallmann, emeritiertem Professor der TU Berlin, der bis heute aktiv mitwirkt. Wir bieten Strategieberatung, KI-Beratung und -Implementierung, Business Process Management, Enterprise Architecture Management und Software-Engineering aus einer Hand – wissenschaftlich fundiert und als Partner in Forschungsverbundprojekten. Dabei verbinden wir die organisatorische, technische und psychosoziale Dimension, denn Veränderung gelingt nur, wenn die Menschen mitgehen.\n Namhafte Kunden aus Logistik, Finanzen und Industrie begleiten wir als Partner über den gesamten Transformationszyklus, auch über den Go-Live hinaus. Wir hören zu und sprechen die Sprache unserer Kunden. Intern erwarten Dich flache Hierarchien, kurze Entscheidungswege und ein direkter Draht zum Gründer.\n Für unser Team KI & Software Engineering suchen wir eine erfahrene Persönlichkeit, die zentrale Datenplattformen in Microsoft Azure bei unseren Kunden konzipiert, aufbaut und fachlich verantwortet – von der Anbindung der Quellsysteme bis zum fertigen Dashboard. Typische Einsatzfelder liegen bei Kunden aus Logistik, Finanzen und Industrie, etwa die Zusammenführung von Unternehmens- und Maschinendaten auf einer gemeinsamen Plattform. Mit wachsender Erfahrung entwickelst Du Dich in der Fachlaufbahn zum Principal Architect Data & Cloud weiter.\n Das sind Deine Aufgaben\n• Du konzipierst zentrale Datenplattformen in Microsoft Azure, baust sie auf und entwickelst sie weiter – fachlich verantwortlich gegenüber dem Kun",
+"first": "2026-12-16"
+},
+{
+"id": "710097294cf333",
+"title": "Data & ML Engineer – Music Data Infrastructure & Intelligence",
+"company": "nowon AG",
+"location": "Lucerne",
+"remote": true,
+"url": "https://www.arbeitnow.ch/jobs/companies/nowon-ag/data-ml-engineer-music-data-infrastructure-intelligence-lucerne-239336",
+"posted": "2026-12-16T12:32:03Z",
+"source": "Arbeitnow",
+"track": "ai",
+"sk": [
+"SQL",
+"Python",
+"Data modeling",
+"ETL",
+"Machine Learning",
+"English"
+],
+"d": "Data & ML Engineer\n About nowon\n We're nowon AG , an early-stage Swiss deep-tech startup backed by Innosuisse and leading music industry investors. Our mission is to reimagine how music usage is identified, reported, and attributed, enabling greater transparency, efficiency, and fairness across the music industry through our in-house AI technology and B2B products.\n We're a small, ambitious, interdisciplinary team of live music professionals, product builders, music AI researchers, and engineers, working remotely across Europe. Together, we combine deep R&D with real-world product expertise to solve meaningful challenges in the music industry.\n Your Role\n We're looking for a curious and ambitious Data & ML Engineer who's excited to work at the intersection of data engineering, machine learning, and music technology.\n You'll work with complex and fragmented music industry data, tackling challenges around data integration, quality, and consistency while building scalable solutions that power our products.\n As part of a small, interdisciplinary team, you'll have the freedom to explore new ideas, shape technical decisions, and take ownership of solutions from concept to production.\n Tasks\n Your responsibilities \n• Design, build, and scale reliable data architectures and pipelines.\n• Develop solutions for integrating, processing, and managing complex music industry data.\n• Address challenges related to fragmented data sources, inconsistent metadata, and data quality.\n• Develop and integrate machine learning and AI-powered solutions into our products.\n• Explore new technologies and approaches to solve complex data and engineering challenges.\n• Turn promising ideas and research into practical, scalable production solutions.\n• Collaborate closely with our engineering, research,",
+"first": "2026-12-16"
+},
+{
+"id": "0bd63c38081423",
+"title": "Data Engineer (m/w/d) – Simulation, Manufacturing & KI",
+"company": "iFAKT GmbH",
+"location": "Leinfelden-Echterdingen, Baden-Württemberg, Deutschland",
+"remote": false,
+"url": "https://www.arbeitnow.com/jobs/companies/ifakt-gmbh/data-engineer-simulation-manufacturing-ki-leinfelden-echterdingen-326607",
+"posted": "2026-12-16T12:31:28Z",
+"source": "Arbeitnow",
+"track": "de",
+"sk": [
+"Python",
+"Data visualization",
+"ETL",
+"Docker",
+"Git",
+"CI/CD",
+"Machine Learning",
+"MLOps",
+"JavaScript",
+"English",
+"German"
+],
+"d": "Innovation beginnt bei Dir – starte bei iFAKT\n Du möchtest mit Data Science, KI und Simulation reale Produktionsprozesse verbessern und daraus intelligente Softwarelösungen entwickeln? Dann gestalte mit uns die digitale Fabrik von morgen.\n Wir, die iFAKT GmbH, sind ein Softwareunternehmen für intelligente digitale Lösungen in den Bereichen Value Stream Mapping, Simulation, Prozessoptimierung und Line Balancing. Unser Ziel ist es, Prozesse effizienter, nachhaltiger und zukunftsorientierter zu gestalten.\n Bei uns arbeitest Du an spannenden Projekten mit modernen Daten- und KI-Technologien, profitierst von flachen Hierarchien und kurzen Entscheidungswegen und kannst Deine Ideen direkt einbringen. Wenn Du Lust hast, datengetriebene Lösungen zu entwickeln und gemeinsam mit einem motivierten Team neue Wege zu gehen, freuen wir uns auf Dich!\n Data Science & KI – Deine Rolle bei uns\n Daten, Simulation und KI begeistern Dich? Dann gestalte mit uns die digitale Fabrik von morgen.\n Als Data Scientist (m/w/d) entwickelst Du innovative Lösungen an der Schnittstelle von Manufacturing, Simulation, Data Analytics und Künstlicher Intelligenz. Du analysierst Produktions- und Prozessdaten, entwickelst intelligente Modelle für die Produktionsplanung und -steuerung und unterstützt die Weiterentwicklung unserer Softwareprodukte mit modernen KI- und Machine-Learning-Methoden.\n Gemeinsam mit unseren Entwicklungs- und Expertenteams treibst Du neue Ideen voran, bewertest innovative Technologien und schaffst datenbasierte Lösungen, die unseren Kunden helfen, Prozesse effizienter, transparenter und nachhaltiger zu gestalten.\n Deine Aufgaben\n• Analyse, Strukturierung und Aufbereitung komplexer Datenbestände\n• Entwicklung und Aufbau von Simulations- und Datenmodellen im Manufacturing- / Produktionsu",
+"first": "2026-12-16"
+},
+{
+"id": "04d32e60b2cc13",
+"title": "Senior Data Engineer (m/w/d) – Simulation, Manufacturing & KI",
+"company": "iFAKT GmbH",
+"location": "Leinfelden-Echterdingen, Baden-Württemberg, Deutschland",
+"remote": false,
+"url": "https://www.arbeitnow.com/jobs/companies/ifakt-gmbh/senior-data-engineer-simulation-manufacturing-ki-leinfelden-echterdingen-291361",
+"posted": "2026-12-16T12:31:28Z",
+"source": "Arbeitnow",
+"track": "de",
+"sk": [
+"Python",
+"Data visualization",
+"ETL",
+"Docker",
+"Git",
+"CI/CD",
+"Machine Learning",
+"MLOps",
+"JavaScript",
+"German"
+],
+"d": "Innovation beginnt bei Dir – starte bei iFAKT\n Du möchtest mit Data Science, KI und Simulation reale Produktionsprozesse verbessern und daraus intelligente Softwarelösungen entwickeln? Dann gestalte mit uns die digitale Fabrik von morgen.\n Wir, die iFAKT GmbH, sind ein Softwareunternehmen für intelligente digitale Lösungen in den Bereichen Value Stream Mapping, Simulation, Prozessoptimierung und Line Balancing. Unser Ziel ist es, Prozesse effizienter, nachhaltiger und zukunftsorientierter zu gestalten.\n Bei uns arbeitest Du an spannenden Projekten mit modernen Daten- und KI-Technologien, profitierst von flachen Hierarchien und kurzen Entscheidungswegen und kannst Deine Ideen direkt einbringen. Wenn Du Lust hast, datengetriebene Lösungen zu entwickeln und gemeinsam mit einem motivierten Team neue Wege zu gehen, freuen wir uns auf Dich!\n Data Science & KI – Deine Rolle bei uns\n Daten, Simulation und KI begeistern Dich? Dann gestalte mit uns die digitale Fabrik von morgen.\n Als Senior Data Scientist (m/w/d) entwickelst Du innovative Lösungen an der Schnittstelle von Manufacturing, Simulation, Data Analytics und Künstlicher Intelligenz. Du analysierst Produktions- und Prozessdaten, entwickelst intelligente Modelle für die Produktionsplanung und -steuerung und unterstützt die Weiterentwicklung unserer Softwareprodukte mit modernen KI- und Machine-Learning-Methoden.\n Gemeinsam mit unseren Entwicklungs- und Expertenteams treibst Du neue Ideen voran, bewertest innovative Technologien und schaffst datenbasierte Lösungen, die unseren Kunden helfen, Prozesse effizienter, transparenter und nachhaltiger zu gestalten.\n Deine Aufgaben\n• Analyse, Strukturierung und Aufbereitung komplexer Datenbestände\n• Entwicklung und Aufbau von Simulations- und Datenmodellen im Manufacturing- / Produ",
+"first": "2026-12-16"
+},
+{
+"id": "1c44463aefcfe6",
+"title": "Senior Automation Specialist (m/w/d)",
+"company": "cigus GmbH",
+"location": "Isny im Allgäu, Baden-Württemberg, Deutschland",
+"remote": false,
+"url": "https://www.arbeitnow.com/jobs/companies/cigus-gmbh/senior-automation-specialist-isny-im-allgau-231702",
+"posted": "2026-12-16T12:31:28Z",
+"source": "Arbeitnow",
+"track": "ai",
+"sk": [
+"SQL",
+"Network security",
+"English",
+"German"
+],
+"d": "Hochtechnologie und Innovation... \n …aktiv mitgestalten und vorantreiben – für diese Position suchen wir eine engagierte Persönlichkeit (m/w/d), die mit Ideenreichtum, Verantwortungsbewusstsein und fachlicher Kompetenz überzeugt. Als Beratungsunternehmen unterstützen wir unseren Kunden bei der Suche nach einer passenden Person, die Herausforderungen nicht als Hürde, sondern als spannende Möglichkeit zur Weiterentwicklung versteht.\n Das erwartet dich: \n• Technische Betreuung komplexer Automatisierungs- und Steuerungssysteme im internationalen Customer Service \n• Unterstützung weltweiter Inbetriebnahmen und Integration neuer Automatisierungslösungen in bestehende Produktionsumgebungen\n• Entwicklung, Anpassung und Optimierung kundenspezifischer SPS - und Softwarelösungen mit TIA Portal , Step7 und CoDeSys \n• Analyse und nachhaltige Behebung komplexer Störungen in SPS , SCADA , Netzwerken und Softwaresystemen\n• Bearbeitung technischer Eskalationen im internationalen Second-Level-Support sowie enge Zusammenarbeit mit Entwicklungsteams\n• Administration von SQL-Datenbanken, Optimierung industrieller Kommunikationsnetzwerke mit PROFINET , PROFIBUS und OPC UA \n• Erstellung technischer Dokumentationen, Durchführung von Schulungen, Mitarbeit an Standardisierung und Continuous Improvement \n Für diese Position sind bestimmte fachliche und persönliche Voraussetzungen hilfreich. Die folgenden Anforderungen geben dir einen Überblick darüber, welche Erfahrungen und Eigenschaften für diese Rolle von Vorteil sind.\n Was du mitbringen solltest: \n• Abgeschlossenes Studium der Automatisierungstechnik , Elektrotechnik , Mechatronik oder Technischen Informatik \n• Mehrjährige Berufserfahrung im internationalen Maschinen- oder Anlagenbau \n• Fundierte Kenntnisse in Siemens S7 , TIA Portal und idea",
+"first": "2026-12-16"
+},
+{
+"id": "7aeef641285ca9",
+"title": "Application & Automation Engineer Prozessoptimierung / Aqualogic® (m/w/d)",
+"company": "cigus GmbH",
+"location": "Rimpar , Bayern, Deutschland",
+"remote": false,
+"url": "https://www.arbeitnow.com/jobs/companies/cigus-gmbh/application-automation-engineer-prozessoptimierung-aqualogic-rimpar-656",
+"posted": "2026-12-16T12:31:28Z",
+"source": "Arbeitnow",
+"track": "ai",
+"sk": [
+"English",
+"German"
+],
+"d": "Hochtechnologie und Innovation... \n …aktiv mitgestalten und vorantreiben – für diese Position suchen wir eine engagierte Persönlichkeit (m/w/d), die mit Ideenreichtum, Verantwortungsbewusstsein und fachlicher Kompetenz überzeugt. Als Beratungsunternehmen unterstützen wir unseren Kunden bei der Suche nach einer passenden Person, die Herausforderungen nicht als Hürde, sondern als spannende Möglichkeit zur Weiterentwicklung versteht.\n Das erwartet dich: \n• Planung, Durchführung und Dokumentation von Optimierungsprojekten und Reglerinstallationen mit Aqualogic® \n• Einrichtung, Konfiguration und Pflege projektbezogener Windows-Systeme inklusive Updates und Netzwerkeinbindung\n• Integration von Aqualogic® in bestehende Leitsysteme über Schnittstellen, Datenpunkte und Kommunikationsprotokolle\n• Technische Projektbetreuung durch Regelparameter-Feintuning, Betriebsdatenauswertung und kontinuierliche Prozessoptimierung \n• Entwicklung kundenspezifischer Optimierungslösungen, Aufwandsschätzung und Kalkulation für Aftersales- und Upgrade-Projekte\n• Technische Unterstützung bei Inbetriebnahme, Fehlersuche, Optimierung und Kundenfragen zu Software, Regelung und Schnittstellen\n• Zusammenarbeit mit Projektleitung , Vertrieb und Softwareentwicklung zur praxisnahen Weiterentwicklung von Aqualogic®\n Für diese Position sind bestimmte fachliche und persönliche Voraussetzungen hilfreich. Die folgenden Anforderungen geben dir einen Überblick darüber, welche Erfahrungen und Eigenschaften für diese Rolle von Vorteil sind.\n Was du mitbringen solltest: \n• Ausbildung oder Studium in Automatisierungstechnik , Elektrotechnik, Verfahrenstechnik, Umwelttechnik oder vergleichbare Qualifikation\n• Gute Kenntnisse in Windows , Netzwerktechnik und idealerweise SPS- oder Leitsystemtechnik\n• Technisches Verstä",
+"first": "2026-12-16"
+},
+{
+"id": "c22112d4295a9f",
+"title": "Working Student (m/w/d) – AI Developer",
+"company": "Cyber Insight GmbH",
+"location": "Leipzig",
+"remote": false,
+"url": "https://www.arbeitnow.com/jobs/companies/cyber-insight-gmbh/working-student-ai-developer-berlin-277420",
+"posted": "2026-12-16T10:02:24Z",
+"source": "Arbeitnow",
+"track": "ai",
+"sk": [
+"SQL",
+"Python",
+"Data visualization",
+"ETL",
+"Docker",
+"Git",
+"Machine Learning",
+"LLMs",
+"LangChain",
+"REST APIs",
+"English",
+"German"
+],
+"d": "About us \nCyber Insight builds ZYLENTIX, an AI-native cybersecurity platform. Enterprise customers use it to assess cybersecurity risks in their products, evaluate vulnerabilities efficiently and make complex security decisions traceable across products, components and systems.\n Your role \nYou'll work closely with our AI and backend engineers on production code from day one. Your focus will be on keeping our AI-driven analyses accurate, up to date and measurably reliable.\n What you'll do \n• Build and maintain data pipelines that ingest and track public vulnerability and threat intelligence sources, such as NVD, CISA KEV, EPSS and GitHub Security Advisories\n• Monitor how risk and exploit signals change over time\n• Build internal tools and dashboards to evaluate the quality and efficiency of our AI systems\n• Contribute to tests and ongoing improvements across the platform\n What you bring \n• Enrolled in Computer Science, Machine Learning, Computational Engineering or a related field\n• Available 15–20 hours per week during the semester, for at least 12 months\n• Solid Python skills, including writing tests and working with APIs and JSON data\n• Experience with LangChain or similar LLM frameworks\n• Experience with FastAPI, Docker, PostgreSQL, Neo4j\n• A structured way of working: you check your results before you trust them\n• Good English; German is a plus\n Nice to have \n• Interest in cybersecurity and in how AI systems are tested and evaluated\n• Your own projects on GitHub, or a thesis in security, data quality or ML evaluation\n What we offer \n• Real ownership: your work goes into production and directly shapes our platform\n• Mentoring: you'll learn from experienced AI and backend engineers and have direct access to leadership\n• Short decision paths: quick alignment, high impa",
+"first": "2026-12-16"
+},
+{
+"id": "bb2dcd2cc5dc3d",
+"title": "Data Warehouse & BI Developer",
+"company": "Talmatch GmbH",
+"location": "Zürich",
+"remote": false,
+"url": "https://www.arbeitnow.ch/jobs/companies/talmatch-gmbh/data-warehouse-bi-developer-zurich-26710",
+"posted": "2026-12-16T10:00:55Z",
+"source": "Arbeitnow",
+"track": "de",
+"sk": [
+"Power BI",
+"Microsoft Fabric",
+"Azure",
+"Data warehousing",
+"English",
+"German"
+],
+"d": "Für unsere Kundin, ein etabliertes Unternehmen im Schweizer Detailhandel, suchen wir eine erfahrene Persönlichkeit als Data Warehouse & BI Developer für eine Festanstellung. In dieser Funktion gestaltest du den Aufbau einer modernen Datenplattform aktiv mit und unterstützt die Weiterentwicklung datenbasierter Geschäftsprozesse.\n Deine Skills\n• Du verfügst über eine abgeschlossene Ausbildung oder ein Studium im Bereich Informatik oder eine vergleichbare Qualifikation\n• Du bringst mehrjährige Erfahrung in DWH und BI mit, insbesondere mit Microsoft Azure und Power BI\n• Du hast Erfahrung in Datenarchitektur, idealerweise im Retailbereich\n• Du kennst dich mit DevOps, Cloud-Automatisierung und Datenplattformen aus\n• Du kommunizierst sehr gut auf Deutsch und verfügst über gute Englischkenntnisse\n Deine Aufgaben\n• Du baust ein modernes Data Warehouse mit Azure und Microsoft Fabric auf\n• Du entwickelst die Datenarchitektur weiter und optimierst bestehende Prozesse\n• Du integrierst Datenquellen und stellst eine hohe Datenqualität sicher\n• Du arbeitest eng mit Fachabteilungen und anderen IT-Teams zusammen\n• Du förderst datengetriebene Lösungen und setzt innovative Technologien ein\n Find more English Speaking Jobs in Switzerland on Arbeitnow",
+"first": "2026-12-16"
+},
+{
+"id": "92f9d635585e11",
+"title": "Data Platform & Product Analytics Engineer",
+"company": "Animoca Brands Limited",
+"location": "Remote · Hong Kong",
+"remote": true,
+"url": "https://jobicy.com/jobs/169309-data-platform-product-analytics-engineer",
+"posted": "2026-12-16T09:38:59Z",
+"source": "Jobicy",
+"track": "de",
+"sk": [
+"SQL",
+"Python",
+"Statistics",
+"Data modeling",
+"ETL",
+"dbt",
+"Snowflake",
+"AWS",
+"Data warehousing",
+"LLMs",
+"REST APIs",
+"JavaScript"
+],
+"d": "About Animoca Brands Animoca Brands Corporation Limited (ACN: 122 921 813) is a global digital assets leader building and investing in impactful technologies and ecosystems to reimagine future economies through AI and the agentic web. It has received broad industry and market recognition including Fortune Crypto 40, Top 50 Blockchain Game Companies 2025, Financial Times’&hellip; About Animoca Brands\n Animoca Brands Corporation Limited (ACN: 122 921 813) is a global digital assets leader building and investing in impactful technologies and ecosystems to reimagine future economies through AI and the agentic web. It has received broad industry and market recognition including Fortune Crypto 40, Top 50 Blockchain Game Companies 2025, Financial Times’ High Growth Companies Asia-Pacific, and Deloitte Tech Fast. Animoca Brands is recognized for building platforms such as Moca Network, Minds by Animoca Brands, Open Campus, Anichess, and The Sandbox, as well as institutional-grade platforms; providing services to help Web3 companies launch and grow; and investing in frontier technology, with a portfolio of over 600 companies and digital assets. For more information visit www.animocabrands.com or follow on X , YouTube , Instagram , LinkedIn , Facebook , and TikTok .\n About the Role\n You will lead the definition and implementation of HelloMinds data strategy and roadmap, working with business units to define what product success looks like and how it should be measured.\n Responsibilities\n Lead:\n• \n Set the data strategy and roadmap, and agree priorities with Product, Marketing, Engineering and C-level executives.\n Engineering\n• \n Evolve Minds data platform, including pipelines, data lake and data warehousing and APIs to analytics clients\n• \n Work with Engineering to give product f",
+"first": "2026-12-16"
+},
+{
+"id": "473f14de462955",
+"title": "IT Operations Analyst",
+"company": "UpGuard",
+"location": "Remote · Australia",
+"remote": true,
+"url": "https://jobicy.com/jobs/169291-it-operations-analyst-3",
+"posted": "2026-12-16T09:36:27Z",
+"source": "Jobicy",
+"track": "da",
+"sk": [
+"LLMs",
+"n8n",
+"Zapier / Make"
+],
+"d": "Who are we? At UpGuard, we are replacing manual security bottlenecks with AI-driven precision. Fresh off a US$75M Series C, we are scaling our infrastructure to process around 10 billion risk signals daily. This isn’t just growth; it’s a total reimagining of how the world manages cyber risk. We build the Risk Operations Center, the&hellip; Who are we? \n At UpGuard , we are replacing manual security bottlenecks with AI-driven precision. Fresh off a US$75M Series C, we are scaling our infrastructure to process around 10 billion risk signals daily. This isn’t just growth; it’s a total reimagining of how the world manages cyber risk.\n We build the Risk Operations Center, the AI platform where lean security teams run cyber risk end to end. It combines security ratings, threat intelligence and AI agents to give teams one view of risk across their vendors, attack surface and workforce.\n We aren’t just building another tool; we’re defining a category. We provide the autonomy to ship world-class technology and the resources to do it at a global scale.\n About the role \n We're looking for a customer-focused, proactive IT Operations Analyst to join our IT Operations team. You'll be the front face of internal IT support, making sure our global team has the technology, access and help they need to do their best work.\n You'll combine active listening, empathy and strong technical troubleshooting to resolve issues on your own, help maintain our core SaaS platforms, and play an active part in improving our internal IT solutions and automated workflows.\n What you'll do \n• \n Be the primary point of contact for internal support requests coming through our IT help channels\n• \n Diagnose and resolve hardware, software, network and application issues independently, with clear and empathetic co",
+"first": "2026-12-16"
+},
+{
+"id": "3efdf4329b7470",
+"title": "Senior AI/ML Engineer (m/w/d)",
+"company": "Recare Deutschland GmbH",
+"location": "Remote job",
+"remote": true,
+"url": "https://www.arbeitnow.com/jobs/companies/recare-deutschland-gmbh/remote-senior-ai-ml-engineer-berlin-180648",
+"posted": "2026-12-16T09:31:21Z",
+"source": "Arbeitnow",
+"track": "ai",
+"sk": [
+"Python",
+"Data visualization",
+"AWS",
+"Docker",
+"Git",
+"CI/CD",
+"Machine Learning",
+"Deep Learning",
+"LLMs",
+"RAG",
+"REST APIs",
+"Routing & switching",
+"English",
+"German",
+"Communication"
+],
+"d": "Who are we?\n Recare is one of the leading digital startups in the German healthcare industry and has set itself the task of rethinking healthcare with a platform for digital care coordination. We search, find and coordinate capacities so that the healthcare actors have more time for their patients.\n Within a very short time, Recare was able to gather around 75 percent of German acute hospitals as well as more than 26,000 care and rehabilitation facilities on its digital platform. Renowned hospitals and hospital groups such as Vivantes, Sana Kliniken AG, München Klinik, Hannover Medical School and Essen University Hospital are among Recare’s customers and use the Recare platform.\n We believe artificial intelligence will transform healthcare more profoundly than any technology since the internet, and we’re building that future today, not tomorrow. While the German healthcare sector has historically focused on the risks of new technologies, we see an unprecedented opportunity to solve the industry’s most pressing challenges with AI. With most German acute hospitals now using the Recare platform, we take our leadership responsibility seriously: we’re helping clinics achieve what once seemed impossible, from automation of administrative workflows with the Recare AI platform to unlocking billions in value through predictive analytics. The potential is real, the technology is ready, and the time is now.\n Role & team summary\n As a senior member of the AI team, you will work on building cutting-edge agentic systems that work reliably in production environments where privacy and correctness are top priorities. This is a hands-on role: you will own key AI initiatives end to end and work across products, since the hardest problems here span more than one team.\n Our team is small bu",
+"first": "2026-12-16"
+},
+{
+"id": "565db98501c895",
+"title": "Machine Learning Specialist",
+"company": "Growy Group BV",
+"location": "Amsterdam, Noord-Holland, Netherlands",
+"remote": false,
+"url": "https://www.arbeitnow.nl/jobs/companies/growy-group-bv/machine-learning-specialist-amsterdam-323421",
+"posted": "2026-12-16T09:31:19Z",
+"source": "Arbeitnow",
+"track": "ai",
+"sk": [
+"Machine Learning",
+"Computer Vision",
+"REST APIs",
+"English"
+],
+"d": "At Growy, we're building the farms of the future. Indoors, vertically and pesticide-free. Our farm in Amsterdam is the first large-scale commercial vertical farm in the Netherlands, where we grow fresh salads, herbs and microgreens for supermarkets and restaurants. \n But we're not just growing plants. We're also growing a whole lot of data. \n By combining biology, technology and data, we're working towards farms that are smarter, more efficient and increasingly autonomous. And that's where you come in! \n We're looking for a curious and hands-on Machine Learning Specialist to join our Data team. Someone who enjoys figuring things out, experimenting with ideas and turning complex data into solutions that actually work. \n You'll work closely with our Biology, Software and Farm teams to develop machine learning solutions that help us better understand how plants grow, optimise growing conditions and improve our automated processes. \n And you won't just be sitting behind your laptop all day. You'll regularly step into the farm to see what's happening, check cameras and sensors, investigate problems and see your solutions in action. \n You don't need years of experience or a long list of impressive projects. We're looking for someone with a strong analytical mindset, some programming skills and, most importantly, the curiosity and motivation to learn.\n What you'll be doing 🌱 \n• Predict plant growth and yield: Develop models that analyse plant growth patterns, predict harvest yields and help us make better growing decisions. \n• Make our farms smarter: Use data from climate, lighting, irrigation and nutrients to identify opportunities to improve crop quality, yield and efficiency. \n• Spot problems before they become problems: Build models that detect unusual patterns in plant gr",
+"first": "2026-12-16"
+},
+{
+"id": "e2329a671722e5",
+"title": "Systemadministrator Bankwesen (m/w/d) mit Homeoffice",
+"company": "PaKo Consulting",
+"location": "Straubing",
+"remote": false,
+"url": "https://www.arbeitnow.com/jobs/companies/pako-consulting/systemadministrator-bankwesen-mit-homeoffice-straubing-164082",
+"posted": "2026-12-16T09:01:09Z",
+"source": "Arbeitnow",
+"track": "net",
+"sk": [
+"English",
+"German"
+],
+"d": "Über PaKo Consulting\n PaKo Consulting ist ein spezialisierter Personalvermittler mit Sitz in Düsseldorf, der sich auf Vertriebspositionen konzentriert. Das Unternehmen bietet eine professionelle und persönliche Unterstützung bei der Karriereplanung und zeichnet sich durch eine faire Zahlungsvereinbarung sowie eine diskrete und vertrauliche Zusammenarbeit aus.\n• Startdatum: Ab sofort\n• Einsatzort: Straubing\n• Vertragsart: Festanstellung durch unseren Kunden \n Über das Unternehmen\n Unser Mandant ist ein etabliertes Kreditinstitut, das seinen Kunden individuelle Finanzierungs- und Bankdienstleistungen bietet. Das Unternehmen verbindet langjährige Erfahrung im Finanzsektor mit einer modernen und zukunftsorientierten Ausrichtung. Flache Hierarchien, kurze Entscheidungswege sowie eine offene und wertschätzende Unternehmenskultur prägen das Arbeitsumfeld. Mitarbeitende profitieren von attraktiven Rahmenbedingungen und langfristigen beruflichen Entwicklungsperspektiven.\n Systemadministrator Bankwesen (m/w/d) mit Homeoffice \n Ihre Aufgaben \n• Fachanwendungen betreuen sowie Systemeinstellungen und Stammdaten pflegen, anpassen und weiterentwickeln\n• Anliegen zwischen Fachbereich, IT und externen Partnern abstimmen\n• Fachliche Störungen mit der IT und externen Dienstleistern untersuchen und beheben\n• Dokumentationen und Auswertungen anfertigen und aktualisieren\n• Fachliche Prozessoptimierung sowie Aufgaben rund um Risiken, Kontrollen und Qualität unterstützen\n Ihr Profil \n• Abgeschlossene Ausbildung oder Studium im kaufmännischen Bereich (z.B. Bankkaufmann/Bankkauffrau), in der IT oder vergleichbare Praxis in der Anwendungsadministration\n• Erfahrung in der Administration, Betreuung und Verwaltung von Fachanwendungen/IT-Systemen\n• Technisches Verständnis von IT-Systemen \n• Bereitsch",
+"first": "2026-12-16"
+},
+{
+"id": "78c41d5bd26c92",
+"title": "Manager/ Architect SAP Business Intelligence (m/w/d) im Application Management Support",
+"company": "cbs Corporate Business Solutions GmbH",
+"location": "Raunheim",
+"remote": false,
+"url": "https://www.arbeitnow.com/jobs/companies/cbs-corporate-business-solutions-gmbh/manager-architect-sap-business-intelligence-im-application-management-support-raunheim-298216",
+"posted": "2026-12-16T08:20:10Z",
+"source": "Arbeitnow",
+"track": "da",
+"sk": [
+"English",
+"German"
+],
+"d": "Wir sind die Berater der Weltmarktführer: Hochmotivierte Expertinnen und Experten, die als erfolgreiches Team digitale End-to-End-Geschäftsprozesslösungen vorantreiben. Gemeinsam stärken wir die Zukunft der beeindruckendsten Unternehmen der Welt aus Maschinen- und Anlagenbau, Automotive, Life Science, Pharma und Chemie, mit denen wir viel gemeinsam haben. \n Unser ausgezeichneter Ruf bei Hidden Champions öffnet Dir die Türen für anspruchsvolle Projekte mit einzigartigen Gestaltungsmöglichkeiten. Werde Teil einer der besten und verlässlichsten Beratungen und nutze vielfältige Entwicklungschancen. Als engagiertes Teammitglied kannst Du bei uns schnell Verantwortung übernehmen und über Dich hinauswachsen. Du triffst auf ein starkes Team, das zusammenhält und wirklich etwas bewegen will.\n Im Applikationssupport unterstützen wir als Lösungsanbieter unsere Kunden über den kompletten Lebenszyklus einer SAP-Systemlandschaft, in Projekt- und in Betriebsphasen. Zum weiteren Ausbau des Geschäftsfeldes suchen wir aktuell einen Team Lead im Bereich SAP Business Intelligence (m/w/d) im Application Management Support.\n Was Dich erwartet \n• Du bist fachlich und disziplinarisch für ein Team aus SAP Business Intelligence Experten zuständig\n• Du stehst in enger Abstimmung mit unseren Kunden und begleitest diese in langfristigen Partnerschaften bezüglich Reporting-Lösungen\n• Du wirkst im Vertriebs- und Angebotsprozess zur Kundengewinnung mit (kein Presales)\n• Du analysierst technische SAP Business Intelligence Probleme im Detail auf der Suche nach Fehlerquellen und deren Lösungen\n• Du bearbeitest 3rd-Level-Support Tickets und bist für deren Nachverfolgung und Lösung zuständig\n• Du bist für die Weiterentwicklung des Serviceangebotes und des Teams im BI-Application Management Support zuständi",
+"first": "2026-12-16"
+},
+{
+"id": "8c1408a96a3381",
+"title": "Senior Business and Data Analyst",
+"company": "Nebius",
+"location": "Amsterdam",
+"remote": false,
+"url": "https://www.arbeitnow.nl/jobs/companies/nebius/senior-business-and-data-analyst-amsterdam-269644",
+"posted": "2026-12-16T06:55:19Z",
+"source": "Arbeitnow",
+"track": "da",
+"sk": [
+"SQL",
+"Excel",
+"Power BI",
+"Tableau",
+"Looker",
+"Python",
+"Statistics",
+"Data visualization",
+"Machine Learning",
+"English",
+"Communication"
+],
+"d": "<div class=\"content-intro\"><p><strong>About Nebius:</strong></p>\n<p>Nebius is leading a new era in cloud infrastructure for the global AI economy. We are building a full-stack AI cloud platform that supports developers and enterprises from data and model training through to production deployment, without the cost and complexity of building large in-house AI/ML infrastructure.</p>\n<p>Built by engineers, for engineers. From large-scale GPU orchestration to inference optimization, we own the hard problems across compute, storage, networking and applied AI.</p>\n<p>Listed on Nasdaq (NBIS) and headquartered in Amsterdam, we have a global footprint with R&amp;D hubs across Europe, the UK, North America and Israel. Our team of 1,500+ includes hundreds of engineers with deep expertise across hardware, software and AI R&amp;D.</p></div><h3><strong><span data-ccp-props=\"{}\">The role</span></strong></h3>\n<p><span data-ccp-props=\"{}\">Nebius is looking for a <span class=\"TextRun SCXW228555446 BCX0\" lang=\"EN-US\" data-contrast=\"none\"><span class=\"NormalTextRun SCXW228555446 BCX0\">Senior Business and Data Analyst. </span></span></span></p>\n<p><span data-contrast=\"none\">As a Senior Business and Data Analyst, you’ll lead complex analytical projects from an ambiguous business question to clear insights and business discussion &amp; impact. You will connect supply and demand data, work cross domains, and present your clear recommendations to senior management. This includes business modeling, business-oriented product analytics and analytical alignment throughout all the analytical arm: from technical canonical tables and metrics definitions to business glossaries and analytical tools like dashboards and AI agents.&nbsp;</span><span data-ccp-props=\"{\"134245529\":true,\"201341983\":1,\"335559739",
+"first": "2026-12-16"
+},
+{
+"id": "4051659082e1ec",
+"title": "Senior SAP® Logistics Consultant (m/w/d) – S/4HANA, Add-ons, KI-gestützte Entwicklung",
+"company": "24-LOG GmbH",
+"location": "Homeoffice",
+"remote": true,
+"url": "https://www.arbeitnow.com/jobs/companies/24-log-gmbh/remote-senior-sap-logistics-consultant-s-4hana-add-ons-ki-gestutzte-entwicklung-passau-367101",
+"posted": "2026-12-16T06:31:52Z",
+"source": "Arbeitnow",
+"track": "ai",
+"sk": [
+"German"
+],
+"d": "ÜBER UNS \n Die 24-LOG GmbH aus Passau entwickelt seit 2013 SAP®-Lösungen für Logistik und Produktion. Wir bringen fertige Add-ons mit – für Integration, Intralogistik, Versand und Belege – und passen sie an das System unserer Kunden an, statt neu zu entwickeln.\n So arbeiten wir: Second Key by 24-LOG – KI-gestützte Anwendungsentwicklung in SAP®. Die KI baut. Der Berater entscheidet. Wer mit dem Fachbereich den Prozess bespricht, setzt ihn auch um. KI-Agenten übernehmen den strukturellen Teil; jede Änderung prüfst und verantwortest du, bevor sie wirkt. Keine Übergabe zwischen Konzept und Entwicklung, keine Entwicklungsfabrik.\n DEINE AUFGABEN \n• Du leitest Projekte in der S/4HANA-Transformation und berätst unsere Kunden in Versand, Lager, Produktion und Schnittstellen.\n• Du passt unsere Add-ons an und entwickelst neue Lösungen – mit Second Key: Du beschreibst, prüfst und gibst frei, die KI-Agenten bauen.\n• Du setzt Fiori/UI5 und ABAP ein, wo der SAP®-Standard nicht reicht.\n• Du coachst Junior Consultants und gibst dein Prozesswissen ins Team.\n WIR BIETEN \n• Sicherer Arbeitsplatz: Jede Einstellung ist auf Dauer angelegt, mit dem Ziel der unbefristeten Übernahme.\n• Firmenwagen nach freier Wahl, auch privat.\n• Jobrad, vermögenswirksame Leistungen und betriebliche Altersvorsorge.\n• Remote, flexible Arbeitszeiten und freie Zeitgestaltung.\n• Marktgerechtes Gehalt und Beteiligung am Erfolg über unser partizipatives Modell.\n• Persönliches Weiterbildungsbudget und Projekte, in denen du wachsen kannst.\n• Ein kleines Team mit kurzen Wegen, in dem jeder mitentscheidet.\n Mehr zu Second Key: https://www.24-log.com/ki-sap-entwicklung\n DEIN PROFIL \n• Studium der Informatik oder Wirtschaftsinformatik, eine Ausbildung zur Fachinformatikerin oder zum Fachinformatiker oder ein vergleichbarer ",
+"first": "2026-12-16"
+},
+{
+"id": "e961eb8a66d94e",
+"title": "Senior Data Scientist - Business Operations",
+"company": "Deliveroo",
+"location": "London",
+"remote": false,
+"url": "https://www.arbeitnow.co.uk/jobs/companies/deliveroo/senior-data-scientist-business-operations-london-12352",
+"posted": "2026-12-16T03:55:24Z",
+"source": "Arbeitnow",
+"track": "ai",
+"sk": [
+"SQL",
+"Tableau",
+"Looker",
+"Python",
+"R",
+"A/B testing",
+"Data visualization",
+"REST APIs",
+"Routing & switching",
+"Agile / Scrum",
+"English",
+"Communication"
+],
+"d": "<div class=\"content-intro\"><p><strong>Our Global Structure</strong></p>\n<p><br>Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team.</p></div><h2><strong>About Deliveroo</strong></h2>\n<p>Our mission is to transform the way people shop and eat, bringing the neighbourhood to your door by connecting consumers, restaurants, shops and riders. We are a technology-driven company at the forefront of one of the most rapidly expanding industries in the world: a complex, always-on, three-sided marketplace that impacts millions of people every day.</p>\n<p>Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we're unlocking new possibilities as one global team.</p>\n<h2><strong>The Team</strong></h2>\n<p>BizOps is the team that keeps its finger on the pulse of business performance: continuously, rigorously, and across multiple dimensions at once. We turn raw operational and financial data into actionable intelligence, surfacing <em>what</em> is happening, <em>why</em> it is happening, and <em>what to expect next</em>, for the operators, executives, and functional teams who run the business day to day.</p>\n<p>We are not a reporting function that produces outputs on request. We work continuously, proactively watching, delivering, and questioning whether the signal is real, acting as \"first responders\" to surprising deviations from expectation and using what we learn to drive faster, better decision-maki",
+"first": "2026-12-16"
+},
+{
+"id": "673d78df920f3a",
+"title": "Engineering Manager - Data Platform (m/f/d)",
+"company": "autoscout24",
+"location": "Germany",
+"remote": false,
+"url": "https://www.arbeitnow.com/jobs/companies/autoscout24/engineering-manager-data-platform-120158",
+"posted": "2026-12-16T03:55:22Z",
+"source": "Arbeitnow",
+"track": "de",
+"sk": [
+"SQL",
+"Python",
+"ETL",
+"AWS",
+"CI/CD",
+"Data warehousing",
+"LLMs",
+"NLP",
+"German",
+"Communication"
+],
+"d": "<p><span data-contrast=\"none\">At <strong>AutoScout24</strong>, our Data Platform Engineering team builds and operates the AWS-based platform that enables teams across the company to work with data independently. Built around Data Mesh principles, it provides the infrastructure, self-service tooling, and governance that allow domain teams to own and manage their data products.</span><span data-ccp-props=\"{\"134233117\":false,\"134233118\":false,\"335559738\":60,\"335559739\":60}\">&nbsp;</span></p>\n<p>&nbsp;<br><span data-contrast=\"none\">As </span><strong><span data-contrast=\"none\">Engineering Manager</span></strong><span data-contrast=\"none\">, you'll lead the team responsible for developing and operating this platform. The role combines people leadership with strong technical involvement, from architecture and complex engineering problems to reliability, performance, and cost optimization.</span>&nbsp;<br><span data-contrast=\"none\">We're also making AI a native part of how our Data Engineering organization works and how people use our platform. This includes bringing AI directly into the daily workflows of Data Engineers and Analytics Engineers, as well as making the platform more intelligent, easier to use, and more accessible to business users.</span>&nbsp;<br><span data-ccp-props=\"{\"134233117\":false,\"134233118\":false,\"335559738\":60,\"335559739\":60}\">&nbsp;</span></p>\n<p><strong><span data-contrast=\"none\">What you'll do</span></strong></p>\n<ul>\n<li data-leveltext=\"\" data-font=\"Symbol\" data-listid=\"1\" data-list-defn-props=\"{\"335552541\":1,\"335559685\":720,\"335559991\":360,\"469769226\":\"Symbol\",\"469769242\":[8226],\"469777803\":\"left\",\"469777804\":\"\",\"469777815\":\"hybridMultilevel\"}\" data-aria-posinset=\"1\" data-aria-level=\"1\"><span data-contrast=\"none\">Build a team that takes ownership,",
+"first": "2026-12-16"
+},
+{
+"id": "eed59eb8eba265",
+"title": "Machine Learning Engineer Intern - Computer Vision",
+"company": "Harmattan Ai",
+"location": "Lausanne",
+"remote": false,
+"url": "https://www.arbeitnow.ch/jobs/companies/harmattan-ai/machine-learning-engineer-intern-computer-vision-lausanne-175412",
+"posted": "2026-12-16T03:40:29Z",
+"source": "Arbeitnow",
+"track": "ai",
+"sk": [
+"A/B testing",
+"Machine Learning",
+"Computer Vision",
+"English"
+],
+"d": "About Us \n Harmattan AI is a next-generation defense prime building autonomous and scalable defense systems. Following the close of a $200M Series B, valuing the company at $1.4 billion, we are expanding our teams and capabilities to deliver mission-critical systems to allied forces.\n Our work is guided by clear values: building technologies with real-world impact, pursuing excellence in everything we do, setting ambitious goals, and taking on the hardest technical challenges. We operate in a demanding environment where rigor, ownership, and execution are expected.\n About the Role \n As a Machine Learning Intern, you join the team to explore framed topics, assess their relevance and feasibility through proofs of concept, and help the strongest ideas reach production. You own your project end to end, from literature review and scoping to implementation and benchmarking, on topics shaped by live projects and production needs. You work in a fast-paced engineering team with an industrial, production-first mindset, on cutting-edge research topics in an emerging defense company where the stakes are high. You are a full member of the team, with visibility on how the company and its products evolve and a direct impact on what we ship.\n     Responsibilities \n• Run literature reviews and state-of-the-art analyses on computer vision and machine learning topics framed by the team.\n• Scope projects, define tasks, and decide which approaches to benchmark, from baselines to the most prominent algorithms.\n• Build experimentation plans and define implementation architectures for novel approaches.\n• Collect, prepare, synthesize, and augment data for model training and evaluation.\n• Implement, train, and benchmark models across topics such as foundation models, knowledge distillation, CNNs",
+"first": "2026-12-16"
+},
+{
+"id": "d0cbd07003c02a",
+"title": "Sales Operations Analyst",
+"company": "Metaview",
+"location": "London",
+"remote": false,
+"url": "https://www.arbeitnow.co.uk/jobs/companies/metaview/sales-operations-analyst-london-271976",
+"posted": "2026-12-16T03:40:26Z",
+"source": "Arbeitnow",
+"track": "da",
+"sk": [
+"Data visualization",
+"English",
+"Communication"
+],
+"d": "Metaview is an AI company focused on recruiting. We build AI agents that help world-class companies hire with radically more speed and precision. We automate the toil, and augment the human for companies like Brex, Affirm, Deel, ElevenLabs, and Airtable.\n Founded by Siadhal and Shahriar after their experiences scaling Uber and Palantir, we’ve raised $110m from top-tier investors including Google Ventures and Insight Partners.\n It’s still day 0: Now is the time to re-engineer how work gets done with AI at the core, and our toughest challenges still lie ahead. We’re looking for people seeking the hardest, most fulfilling work of their lives.\n How we work\n Four principles guide us:\n• Velocity. Optimize for rate of learning. Take action, get feedback, get better.\n• Hospitality. Sweat the experience. Delight customers, candidates and colleagues, even when it’s inconvenient.\n• Transparency. Public unless private. Share context openly within the company so people and agents can take initiative.\n• End-to-end. Deliver outcomes, not tasks. Step beyond your job description and see the work through.\n The role\n As a Sales Ops Analyst, you’ll be a foundational operational partner to our EMEA sales and customer success teams. You’ll keep the go-to-market engine moving—resolving systems issues, delivering the data and insights needed to make decisions, and removing the day-to-day blockers that slow our customer facing teams down. In doing so, you’ll help build the infrastructure, processes, and operating rhythm that allow our EMEA go-to-market motion to scale with speed and precision.\n Key ownership areas:\n• Troubleshoot and resolve GTM systems issues for EMEA sales and customer success teams during UK business hours.\n• Handle data requests and reporting for go-to-market stakeholders, ",
+"first": "2026-12-16"
+},
+{
+"id": "640408039b693d",
+"title": "Business Intelligence Analytics Engineer",
+"company": "Carrot",
+"location": "Remote · USA",
+"remote": true,
+"url": "https://jobicy.com/jobs/162465-business-intelligence-analytics-engineer",
+"posted": "2026-12-16T02:59:30Z",
+"source": "Jobicy",
+"track": "de",
+"sk": [
+"SQL",
+"Power BI",
+"Tableau",
+"Looker",
+"Statistics",
+"Data visualization",
+"Data modeling",
+"dbt",
+"Git",
+"Communication"
+],
+"d": "About Carrot: Carrot is the leading global fertility and family care platform, built on intelligent care orchestration: the right clinical guidance, at the right moment, in the context of each member’s life. More than a thousand multinational employers, health plans, and health systems trust Carrot to support millions of members across 195 countries – from&hellip; About Carrot : \n Carrot is the leading global fertility and family care platform, built on intelligent care orchestration: the right clinical guidance, at the right moment, in the context of each member’s life. More than a thousand multinational employers, health plans, and health systems trust Carrot to support millions of members across 195 countries – from pre-pregnancy through menopause and major life moments in between. Carrot's comprehensive clinical program delivers industry-leading cost savings for plan sponsors and award-winning experiences and improved outcomes for millions of people worldwide.\n Carrot is widely regarded as a defining force in healthcare innovation as a recipient of several top-tier awards, including Fast Company's 'Most Innovative Companies' and CNBC's '100 Barrier Breaking Startups'. The company is regularly cited by leading global outlets — including The Economist, Bloomberg, The Wall Street Journal, NPR, ABC News, and Harvard Business Review — as a leading voice on digital health, the future of work, and family health. Learn more at get-carrot.com .\n The Opportunity 🚀 \n Carrot is seeking a Business Intelligence Analytics Engineer to join our BI function as it scales to meet, and anticipate, the needs of the organization and its clients. This is an executional role providing essential analytics support across the company: you will gather requirements, field ad hoc and recurring da",
+"first": "2026-12-16"
+},
+{
+"id": "f8f9969c8107e3",
+"title": "Staff Data Scientist, Pricing",
+"company": "Airalo",
+"location": "Remote · Austria,  Bulgaria,  Czechia,  Denmark,  Estonia,  Finland,  France,  G",
+"remote": true,
+"url": "https://jobicy.com/jobs/162414-staff-data-scientist-pricing",
+"posted": "2026-12-16T02:58:25Z",
+"source": "Jobicy",
+"track": "ai",
+"sk": [
+"SQL",
+"Python",
+"Statistics",
+"A/B testing",
+"Data modeling",
+"dbt",
+"Machine Learning",
+"REST APIs",
+"English",
+"German",
+"Communication"
+],
+"d": "Help Us Build The Future of Travel At Airalo, we're making it easier for people to stay connected wherever they travel. As the world's first eSIM store, we help millions of travelers access affordable mobile data in 200+ countries and regions around the world. Today, we're a team of 400+ people across 60+ countries, building&hellip; Help Us Build The Future of Travel\n At Airalo , we're making it easier for people to stay connected wherever they travel. As the world's first eSIM store, we help millions of travelers access affordable mobile data in 200+ countries and regions around the world.\n Today, we're a team of 400+ people across 60+ countries, building a product used by travelers every day. We've grown quickly, but we've worked hard to keep what matters: trust, ownership, and the freedom for people to do great work without unnecessary layers or bureaucracy.\n We're fully remote by design, genuinely global, and united by a shared mission to make travel simpler for everyone.\n Your Next Destination\n• Location: Remote.\n• Contract: Full-time, permanent.\n• Benefits: Learn more about our benefits here in this link - https://airalo-public.notion.site/Benefits-25396a97ffca81fb9bc1f0be479f1be3?pvs=74 \n• Languages: English is our main working language day to day, so you'll need to be comfortable communicating in it both in meetings and async.\n We're looking for a Staff Data Scientist, Pricing to build the analytical and machine learning capability that pricing runs on, from demand modelling through to the systems that recommend price.\n You won't be starting from zero. We've invested in the foundational data and infrastructure that pricing decisions depend on. What's missing is the capability on top: models the business trusts, experiments that settle pricing questions with evid",
+"first": "2026-12-16"
+},
+{
+"id": "e72e8004494153",
+"title": "Senior Data Analyst, Marketing Measurement",
+"company": "Airalo",
+"location": "Remote · Germany,  Spain,  UK",
+"remote": true,
+"url": "https://jobicy.com/jobs/162412-senior-data-analyst-marketing-measurement",
+"posted": "2026-12-16T02:58:21Z",
+"source": "Jobicy",
+"track": "da",
+"sk": [
+"SQL",
+"Looker",
+"Python",
+"Statistics",
+"Data visualization",
+"Data modeling",
+"dbt",
+"Snowflake",
+"BigQuery",
+"REST APIs",
+"English",
+"German",
+"Communication"
+],
+"d": "Help Us Build The Future of Travel At Airalo, we're making it easier for people to stay connected wherever they travel. As the world's first eSIM store, we help millions of travelers access affordable mobile data in 200+ countries and regions around the world. Today, we're a team of 400+ people across 60+ countries, building&hellip; Help Us Build The Future of Travel\n At Airalo , we're making it easier for people to stay connected wherever they travel. As the world's first eSIM store, we help millions of travelers access affordable mobile data in 200+ countries and regions around the world.\n Today, we're a team of 400+ people across 60+ countries, building a product used by travelers every day. We've grown quickly, but we've worked hard to keep what matters: trust, ownership, and the freedom for people to do great work without unnecessary layers or bureaucracy.\n We're fully remote by design, genuinely global, and united by a shared mission to make travel simpler for everyone.\n Your Next Destination\n• Location: Remote.\n• Contract: Full-time, permanent.\n• Benefits: Learn more about our benefits here in this link - https://airalo-public.notion.site/Benefits-25396a97ffca81fb9bc1f0be479f1be3?pvs=74 \n• Languages: English is our main working language day to day, so you'll need to be comfortable communicating in it both in meetings and async.\n Airalo's fully remote Data team is growing, and so is our ambition for how we measure marketing. You'll help Airalo decide where to invest the next dollar by owning how we measure marketing performance: attribution, the data models behind it, and incrementality testing that shows what really works, turning evidence into investment decisions across the globe.\n You'll pair solid measurement expertise, including causal inference, with strong",
+"first": "2026-12-16"
+},
+{
+"id": "ec1712622c61d9",
+"title": "Data Scientist",
+"company": "Uncovr",
+"location": "Paris",
+"remote": false,
+"url": "https://www.arbeitnow.fr/jobs/companies/uncovr/data-scientist-paris-446765",
+"posted": "2026-12-16T00:40:18Z",
+"source": "Arbeitnow",
+"track": "ai",
+"sk": [
+"SQL",
+"Python",
+"Statistics",
+"Machine Learning",
+"Computer Vision",
+"English",
+"Communication"
+],
+"d": "About Uncovr\n Uncovr is building AI-powered infrastructure for the future of surgery.\n We bring together artificial intelligence, surgical video, and clinical expertise to help surgical teams better understand, document, and improve surgical procedures.\n We're a fast-growing team of engineers, AI researchers, and healthcare experts operating across New York and Paris, working on technically ambitious problems with real-world clinical impact.\n About the Role\n We are looking for a Data Scientist to own measurement, evaluation, and data quality across our AI development lifecycle, from raw clinical data to production-ready models.\n You will design benchmarks that clinicians can trust, analyze model failures to inform data acquisition priorities, monitor the quality of expert annotations, and curate datasets across an expanding range of surgical specialties.\n This role sits at the intersection of machine learning and clinical practice. Understanding the underlying medicine is essential to defining what constitutes a correct prediction, identifying misleading metrics, and distinguishing annotation noise from genuine clinical disagreement.\n What You'll Do\n• Design clinically meaningful benchmarks, evaluation frameworks, and model performance monitoring systems.\n• Analyze model failures to identify performance gaps and determine what data is needed next.\n• Measure and monitor annotation quality, expert agreement, and ground-truth reliability.\n• Curate and maintain high-quality datasets across surgical procedures and clinical specialties.\n• Work closely with AI engineers and clinical experts to translate analytical findings into actionable improvements.\n• Lead rigorous analyses that demonstrate the performance and clinical value of our technology to healthcare partners.\n What W",
 "first": "2026-12-16"
 },
 {
@@ -1474,203 +2466,6 @@
 "first": "2026-12-16"
 },
 {
-"id": "0db94a64f20d76",
-"title": "Senior AI Engineer / Senior Machine Learning Engineer",
-"company": "Arrow Electronics",
-"location": "القاهرة     •  عبر Arrow Careers - Arrow Electronics",
-"remote": false,
-"url": "https://careers.arrow.com/us/en/job/R230140/Senior-AI-Engineer-Senior-Machine-Learning-Engineer",
-"posted": "2026-12-16T00:39:31Z",
-"source": "Arrow Careers - Arrow Electronics",
-"track": "ai",
-"sk": [
-"Python",
-"Azure",
-"AWS",
-"Machine Learning",
-"LLMs",
-"LangChain",
-"RAG",
-"Routing & switching",
-"Communication"
-],
-"d": "Position:\nSenior AI Engineer / Senior Machine Learning Engineer\nJob Description:\nPosition Overview\nAs a AI Engineer / Senior Machine Learning Engineer – GenAI & Agentic AI at Arrow Electronics, you will play a key role in developing and deploying intelligent AI solutions that address complex business and engineering challenges.\nThe role is built on a strong foundation in machine learning and data science, with a strong focus on Generative AI, Large Language Models (LLMs), RAG, knowledge bases, and agentic AI systems.\nYou will work across the full AI lifecycle, from data exploration and model development to production deployment, evaluation, optimization, and continuous improvement. You will collaborate with software engineers, data engineers, product teams, and domain experts across a multinational environment.\nKey Responsibilities\n• Design, develop, evaluate, and deploy machine learning and AI solutions for real-world problems.\n• Apply strong ML and data science fundamentals and model evaluation.\n• Develop Generative AI and LLM-powered applications using modern foundation models.\n• Design and implement RAG pipelines, knowledge bases, semantic/hybrid search, and vector-based retrieval systems.\n• Develop agentic AI and multi-step workflows using frameworks such as LangGraph and LangChain.\n• Build agents capable of tool usage, reasoning, routing, state management, and multi-step task execution.\n• Develop evaluation and monitoring approaches for ML, LLM, RAG, and agentic AI systems.\n• Collaborate with technical and business stakeholders to translate complex problems into practical AI solutions.\nQualifications\nRequired\n• 3–6 years of professional experience in data science, machine learning, AI engineering, or a related field.\n• Strong machine learning and data science fund",
-"first": "2026-12-16"
-},
-{
-"id": "3d9384a167c9eb",
-"title": "Junior Microsoft Fabric & Azure Data Engineer",
-"company": "Public Cloud Services - PCS",
-"location": "قسم العمرانية, محافظة الجيزة, EG",
-"remote": false,
-"url": "https://eg.linkedin.com/jobs/view/junior-microsoft-fabric-azure-data-engineer-at-public-cloud-services-pcs-4500906684",
-"posted": "2026-12-16T00:39:23Z",
-"source": "LinkedIn ‏مصر",
-"track": "de",
-"sk": [
-"SQL",
-"Python",
-"Spark",
-"Microsoft Fabric",
-"Azure Data Factory",
-"Azure"
-],
-"d": "Fresh Graduates are welcome to apply\n? Key Responsibilities:\n▪️︎ Develop and maintain data ingestion pipelines using Microsoft Fabric and Azure Data Factory.\n▪️︎ Implement Bronze, Silver, and Gold data layers following the Medallion Architecture.\n▪️︎ Develop SQL queries and Python/PySpark scripts to process, transform, and optimize data.\n▪️︎ Integrate data from multiple sources, including SAP, SQL Server, Oracle, and Dataverse.\n▪️︎ Support the design and implementation of structured data solutions for Business Intelligence and AI applications.\nRequirements\n? Requirements:\n▪️︎ Bachelor's degree in Computer Science, Information Technology, Computer Engineering, Data Science, or a related field.\n▪️︎ Strong foundational knowledge of SQL, including Joins and database querying.\n▪️︎ Good understanding of Python programming fundamentals.\n▪️︎ Solid understanding of Relational Database Concepts, including Tables, Primary Keys, Foreign Keys, and Relationships.",
-"first": "2026-12-16"
-},
-{
-"id": "bfd300189e9046",
-"title": "Senior Data Analytics Engineer",
-"company": "Antal International - Egypt",
-"location": "محافظة القاهرة‬, EG",
-"remote": false,
-"url": "https://www.bayt.com/ar/egypt/jobs/senior-data-analytics-engineer-75613502/",
-"posted": "2026-12-16T00:39:23Z",
-"source": "Bayt.com",
-"track": "de",
-"sk": [
-"SQL",
-"Power BI",
-"Python",
-"Data modeling",
-"ETL",
-"Spark",
-"dbt",
-"Databricks",
-"Microsoft Fabric",
-"Azure",
-"Git",
-"CI/CD",
-"Data warehousing",
-"REST APIs",
-"Communication"
-],
-"d": "Senior Data Analytics Engineer\nJob Role & Responsibilities\n• Design and own enterprise-grade analytical data products covering end-to-end business processes.\n• Define scalable dimensional, semantic, and analytical models that provide consistent foundations for reporting and advanced analytics.\n• Architect, build, and optimize production-grade ETL/ELT pipelines using Databricks, Python/PySpark, and SQL.\n• Design scalable transformations from raw enterprise data through curated analytical layers, including efficient incremental-loading patterns.\n• Build and maintain analytics-ready datasets and semantic models for Power BI and Microsoft Fabric solutions.\n• Ensure consistency of business definitions, metrics, and analytical logic across solutions.\n• Establish automated data-quality, validation, testing, and monitoring frameworks.\n• Own production analytics workloads, troubleshooting, performance optimization, and issue resolution.\n• Define and promote engineering standards for Git, CI/CD, testing, documentation, and deployment.\n• Contribute to analytics architecture, reusable solution patterns, and modern engineering practices, including dbt, Dagster, or equivalent tools.\n• Leverage AI-assisted development and GenAI capabilities to accelerate engineering and identify new analytics use cases.\n• Partner with business stakeholders, architects, platform teams, and analysts to translate complex requirements into scalable solutions.\n• Provide technical guidance, mentoring, design reviews, and code reviews for other data professionals.\nSpecific Expertise Required\n• Bachelor's or Master's degree in Computer Science, Data Engineering, Software Engineering, Data Science, or a related discipline.\n• 4-5 years of relevant experience in data engineering, analytics engineering, or enterp",
-"first": "2026-12-16"
-},
-{
-"id": "74c4e2bc62bdfb",
-"title": "Data Platform & Data Base engineer \" Microsoft Fabric - ISO 27001\"",
-"company": "Raya CX",
-"location": "محافظة القاهرة‬, EG",
-"remote": false,
-"url": "https://eg.linkedin.com/jobs/view/data-platform-data-base-engineer-microsoft-fabric-iso-27001-at-raya-cx-4501498227",
-"posted": "2026-12-16T00:39:23Z",
-"source": "LinkedIn ‏مصر",
-"track": "de",
-"sk": [
-"SQL",
-"Power BI",
-"Data modeling",
-"ETL",
-"Microsoft Fabric",
-"Azure",
-"Data warehousing",
-"REST APIs",
-"Communication"
-],
-"d": "Key accountabilities and decision ownership:\n• Own the operational health, administration and governance of Microsoft Fabric, including capacity,\n• workspaces, security, monitoring, performance and lifecycle management.\n• Administer and maintain database estate across Microsoft SQL Server, Azure SQL / Azure Managed SQL,\n• MySQL and PostgreSQL, applying consistent operational standards.\n• Own database lifecycle management including provisioning, configuration, patching, upgrades,\n• maintenance, decommissioning and technical debt management.\n• Own backup, recovery and resilience arrangements for database services, including backup monitoring, restore testing and appropriate RPO/RTO controls.\n• Monitor, tune and optimize Fabric and database services, proactively managing performance, capacity,resource utilization, reliability and cloud cost.\n• Operate and maintain data pipelines and integrations, troubleshooting failures and ensuring reliable movement of data between systems and Fabric workloads.\n• Own operational data-platform governance including access controls, privileged access, auditing, retention, security configuration, documentation and technical standards.\n• Support incident, problem and change management for the data platform and database estate, undertaking root-cause analysis and implementing preventative improvements.\n• Automate repeatable operational activities and maintain accurate inventories, dependencies, recovery procedures, configuration records and operational runbooks.\n• Design and implement new data solutions, integrations and platform improvements where required, ensuring.\n• they are scalable, secure, supportable and aligned with architecture.\n• Act as the subject matter expert for database and data-platform technologies, supporting security/compli",
-"first": "2026-12-16"
-},
-{
-"id": "d6ed6ee295db0f",
-"title": "Junior Data Engineer",
-"company": "Z2Data",
-"location": "مصر     •  عبر Egypt.tanqeeb.com",
-"remote": false,
-"url": "https://egypt.tanqeeb.com/jobs-in-middle-east/all/jobs/021531940.html?change_lang=1",
-"posted": "2026-12-16T00:39:23Z",
-"source": "Egypt.tanqeeb.com",
-"track": "de",
-"sk": [
-"Excel",
-"Python",
-"Machine Learning",
-"REST APIs",
-"Communication"
-],
-"d": "Job Summary\n• We are looking for enthusiastic and motivated fresh graduates with a strong academic background in Electrical Engineering, Electronics, Computer Science, and Artificial Intelligence (AI). The ideal candidates should have strong analytical and technical skills, with an interest in data processing, data analysis, electrical and electronic systems, and AI technologies and their practical applications.\nKey Responsibilities\n• Assist in developing and implementing AI-based solutions.\n• Work with electrical and electronic systems and components.\n• Apply AI and machine learning concepts to technical projects.\n• Support the integration of AI technologies.\n• Collaborate with engineering teams to develop innovative technical solutions.\n• Collect, process, analyze, and validate technical data.\n• Assist in improving data processing workflows and automation.\nJob Requirements\n• Bachelor's degree in Electrical Engineering, Electronics Engineering, Mechatronics, Computer Science, Information Systems, Artificial Intelligence, or a related field.\n• Fresh graduates are welcome to apply.\n• Knowledge of electrical and electronic circuits and systems is a plus.\n• Good understanding of Artificial Intelligence (AI) and Machine Learning (ML).\n• Familiarity with programming languages such as Python or C++.\n• Knowledge of microcontrollers is a plus.\n• Proficiency in Microsoft Excel is preferred, particularly in data analysis, formulas, lookup functions, and PivotTables.\n• Strong attention to detail and commitment to data accuracy.\n• Strong analytical and problem-solving skills.\n• Good communication skills and ability to work within a team.\n• Passion for learning and keeping up with emerging technologies.",
-"first": "2026-12-16"
-},
-{
-"id": "1d3141ed4b13d7",
-"title": "Senior Data Engineer (VOIS)",
-"company": "Vodafone",
-"location": "الجيزة، قسم العمرانية     •  عبر Careers At Vodafone",
-"remote": false,
-"url": "https://jobs.vodafone.com/careers/job/563018698551199?debug=0",
-"posted": "2026-12-16T00:39:23Z",
-"source": "Careers At Vodafone",
-"track": "de",
-"sk": [
-"SQL",
-"Excel",
-"Python",
-"Data modeling",
-"ETL",
-"BigQuery",
-"GCP",
-"Git",
-"CI/CD",
-"Data warehousing",
-"REST APIs",
-"German",
-"Communication"
-],
-"d": "## Who we are\nVOIS (Vodafone Intelligent Solutions) is a strategic arm of Vodafone Group Plc, creating value for customers by delivering intelligent solutions through Talent, Technology & Transformation.\nAs the largest shared services organisation in the global telco industry with 30,000 FTE, our portfolio of next-generation solutions and services are designed in partnership with customers across Vodafone Group, local markets, and partner markets to simplify and drive growth. With our strategic partner Accenture, we work alongside our Vodafone customers, other Telco and tech companies to drive transformation, meet the challenges of our industry and ensure we stay relevant and resilient. This partnership is a unique, industry-first model which brings together the best of in-house and 3rd party capability.\nWe work with customers across 28 countries from 10 VOIS locations: Albania, Egypt, Hungary, India, Romania, Spain, Turkey, UK, Germany, Ireland, and with a network of teams in Czech Republic, Italy, Greece, and Portugal.\n#VOIS #BeUnrivalled #CreateTheFuture\n## About this Role\nWe are seeking an experienced Senior Data Engineer to design, develop and maintain scalable, secure and reliable data engineering solutions that support enterprise data integration, analytics and business intelligence.\nIn this role, you will be responsible for developing robust data ingestion pipelines, ETL/ELT workflows and data transformation processes using Python, Advanced SQL and Google Cloud Platform (GCP).\nYou will work extensively with BigQuery, Cloud Storage, REST APIs and relational databases, ensuring efficient data integration, processing and management across multiple systems and data sources.\nThe role requires strong expertise in data modelling, pipeline orchestration, data quality, s",
-"first": "2026-12-16"
-},
-{
-"id": "6f44e0c9a05450",
-"title": "Senior BI Reporting Developer",
-"company": "AIDA Recruitment",
-"location": "محافظة القاهرة‬, EG",
-"remote": false,
-"url": "https://eg.talent.com/view?id=636599097771820304",
-"posted": "2026-12-16T00:39:23Z",
-"source": "Eg.talent.com",
-"track": "da",
-"sk": [
-"SQL",
-"Power BI",
-"DAX",
-"Power Query",
-"Tableau",
-"Python",
-"R",
-"Data visualization",
-"Data modeling",
-"English",
-"Communication"
-],
-"d": "We are looking for an intellectually curious Senior Power BI Developer with strong technical expertise in Power BI and solid business acumen to join Coca-Cola Hellenic Digital & Technology Platform Services (DTPS) as part of the BI Reporting team.\nYou will contribute to the strategy, design, and development of Enterprise and Operational Reporting solutions, providing insights and supporting business decision-making.\nThe role involves close collaboration with business and IT teams, transforming data from multiple systems into analytical structures, connecting certified and validated data sources to Power BI visualizations, and helping establish a single source of truth for reporting across Coca-Cola Hellenic.\nKey Responsibilities\n• Design, develop, and deploy advanced Power BI reports and dashboards.\n• Integrate and transform data from multiple sources, ensuring accuracy, completeness, and reliability.\n• Lead BI projects end-to-end: requirements gathering, design, development, testing, and deployment.\n• Collaborate with business stakeholders, data engineers, IT teams, and other cross-functional teams.\n• Build complex calculations and data models using advanced DAX.\n• Apply data visualization and semantic modeling best practices, including star schema design.\n• Monitor and optimize BI solution performance and availability.\n• Troubleshoot and resolve Power BI reporting and dashboard issues.\n• Provide guidance, mentorship, and training to junior BI developers and analysts.\nKey Requirements\n• Bachelor's/Master's degree in Computer Science, Information Systems, Data Analytics, or a related field, OR 5+ years of equivalent practical technical experience.\n• Strong hands-on knowledge of Microsoft Power BI; experience with Qlik or Tableau is also relevant.\n• Strong experience wit",
-"first": "2026-12-16"
-},
-{
-"id": "5c6ac82033c560",
-"title": "Senior Business Intelligence Developer",
-"company": "TP",
-"location": "مصر     •  عبر LinkedIn ‏مصر",
-"remote": false,
-"url": "https://eg.linkedin.com/jobs/view/senior-business-intelligence-developer-at-tp-4500683457",
-"posted": "2026-12-16T00:39:23Z",
-"source": "LinkedIn ‏مصر",
-"track": "da",
-"sk": [
-"SQL",
-"Excel",
-"Power BI",
-"Python",
-"Statistics",
-"Data visualization",
-"Power Automate",
-"English",
-"Communication"
-],
-"d": "We're Hiring: Business Intelligence & Reporting Analyst\nAre you passionate about turning complex data into meaningful business insights? We're looking for a Business Intelligence & Reporting Analyst to join our team and help drive data-informed decision-making through advanced analytics, automation, and reporting solutions.\nIn this role, you'll work closely with finance, operations, and business stakeholders to develop scalable reporting frameworks, optimize analytical processes, and deliver actionable insights that support strategic business objectives.\nKey Responsibilities\n• Collect, analyze, and validate data from multiple sources to ensure accuracy, consistency, and reliability.\n• Design, develop, and maintain dashboards, scorecards, and reports using Power BI, Excel, SQL, Python, Power Automate, and Power Apps.\n• Automate reporting processes and improve data workflows to increase efficiency and reduce manual effort.\n• Build and maintain data models, reporting structures, and analytical solutions that support financial and operational reporting.\n• Translate business requirements into impactful reporting and visualization solutions.\n• Monitor data quality, troubleshoot reporting issues, and ensure compliance with governance standards.\n• Partner with cross-functional teams to provide actionable insights, improve reporting capabilities, and support continuous process improvement initiatives.\n• Document reporting logic, data models, and analytical processes while promoting best practices across the organization.\nWhat We're Looking For\n• Bachelor's degree in Computer Science, Data Analytics, Statistics, Finance, Business Administration, or a related field.\n• Experience in Business Intelligence, Data Analysis, Reporting, or a similar analytical role.\n• Strong proficiency ",
-"first": "2026-12-16"
-},
-{
 "id": "e5691c4c0be7e9",
 "title": "Property Graph Data Analyst",
 "company": "Property Finder Egypt",
@@ -1687,41 +2482,6 @@
 "Communication"
 ],
 "d": "About Property Finder\nProperty Finder is the leading property portal in the Middle East and North Africa (MENA) region, dedicated to shaping an inclusive future for real estate while spearheading the region’s growing tech ecosystem. At its core is a clear and powerful purpose: To change living for good in the region.\nFounded on the value of great ambitions, Property Finder connects millions of property seekers with thousands of real estate professionals every day. The platform offers a seamless and enriching experience, empowering both buyers and renters to make informed decisions. Since its inception in 2007, Property Finder has evolved into a trusted partner for developers, brokers, and home seekers. As a lighthouse tech company, it continues to create an environment where people can thrive and contribute meaningfully to the transformation of real estate in MENA.\nPosition Summary\nReports to: Property Graph Senior Data Analyst\nThe Property Finder Location Tree is one of the company's most important data assets. It powers property search, maps, transactions, market insights and many of our internal products across all markets.\nAs a Property Graph Data Analyst, you will be responsible for maintaining the quality and integrity of the Location Tree through data validation, enrichment and execution of location data improvement initiatives, under the direction of the Property Graph Manager. Working with Product, Data Engineering and Data Science teams, you will ensure our location data remains accurate, complete and aligned with trusted external sources.\nYour work will directly improve search quality, transaction accuracy and the overall experience of millions of Property Finder users.\nKey Responsibilities1. Maintain the Property Finder Location Tree\n• Help keep the Property",
-"first": "2026-12-16"
-},
-{
-"id": "0f4850e8850d96",
-"title": "Data Analyst - data analysis",
-"company": "كيان جروب",
-"location": "محافظة القاهرة‬, EG",
-"remote": false,
-"url": "https://egypt.tanqeeb.com/jobs-in-egypt/all/jobs/021555455.html?change_lang=1",
-"posted": "2026-12-16T00:39:16Z",
-"source": "Egypt.tanqeeb.com",
-"track": "da",
-"sk": [
-"Excel",
-"Power BI"
-],
-"d": "المسؤوليات:\nجمع التقارير الهامة من الإدارات المختصة بشكل يومي.\nإعداد تقرير تحليلي يومي، وأسبوعي، وشهري للعرض على السكرتارية التنفيذية.\nعقد مقارنات النمو شهر بشهر ومتابعة المؤشرات الرئيسية.\nالتدقيق على مدى التزام الإدارات بالسياسات والأهداف المقررة.\nحضور الاجتماعات التنفيذية لعرض التقارير والإجابة عن الاستفسارات.\nالشروط:\nخبرة عملية كمحلل بيانات لا تقل عن سنة (ويُفضل في مجال الصناعات الغذائية).\nإجادة العمل على برامج التحليل (Excel متقدم – Power BI أو ما شابه).\nإجادة اللغة الإنجليزية تحدثًا وكتابة.\nمهارات قوية في التحليل، العرض، والتواصل مع الإدارة العليا.\nالقدرة على العمل تحت ضغط ومواعيد زمنية ضيقة.الراتب يحدد بعد المقابلة\nتفاصيل إضافية\n• عدد الشواغر: 1\n• نظام الورديات: صباحية فقط\n• المزايا: تأمين صحي، تأمين اجتماعي",
-"first": "2026-12-16"
-},
-{
-"id": "7f1b14c3040279",
-"title": "Operations Data Analyst Egypt",
-"company": "Somewhere",
-"location": "محافظة القاهرة‬, EG",
-"remote": false,
-"url": "https://bebee.com/eg/jobs/operations-data-analyst-egypt-somewhere-cairo--techmap_eg_MXJMH07F274LXX9",
-"posted": "2026-12-16T00:39:16Z",
-"source": "BeBee",
-"track": "da",
-"sk": [
-"Excel",
-"LLMs",
-"REST APIs"
-],
-"d": "Operations Assistant / Data Analyst\nLocation: Remote (Egypt preferred)\nEmployment Type: Fulltime 40 hours/week)\nSalary: $1000 per month\nCompany Overview Our client is a data collection and analysis platform that works with government tourism authorities to provide valuable tourism insights. We are a lean fastgrowing team looking for a techsavvy Operations Assistant / Data Analyst to help streamline data processes improve data quality and support our engineering team.\nRole Overview We are seeking an analytical and detailoriented Operations Assistant / Data Analyst to manage data formatting validation and analysis. This individual will play a key role in supporting our engineers by handling support tickets related to data quality issues and providing actionable tourism insights based on collected data.\nThe data analysis will focus on hotels and restaurants generating reports that will be submitted to the tourism government wings of Qatar Bahrain and Abu Dhabi to support tourism growth strategies.\nKey Responsibilities\n• Format clean and validate large data files in Excel/CSV\n• Identify and resolve data quality issues before they reach engineers\n• Analyze hospitality and tourismrelated data to identify trends and insights\n• Utilize AI tools (Claude ChatGPT Cursor) to enhance data processing and analysis\n• Provide general operational support to the team\n• Collaborate with the technical team to streamline processes and workflows\n• Prepare reports on hotel and restaurant performance for government tourism authorities\nRequired Skills &\nQualifications\n• Proficiency in Excel/CSV (including formulas pivot tables and data structuring)\n• Strong analytical and problemsolving skills\n• Experience with data formatting and validation\n• Basic data analysis and ability to identify trends\n•",
 "first": "2026-12-16"
 },
 {
@@ -1742,36 +2502,21 @@
 "first": "2026-12-16"
 },
 {
-"id": "a860e7c7a31a88",
-"title": "Senior Auditor & Data Analyst - Special-Purpose Verification (Shipping Sector)",
-"company": "Tarig Abdoon Consulting - TAC",
-"location": "مصر     •  عبر Foundit",
+"id": "ab7aaefe1403f4",
+"title": "Projektmanager:in Kommunikation & KI (m/w/d)",
+"company": "Spotlight Marketing GmbH",
+"location": "Leverkusen",
 "remote": false,
-"url": "https://www.founditgulf.com/job/senior-auditor-data-analyst-special-purpose-verification-shipping-sector-tarig-abdoon-consulting-tac-egypt-70245649",
-"posted": "2026-12-16T00:39:16Z",
-"source": "Foundit",
-"track": "da",
+"url": "https://www.arbeitnow.com/jobs/companies/spotlight-marketing-gmbh/projektmanagerin-kommunikation-ki-leverkusen-351339",
+"posted": "2026-12-16T00:30:45Z",
+"source": "Arbeitnow",
+"track": "ai",
 "sk": [
-"Excel",
-"Power Query",
-"Docker",
-"Communication"
+"LLMs",
+"English",
+"German"
 ],
-"d": "Senior Auditor & Data Analyst - Special-Purpose Verification (Shipping Sector)\nContract / assignment | Cairo, Egypt or hybrid | 17-month review period\nWe are seeking an experienced Senior Auditor & Data Analyst to carry out a special-purpose verification for a shipping company. This is not a statutory audit and no audit opinion will be expressed. The client's identity is disclosed to shortlisted candidates.\nWhat you will do\n- Consolidate bill of lading, container, delivery order, volume and income data into master Excel schedules.\n- Build dynamic Excel models that calculate expected charges from tariffs and contract terms; compare expected against Finance-calculated charges and investigate undercharges, overcharges and duplicates.\n- Standardise the client's accounting system data and bank statement data for a 17-month period; perform high-volume matching on date, amount and transaction number.\n- Identify unrecorded bank and book transactions and timing differences; validate FX rates; recalculate FX gains and losses; verify bank reconciliation arithmetic.\n- Build the accounts receivable ledger by customer; match payments to bank data; prepare ageing reports; agree AR to GL; prepare statements of account; investigate exceptions and perform alternative procedures.\n- Build a container lifecycle database; recalculate demurrage using date functions; analyse unrefunded deposit ageing; vouch deposits and refunds to bank statements; test authorisation and segregation of duties.\n- Reconcile the unaccounted demurrage report; categorise items; validate reasons; review follow-up actions; prepare an opening-to-closing reconciliation.\n- Prepare the Executive Summary, Detailed Findings Report, Exceptions Log, reconciliation schedules and Management Letter.\nWhat we need\n- ACA, ACCA, CPA",
-"first": "2026-12-16"
-},
-{
-"id": "e0acbd5a954e01",
-"title": "Map & Location Data Analyst",
-"company": "Alignerr",
-"location": "مصر     •  عبر Foundit",
-"remote": false,
-"url": "https://www.founditgulf.com/job/map-location-data-analyst-alignerr-egypt-70227531",
-"posted": "2026-12-16T00:39:16Z",
-"source": "Foundit",
-"track": "da",
-"sk": [],
-"d": "Map & Location Data Analyst (AI Training)\nAbout The Role\nWhat if knowing your city — its streets, neighborhoods, hidden gems, and recent changes — could directly improve the AI tools that millions of people rely on for navigation and local search every day\nWe're looking for Map & Location Data Analysts to verify and improve AI-generated geographic data. Your on-the-ground knowledge is genuinely valuable here. Whether you know which business closed last month, which street name is misspelled, or which landmark locals actually use to orient themselves — that kind of insight is exactly what makes AI smarter.\nThis is a fully remote, flexible contract role open to anyone with sharp attention to detail and a good sense of place. No GIS or geography degree required.\n• Organization: Alignerr\n• Type: Hourly Contract\n• Location: Remote\n• Commitment: 10–40 hours/week\nWhat You'll Do\n• Review and verify AI-generated addresses, place names, and geographic data for accuracy\n• Evaluate the quality of location-based search results and local recommendations\n• Flag incorrect, outdated, or misleading location information\n• Apply your regional knowledge to provide corrections and local context\n• Complete structured, task-based assignments using maps and web-based location tools\n• Work independently and asynchronously on your own schedule\nWho You Are\n• Familiar with your local area — streets, landmarks, businesses, and how things have changed over time\n• Detail-oriented with a reliable eye for errors and inconsistencies\n• Comfortable using digital maps and web-based tools\n• Clear and concise in written communication\n• Self-motivated and consistent when working independently\n• No GIS, cartography, or formal geography experience required\nNice to Have\n• Experience with mapping platforms like Go",
+"d": "Spotlight Marketing GmbH, Leverkusen / hybrid, Vollzeit, Festanstellung\n Spotlight ist eine Agentur für Kampagnen, Content und Online-Schulungen. Wir arbeiten für Marken und Unternehmen genauso wie für öffentliche Einrichtungen, und wir setzen dabei konsequent auf KI. Für unser Wachstum suchen wir eine Person, die gern Verantwortung übernimmt und Dinge schnell und sauber umsetzt.\n Deine Aufgaben\n• Projekte steuern und Ansprechperson für unsere Kunden sein: Abstimmungen, Freigaben, Termine\n• Angebote, Konzepte und Präsentationen erstellen, auch für Ausschreibungen\n• Ergebnisse präsentieren, online und vor Ort\n• Umsetzung mit KI-Unterstützung: Websites (WordPress), Newsletter, Grafik, Social Media\n• Neue Aufträge mit uns aufspüren und gewinnen\n Dein Profil\n• Du nutzt KI-Tools wie Claude oder ChatGPT selbstverständlich im Arbeitsalltag\n• Du trittst sicher auf und präsentierst gern\n• Sehr gutes Deutsch in Wort und Schrift\n• Selbstständige, strukturierte Arbeitsweise und Verlässlichkeit bei Fristen\n• Wünschenswert: Erfahrung in Agentur, Verwaltung oder Verband, mit öffentlichen Auftraggebern oder Vergabeverfahren\n Wir bieten\n• 40.000 bis 48.000 Euro Fixgehalt pro Jahr\n• Hybrides Arbeiten in Leverkusen und remote\n• Kurze Wege, direkte Zusammenarbeit mit der Geschäftsführung, Verantwortung von Anfang an\n• Moderne KI-Tools\n Bewerbung\n Ein paar Sätze zu dir, dazu gern ein Beispiel, was du schon mit KI umgesetzt hast. Im Auswahlprozess bitten wir dich um eine bezahlte Probeaufgabe, die du uns anschließend kurz präsentierst.\n Find more English Speaking Jobs in Germany on Arbeitnow",
 "first": "2026-12-16"
 },
 {
@@ -2045,6 +2790,7 @@
 "GCP",
 "CI/CD",
 "Data warehousing",
+"English",
 "German"
 ],
 "d": "Wir sind die Berater der Weltmarktführer: Hochmotivierte Expertinnen und Experten, die als erfolgreiches Team digitale End-to-End-Geschäftsprozesslösungen vorantreiben. Gemeinsam stärken wir die Zukunft der beeindruckendsten Unternehmen der Welt aus Maschinen- und Anlagenbau, Automotive, Life Science, Pharma und Chemie, mit denen wir viel gemeinsam haben. \n Unser ausgezeichneter Ruf bei Hidden Champions öffnet Dir die Türen für anspruchsvolle Projekte mit einzigartigen Gestaltungsmöglichkeiten. Werde Teil einer der besten und verlässlichsten Beratungen und nutze vielfältige Entwicklungschancen. Als engagiertes Teammitglied kannst Du bei uns schnell Verantwortung übernehmen und über Dich hinauswachsen. Du triffst auf ein starkes Team, das zusammenhält und wirklich etwas bewegen will.\n Für unseren Bereich Business Analytics & Planning suchen wir einen Solution Architect – Databricks Data + AI Platform . \n Was Dich erwartet \n• Architektur gestalten: Du entwickelst Lösungen auf Basis von Databricks Data + AI Platform , die Entscheidungen unterstützen und Handlungsempfehlungen zur Optimierung von Geschäftsprozessen liefern.\n• Transformation begleiten: Du führst Kunden von Discovery, Architekturvision und Technologieauswahl über das Design bis zur produktiven Implementierung und machst Architekturentscheidungen und Trade-offs nachvollziehbar.\n• Technologien verbinden: Du kombinierst Databricks mit Cloud Services von Azure, AWS oder GCP und bei Bedarf mit der Business AI Plattform von SAP – abgestimmt auf den Use Case.\n• Daten integrieren: Du konzipierst skalierbare Batch- und Streaming-Ingestion für On-Premise-, Cloud- und SaaS-Quellen, wählst geeignete Integrationsmuster und begleitest die Umsetzung bis zur Consumption-Schicht.\n• Innovation vorantreiben: Du bewertest neue Da",
@@ -2221,59 +2967,6 @@
 "English"
 ],
 "d": "👫 About the team \n Our Analytics team is at the heart of Equativ’s data-centric business, bridging the gap between huge volumes of raw data (+200Bn auctions per day) and business-critical insights. We maximize Equativ’s efficiency by enabling easy and permanent access to quality data, valuable insights & rigorous thinking. \n Our responsibility is to ensure our local and central teams, clients and partners make informed business decisions. \n Our stack: Snowflake, dbt, git, Airflow, Tableau, ETL on custom Python scripts, Claude Code. \n ✏️ What you'll do \n You’ll be working directly with the Analytics Senior Manager, in the Central Analytics team, with 3 other data analysts. More broadly, the Analytics team is composed of 10 people across Paris and North America. \n Central Analytics is responsible for analysis and reporting for central teams, as well as the improvement and maintenance of our pipeline. \n Analytics: \n• \n Develop insightful metrics and self-service resources (dashboards, artifacts…) empowering central teams to better understand their performance and reach their targets (feature adoption, objective trackers…). \n• \n Investigate Equativ’s performance in depth in order to provide actionable recommendations to optimize the setup of our clients, the buying strategy of our partners, and ultimately Equativ’s revenues. \n• \n AI: create or improve our agentic analytics resources by contributing to the definition of semantic views, optimizing agent instructions, creating evaluation sets… \n Pipeline: \n• \n Contribute to and improve our dbt models, codebase and processes, following software engineering best practices (Git, peer review, dev-to-prod releases). \n• \n Source new data from internal and external sources (using Airflow, APIs, S3…). \n• \n Participate in daily pipelin",
-"first": "2026-12-16"
-},
-{
-"id": "78280304cb7c43",
-"title": "Senior Data Engineer - Azure Cloud - german speaking (m/w/d)",
-"company": "KRALLMANN AG",
-"location": "Berlin",
-"remote": false,
-"url": "https://www.arbeitnow.com/jobs/companies/krallmann-ag/senior-data-engineer-azure-cloud-german-speaking-berlin-8711",
-"posted": "2026-12-15T18:00:50Z",
-"source": "Arbeitnow",
-"track": "de",
-"sk": [
-"SQL",
-"Power BI",
-"Python",
-"Data visualization",
-"Databricks",
-"Microsoft Fabric",
-"Azure",
-"CI/CD",
-"Machine Learning",
-"English",
-"German"
-],
-"d": "Du willst in Microsoft Azure Datenplattformen bauen, die Unternehmens- und Maschinendaten unserer Kunden für Auswertungen und KI nutzbar machen – mit klarer Perspektive zum Principal Architect? Dann lies weiter.\n Die KRALLMANN AG ist ein inhabergeführtes Familienunternehmen, 2006 gegründet von Prof. Dr. Hermann Krallmann, emeritiertem Professor der TU Berlin, der bis heute aktiv mitwirkt. Wir bieten Strategieberatung, KI-Beratung und -Implementierung, Business Process Management, Enterprise Architecture Management und Software-Engineering aus einer Hand – wissenschaftlich fundiert und als Partner in Forschungsverbundprojekten. Dabei verbinden wir die organisatorische, technische und psychosoziale Dimension, denn Veränderung gelingt nur, wenn die Menschen mitgehen.\n Namhafte Kunden aus Logistik, Finanzen und Industrie begleiten wir als Partner über den gesamten Transformationszyklus, auch über den Go-Live hinaus. Wir hören zu und sprechen die Sprache unserer Kunden. Intern erwarten Dich flache Hierarchien, kurze Entscheidungswege und ein direkter Draht zum Gründer.\n Für unser Team KI & Software Engineering suchen wir eine erfahrene Persönlichkeit, die zentrale Datenplattformen in Microsoft Azure bei unseren Kunden konzipiert, aufbaut und fachlich verantwortet – von der Anbindung der Quellsysteme bis zum fertigen Dashboard. Typische Einsatzfelder liegen bei Kunden aus Logistik, Finanzen und Industrie, etwa die Zusammenführung von Unternehmens- und Maschinendaten auf einer gemeinsamen Plattform. Mit wachsender Erfahrung entwickelst Du Dich in der Fachlaufbahn zum Principal Architect Data & Cloud weiter.\n Das sind Deine Aufgaben\n• Du konzipierst zentrale Datenplattformen in Microsoft Azure, baust sie auf und entwickelst sie weiter – fachlich verantwortlich gegenüber dem Kun",
-"first": "2026-12-16"
-},
-{
-"id": "c22112d4295a9f",
-"title": "Working Student (m/w/d) – AI Developer",
-"company": "Cyber Insight GmbH",
-"location": "Berlin",
-"remote": true,
-"url": "https://www.arbeitnow.com/jobs/companies/cyber-insight-gmbh/working-student-ai-developer-berlin-277420",
-"posted": "2026-12-15T17:00:46Z",
-"source": "Arbeitnow",
-"track": "ai",
-"sk": [
-"SQL",
-"Python",
-"Data visualization",
-"ETL",
-"Docker",
-"Git",
-"Machine Learning",
-"LLMs",
-"LangChain",
-"REST APIs",
-"English",
-"German"
-],
-"d": "About us \nCyber Insight builds ZYLENTIX, an AI-native cybersecurity platform. Enterprise customers use it to assess cybersecurity risks in their products, evaluate vulnerabilities efficiently and make complex security decisions traceable across products, components and systems.\n Your role \nYou'll work closely with our AI and backend engineers on production code from day one. Your focus will be on keeping our AI-driven analyses accurate, up to date and measurably reliable.\n What you'll do \n• Build and maintain data pipelines that ingest and track public vulnerability and threat intelligence sources, such as NVD, CISA KEV, EPSS and GitHub Security Advisories\n• Monitor how risk and exploit signals change over time\n• Build internal tools and dashboards to evaluate the quality and efficiency of our AI systems\n• Contribute to tests and ongoing improvements across the platform\n What you bring \n• Enrolled in Computer Science, Machine Learning, Computational Engineering or a related field\n• Available 15–20 hours per week during the semester, for at least 12 months\n• Solid Python skills, including writing tests and working with APIs and JSON data\n• Experience with LangChain or similar LLM frameworks\n• Experience with FastAPI, Docker, PostgreSQL, Neo4j\n• A structured way of working: you check your results before you trust them\n• Good English; German is a plus\n Nice to have \n• Interest in cybersecurity and in how AI systems are tested and evaluated\n• Your own projects on GitHub, or a thesis in security, data quality or ML evaluation\n What we offer \n• Real ownership: your work goes into production and directly shapes our platform\n• Mentoring: you'll learn from experienced AI and backend engineers and have direct access to leadership\n• Short decision paths: quick alignment, high impa",
 "first": "2026-12-16"
 },
 {
@@ -2471,6 +3164,7 @@
 "BigQuery",
 "GCP",
 "LLMs",
+"English",
 "Communication"
 ],
 "d": "🧡 About Alma\n At Alma, we believe sustainable commerce depends on fair, well-balanced trade. Because finance plays a pivotal role in business, our mission is to put it back in its rightful place, serving merchants and consumers.\n Our installment and deferred payment solutions help merchants boost sales by 20% or more, increase customer loyalty, and deliver a seamless shopping experience, without encouraging bad debt.\n As the buy now pay later leader in France and active in 10 European countries, we've empowered more than 25,000 merchants and 10 million consumers.\n With 380+ Almakers and €100M+ ARR, Alma is scaling rapidly across Europe as a member of the Next40, and we're just getting started!\n 👐 About the team\n Revenue at Alma covers the entire customer lifecycle, from lead generation to churn. It brings together Marketing, Partnerships, Sales and Account Management, representing more than 100 talented professionals.\n Revenue Operations plays a key role in helping these teams work together around shared goals, reliable data and efficient processes. The team supports Revenue leaders in improving performance, making better decisions and scaling the organisation.\n This position is a permanent contract, based in Paris, with 2 days of remote work per week.\n You will report to Gaspard Zhâ, and work closely with Revenue teams, the Central Data Team, Ops & Risk, Product and Tech.\n 💼 About the job\n As Business Analyst, Revenue Operations, you will create strategic insights that help Alma's Revenue teams understand their performance, identify growth opportunities and improve their speed and efficiency.\n You will work at the intersection of data, business and strategy, turning complex questions into clear recommendations and practical tools.\n Key responsibilities :\n Own the model",
@@ -3404,6 +4098,7 @@
 "track": "da",
 "sk": [
 "REST APIs",
+"English",
 "German",
 "Communication"
 ],
@@ -3811,7 +4506,6 @@
 "sk": [
 "Firewalls",
 "Network security",
-"English",
 "German"
 ],
 "d": "Für ein langfristiges Projekt bei unserem Kunden in Zürich (Remote-Anteil nur innerhalb der Schweiz möglich) suchen wir einen Expert Network Security Engineer (m/w/d) - Firewall & RAS. \n Key Facts \nStart: 11.01.2027\nDauer: 12 Monate / \nAuslastung: 100 %\nEinsatzart: \nEinsatzort: Zürich\nEinsatzland: Schweiz \n Ihre Aufgaben\n• Zeitgemässe, sichere Lösungen für zentrale RAS- und Firewall-Infrastrukturen konzipieren, dokumentieren und implementieren\n• Anforderungen für die Netzwerk- und Firewall-Roadmap konzipieren und umsetzen sowie bestehende Produkte und Lösungen kontinuierlich weiterentwickeln\n• Komplexe Security-Infrastrukturen auf Enterprise-Level selbstständig und sicher gestalten\n• Netzwerk- und Security-Lösungen konzipieren, entwickeln, integrieren und automatisieren\n• Vorhaben und Initiativen führen sowie die Schnittstellen zu Lieferanten und Integrationspartnern bewirtschaften\nMuss-Anforderungen\n• 8-12 Jahre Erfahrung als Network Security Engineer (m/w/d) mit Fokus auf Firewall & RAS (Remote Access Service), idealerweise im Finanzumfeld\n• Sehr gute Kenntnisse von Netzwerk- und Firewall-Infrastrukturen\n• Gute Kenntnisse im Aufbau und in der Weiterentwicklung von RAS-Infrastrukturen\n• Praktische Erfahrung darin, komplexe Sicherheitsinfrastrukturen auf Enterprise-Level selbstständig stabil und sicher zu gestalten\n• Routine in der Konzeption, Entwicklung, Integration und Automatisierung von Netzwerk- und Security-Lösungen\n• Erfahrung in der Leitung von Vorhaben sowie im Management von Schnittstellen zu Lieferanten und Integrationspartnern\n• Offene Persönlichkeit mit einer raschen Auffassungsgabe\n• Verhandlungssichere Deutsch- und Englischkenntnisse in Wort und Schrift\nKann-Anforderungen\n-\nWeitere Informationen\n- Einsatzdauer: Januar 2027 bis Dezember 2027 mit Option au",
@@ -4111,7 +4805,6 @@
 "sk": [
 "Firewalls",
 "VPN",
-"English",
 "German"
 ],
 "d": "Du möchtest die zentrale Netzwerk- und Firewall-Infrastruktur einer Bank aktiv weiterentwickeln und moderne, sichere Remote-Access-Lösungen gestalten? In dieser anspruchsvollen Funktion bringst du deine Expertise in Netzwerk und Security ein und begleitest Infrastrukturvorhaben von der Konzeption bis zur Umsetzung.\n Hauptaufgaben: \n• Weiterentwicklung der Infrastruktur: Aktive Mitarbeit bei der Weiterentwicklung und Optimierung der zentralen RAS-, VPN- und Firewall-Infrastruktur\n• Konzeption & Umsetzung: Gestaltung, Planung und Implementierung moderner und sicherer Netzwerk- und Firewall-Lösungen auf Enterprise-Level\n• RAS & Remote Access: Weiterentwicklung der bestehenden Remote-Access-Infrastruktur sowie Umsetzung neuer Anforderungen im Bereich VPN und sicherer Netzwerkzugriffe\n• Security & Automatisierung: Konzeption, Integration und Automatisierung von Netzwerk- und Security-Lösungen zur kontinuierlichen Verbesserung der Infrastruktur\n• Technische Innovation: Aufnahme und Umsetzung neuer Anforderungen aus der Netzwerk- und Firewall-Roadmap sowie kontinuierliche Optimierung bestehender Produkte und Lösungen\n• Projekt- & Schnittstellenmanagement: Selbstständige Führung technischer Vorhaben sowie Koordination der Zusammenarbeit mit Lieferanten und Integrationspartnern\n• Dokumentation: Erstellung und Pflege technischer Konzepte, Lösungsarchitekturen und Dokumentationen\n Anforderungen: \n• Hervorragende Kenntnisse im Bereich Netzwerk- und Firewall-Infrastrukturen\n• Fundierte Kenntnisse im Aufbau und in der Weiterentwicklung von RAS- und VPN-Infrastrukturen.\n• Praktische Erfahrung in der selbstständigen Konzeption und Umsetzung komplexer Sicherheitsinfrastrukturen auf Enterprise-Level\n• Routine in der Konzeption, Entwicklung, Integration und Automatisierung von Netzwerk- u",
@@ -4187,7 +4880,6 @@
 "Excel",
 "Python",
 "R",
-"English",
 "German"
 ],
 "d": "Für ein spannendes Projekt bei unserem Kunden in Zürich (Remote-Anteil nur innerhalb der Schweiz möglich) suchen wir einen Senior Data Analyst / Data Engineer (m/w/d) - Banking / Controlling.\n Key Facts \nStart: 18.01.2027\nDauer: 6 Monate / \nAuslastung: 60 %\nEinsatzart: \nEinsatzort: Zürich\nEinsatzland: Schweiz \n Ihre Aufgaben\n• Die bestehende Analyse- und Reportinglandschaft aus Excel, Access, BW-Reports und DuckDB überprüfen, zusammenführen und optimieren sowie eine tragfähige Daten- und Analysegrundlage für das Controlling aufbauen\n• Analytische Datengrundlagen aufbereiten und komplexe Einzelanalysen grosser Datenmengen mit R, Python und DuckDB durchführen\n• Das operative Controlling durch anspruchsvolle betriebswirtschaftliche Analysen im Privatkundengeschäft unterstützen, insbesondere in den Bereichen Hypotheken, Anlagen, Konten und Karten\n• Das Potenzial von Data-Science-Ansätzen im operativen Controlling anhand pragmatischer, zielorientierter Lösungen aufzeigen\nMuss-Anforderungen\n• 5–8 Jahre Erfahrung als Senior Data Scientist, idealerweise im Finanzumfeld\n• Versierter Umgang mit Daten, einschliesslich des Aufbaus einer Datengrundlage für Analysen und der Durchführung komplexer Einzelanalysen grosser Datenmengen mit vertieften Kenntnissen in R, Python und DuckDB\n• Verständnis des Privatkunden- beziehungsweise Massengeschäfts einer Universalbank, insbesondere in den Bereichen Hypotheken, Anlagen, Konten und Karten\n• Pragmatische und zielorientierte Problemlösungskompetenz, um mit einfachen Mitteln eine gute Lösung für die nächsten 12–18 Monate zu entwickeln\n• Offene Persönlichkeit mit einem guten Zugang zu anderen Mitarbeitenden\n• Verhandlungssichere Deutschkenntnisse in Wort und Schrift\nKann-Anforderungen\n-\nWeitere Informationen\n- Einsatzdauer: Januar 2027 bis Juni",
@@ -4368,7 +5060,8 @@
 "CI/CD",
 "Data warehousing",
 "REST APIs",
-"Linux"
+"Linux",
+"English"
 ],
 "d": "Wir suchen für einen unserer Kunden einen erfahrenen Spezialisten mit fundierten Kenntnissen im Pentaho-Ökosystem, Data Warehousing und Softwareentwicklung.\n Du denkst in Datenmodellen, beherrschst komplexe Datenintegrationen und möchtest die Architektur einer modernen Data-Warehouse-Plattform aktiv mitgestalten?\n Dein Aufgabengebiet umfasst die Konzeption und Entwicklung komplexer DWH-Lösungen, die Optimierung von ETL-/ELT-Prozessen mit Pentaho Data Integration (PDI/Kettle), Reporting mit Pentaho Report Designer sowie die Datenmodellierung (3NF, Data Vault, Star Schema).\n Eine vielseitige und technisch anspruchsvolle Aufgabe mit architektonischem Gestaltungsspielraum erwartet dich!\n Zwingende Anforderungen:\n• Mehrjährige Erfahrung in der Entwicklung und Weiterentwicklung von Data-Warehouse-Lösungen\n• Fundierte praktische Erfahrung mit der Pentaho-Plattform, insbesondere: \n• Pentaho Data Integration (PDI/Kettle) für Datenintegration und ETL-Prozesse\n• Pentaho Report Designer (PRD) für die Entwicklung komplexer Reports\n• Pentaho Server für Deployment, Konfiguration und Betrieb\n• Kenntnisse der Pentaho-Architektur und ihrer Komponenten\n• Sehr gute Kenntnisse in SQL und relationalen Datenbanken, insbesondere Oracle und Microsoft SQL Server\n• Kenntnisse in dbt oder vergleichbaren Data-Engineering-Technologien\n• Fundierte Kenntnisse in Datenmodellierung und DWH-Architekturen (3NF, Data Vault, dimensionale Modellierung)\n• Erfahrung mit Git und modernen Softwareentwicklungsprozessen\n• Kenntnisse in Performanceoptimierung, Fehleranalyse und Datenqualitätsmanagement\n Von Vorteil:\n• Kenntnisse Dashboard-Entwicklung\n• Erfahrung mit REST-APIs und der Integration externer Systeme\n• Kenntnisse in Linux, Shell-Scripting und Docker\n• Erfahrung mit CI/CD, automatisierten Tests und Deplo",
 "first": "2026-12-14"
@@ -4485,7 +5178,6 @@
 "Excel",
 "Python",
 "R",
-"English",
 "German"
 ],
 "d": "Für unseren Kunden, eine renommierte Schweizer Bank in Zürich, suchen wir einen erfahrenen Senior Data Scientist zur Unterstützung des operativen Vertriebscontrollings im Privatkundengeschäft.\n Ziel des Projekts ist es, eine historisch gewachsene Daten- und Reportinglandschaft aus Excel, Access und BW-Reports in eine konsolidierte und für die kommenden 12–18 Monate tragfähige Datengrundlage zu überführen. Gleichzeitig unterstützt du den Fachbereich bei anspruchsvollen betriebswirtschaftlichen Analysen und zeigst das Potenzial von Data Science im operativen Controlling auf.\n Dabei arbeitest du direkt im Fachbereich als Forward Deployed Engineer und stehst im engen Austausch mit dem zuständigen Vertriebscontroller.\n• Analyse, Konsolidierung und Optimierung der bestehenden Daten- und Analyselandschaft (Excel, Access, DuckDB und BW-Reports)\n• Aufbau einer zuverlässigen und effizienten Datengrundlage für das operative Controlling\n• Aufbereitung, Transformation und Analyse grosser Datenmengen\n• Durchführung komplexer betriebswirtschaftlicher Analysen im Bereich Retail Banking\n• Entwicklung pragmatischer und nachhaltiger Lösungen unter Einsatz von Python, R und DuckDB\n• Identifikation und Umsetzung von Optimierungspotenzialen durch den Einsatz von Data-Science-Methoden\n• Enge Zusammenarbeit mit dem Vertriebscontrolling und den Fachbereichen\n• 5–8 Jahre Berufserfahrung im Bereich Data Science oder Data Analytics\n• Fundierte Kenntnisse in Python, R und DuckDB\n• Umfangreiche Erfahrung in der Verarbeitung und Analyse grosser Datenmengen\n• Erfahrung im Aufbau und in der Konsolidierung von Datengrundlagen für analytische Zwecke\n• Sehr gutes Verständnis des Privatkundengeschäfts einer Universalbank, insbesondere in den Bereichen Hypotheken, Anlagen, Konten und Karten\n• Ausgeprägte an",
@@ -4829,10 +5521,9 @@
 "Excel",
 "Power BI",
 "Tableau",
-"English",
 "German"
 ],
-"d": "For a renowned Swiss bank in Zurich, we are looking for an experienced business analyst. You analyse processes, data flows and systems in customer and contract management or in real estate management, and derive target pictures and decision bases from them.\n Your tasks\n• Analyse and document processes, data flows, systems and responsibilities end to end\n• Create the as-is analysis, derive the target picture and to-be processes, define data ownership\n• Assess optimisation potential in data storage and the system landscape\n• Create business cases, effort estimates and risk analyses\n• Moderate workshops and present results at management level\n Your profile\n• German at C2 level, the project language is German. Understanding of Swiss German is expected\n• Several years as a business analyst or data analyst in banking or comparable industries\n• Process and data analysis with BPMN, UML and visualisation tools\n• Understanding of IT architecture, system landscapes, interfaces and data flows\n• Confident use of Excel, PowerPoint, Jira and Confluence\n Nice to have\n• Customer and contract management, Siebel CRM\n• Practical experience with AI tools in business analysis\n• Power BI or Tableau, basic knowledge of CAFM and ERP\n Find more English Speaking Jobs in Switzerland on Arbeitnow",
+"d": "For a renowned Swiss bank in Zurich, we are looking for an experienced business analyst. You analyse processes, data flows and systems in customer and contract management or in real estate management, and derive target pictures and decision bases from them.\n Your tasks\n• Analyse and document processes, data flows, systems and responsibilities end to end\n• Create the as-is analysis, derive the target picture and to-be processes, define data ownership\n• Assess optimisation potential in data storage and the system landscape\n• Create business cases, effort estimates and risk analyses\n• Moderate workshops and present results at management level\n Your profile\n• German at C2 level, the project language is German. Understanding of Swiss German is expected\n• Several years as a business analyst or data analyst in banking or comparable industries\n• Process and data analysis with BPMN, UML and visualisation tools\n• Understanding of IT architecture, system landscapes, interfaces and data flows\n• Confident use of Excel, PowerPoint, Jira and Confluence\n Nice to have\n• Customer and contract management, Siebel CRM\n• Practical experience with AI tools in business analysis\n• Power BI or Tableau, basic knowledge of CAFM and ERP\n Find Jobs in Switzerland on Arbeitnow",
 "first": "2026-12-14"
 },
 {
@@ -5564,8 +6255,7 @@
 "source": "Arbeitnow",
 "track": "ai",
 "sk": [
-"RAG",
-"English"
+"RAG"
 ],
 "d": "Your mission \n At CCS, you'll help shape how AI changes our company and the insurance software we deliver. You'll join the AmplifAI team, as an R&D team working alongside our AI Lead on the company-wide AI transformation. You'll explore which AI developments matter for us, both in how we work internally and in the capabilities we offer our clients, and bring the promising initiatives to the next level. You keep up with what's new in AI, you learn by building, and you enjoy helping colleagues learn too. \n What You'll Do \n• Scout and assess. Follow new AI developments (models, agentic frameworks, tooling, standards such as MCP, RAG, Agent teams) and judge what they could mean for CCS and the Dutch insurance market.\n• Build and prove. Turn promising ideas into prototypes and proofs of concept, from internal productivity tools to AI capabilities in our products, such as our AI Claims solution\n• Design agentic solutions. Design multi-agent workflows, tool and function calling, retrieval and evaluation setups that hold up in a regulated environment (DNB, EU AI Act, NIS2).\n• Hand over to the teams. Once a proof of concept is working, you’ll hand over the ownership to the product or engineering team that will run it. You’ll coach them through the transition with workshops, pairing and knowledge transfer, so the solution reaches production and is maintained there.\n• Bring the organization along. Run trainings, workshops, working sessions and hackathons for and with developers, testers, product owners, business analysts and support. Explain the technology in terms of what it means for each person's daily work.\n Your Skills & Experience \n Must-have:\n• You love bold ideas!\n• Hands-on experience with agentic system design: multi-agent orchestration, tool usage, prompt and context en",
 "first": "2026-12-13"
